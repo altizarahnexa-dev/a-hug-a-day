@@ -211,10 +211,10 @@ function MobileDrawer({ onClose, count, lastItem, pathname }: DrawerProps) {
         className="absolute inset-y-0 right-0 w-full max-w-full h-full flex flex-col overflow-y-auto overflow-x-hidden"
         style={{
           background:
-            "radial-gradient(120% 60% at 50% 0%, rgba(229,56,52,0.08), transparent 60%), radial-gradient(90% 60% at 50% 100%, rgba(11,28,28,0.9), #0B1C1C 70%)",
+            "radial-gradient(120% 55% at 50% 0%, rgba(73,17,17,0.55), rgba(73,17,17,0) 60%), linear-gradient(180deg, #1a0a0a 0%, #0B1C1C 45%, #000000 100%)",
           backdropFilter: "blur(24px)",
           WebkitBackdropFilter: "blur(24px)",
-          boxShadow: "inset 0 0 120px rgba(0,0,0,0.55)",
+          boxShadow: "inset 0 0 120px rgba(0,0,0,0.6), inset 0 0 200px rgba(100,100,100,0.03)",
         }}
       >
         {/* Vignette */}
@@ -301,10 +301,11 @@ function MobileDrawer({ onClose, count, lastItem, pathname }: DrawerProps) {
             <Link
               to={lastItem ? `/collection/${lastItem.id}` : "/collection"}
               onClick={onClose}
-              className="group relative flex items-center gap-4 rounded-2xl border border-bone/10 p-3.5 overflow-hidden"
+              className="group relative flex items-center gap-4 rounded-2xl p-3.5 overflow-hidden"
               style={{
-                background:
-                  "linear-gradient(135deg, rgba(255,255,255,0.04), rgba(255,255,255,0.015))",
+                background: "rgba(73,17,17,0.45)",
+                border: "1px solid rgba(244,242,242,0.08)",
+                boxShadow: "0 1px 2px rgba(0,0,0,0.25)",
                 backdropFilter: "blur(12px)",
                 WebkitBackdropFilter: "blur(12px)",
               }}
@@ -418,9 +419,11 @@ function QuickAction({
     <Link
       to={to}
       onClick={onClose}
-      className="group relative flex flex-col items-center justify-center gap-1.5 rounded-2xl border border-bone/10 py-3.5 px-2 text-bone hover:border-bone/25 hover:text-ignite transition-colors"
+      className="group relative flex flex-col items-center justify-center gap-1.5 rounded-2xl py-3.5 px-2 text-bone hover:text-ignite transition-colors"
       style={{
-        background: "linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.015))",
+        background: "rgba(73,17,17,0.45)",
+        border: "1px solid rgba(244,242,242,0.08)",
+        boxShadow: "0 1px 2px rgba(0,0,0,0.25)",
         backdropFilter: "blur(10px)",
         WebkitBackdropFilter: "blur(10px)",
       }}
