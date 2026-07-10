@@ -76,7 +76,7 @@ function RitualCard({ ritual, index }: { ritual: Ritual; index: number }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
       transition={{ duration: 0.7, delay: (index % 4) * 0.08, ease: [0.16, 1, 0.3, 1] }}
-      className="group relative flex flex-col overflow-hidden rounded-lg border border-bone/10 bg-gradient-to-b from-cosmos/30 to-ink/60 transition-all duration-500 hover:-translate-y-1 hover:border-ignite/40 hover:shadow-[0_20px_60px_-20px_rgba(229,56,52,0.45)]"
+      className="group relative flex h-full flex-col overflow-hidden rounded-lg border border-bone/10 bg-gradient-to-b from-cosmos/30 to-ink/60 transition-all duration-500 hover:-translate-y-1 hover:border-ignite/40 hover:shadow-[0_20px_60px_-20px_rgba(229,56,52,0.45)]"
     >
       <div className="relative aspect-[4/5] overflow-hidden">
         <img
@@ -88,7 +88,7 @@ function RitualCard({ ritual, index }: { ritual: Ritual; index: number }) {
         <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent" />
       </div>
 
-      <div className="relative p-5">
+      <div className="relative flex flex-1 flex-col p-5 sm:p-6 md:p-5">
         {/* Emotional indicators */}
         <div className="grid grid-cols-3 gap-2 pb-4 border-b border-bone/10">
           {[
@@ -97,7 +97,7 @@ function RitualCard({ ritual, index }: { ritual: Ritual; index: number }) {
             { label: "Warmth", val: ritual.warmth, color: "#E53834" },
           ].map((m) => (
             <div key={m.label} className="text-center">
-              <p className="font-sans text-[9px] uppercase tracking-sanctuary text-mist/70">
+              <p className="font-sans text-[10px] md:text-[9px] uppercase tracking-sanctuary text-mist/70">
                 {m.label}
               </p>
               <Dots level={m.val} color={m.color} />
@@ -105,38 +105,44 @@ function RitualCard({ ritual, index }: { ritual: Ritual; index: number }) {
           ))}
         </div>
 
-        <div className="mt-4">
-          <h3 className="font-serif text-2xl text-bone leading-tight">{ritual.name}</h3>
-          <p className="mt-1 font-sans text-xs text-mist/70">{ritual.tagline}</p>
-          <div className="mt-2 h-px w-10 bg-ignite" />
+        <div className="mt-5 md:mt-4">
+          <h3 className="font-serif leading-tight text-bone [font-size:clamp(1.5rem,5vw,1.9rem)] md:text-2xl">
+            {ritual.name}
+          </h3>
+          <p className="mt-2 font-sans text-[13px] md:text-xs text-mist/70 leading-snug">
+            {ritual.tagline}
+          </p>
+          <div className="mt-3 h-px w-10 bg-ignite" />
         </div>
 
         {/* Premium details */}
-        <div className="mt-5 grid grid-cols-4 gap-2 text-center">
+        <div className="mt-6 md:mt-5 grid grid-cols-4 gap-2 text-center">
           {[
             { icon: Clock, label: "50 Hrs" },
             { icon: Leaf, label: "Soy Wax" },
-            { icon: Feather, label: "Cotton Wick" },
-            { icon: Package, label: "Made in BD" },
+            { icon: Feather, label: "Cotton" },
+            { icon: Package, label: "Made BD" },
           ].map(({ icon: Icon, label }) => (
             <div key={label} className="flex flex-col items-center gap-1.5">
-              <Icon className="h-4 w-4 text-mist/70" strokeWidth={1.4} />
-              <span className="font-sans text-[9px] uppercase tracking-wider text-mist/60">
+              <Icon className="h-4 w-4 shrink-0 text-mist/70" strokeWidth={1.4} />
+              <span className="font-sans text-[10px] md:text-[9px] uppercase tracking-wider text-mist/60 leading-tight">
                 {label}
               </span>
             </div>
           ))}
         </div>
 
-        <p className="mt-4 text-center font-sans text-[9px] uppercase tracking-wider text-mist/50">
-          Small Batch · Hand Poured · Ships in 24 Hrs
+        <p className="mt-5 md:mt-4 text-center font-sans text-[10px] md:text-[9px] uppercase tracking-wider text-mist/50">
+          Small Batch · Hand Poured
         </p>
 
-        <div className="mt-4 pt-4 border-t border-bone/10">
-          <button className="group/btn flex w-full items-center justify-center gap-2 font-sans text-[10px] uppercase tracking-sanctuary text-ignite hover:text-bone transition-colors">
-            Begin this Ritual
-            <ArrowRight className="h-3 w-3 transition-transform duration-500 group-hover/btn:translate-x-1" />
-          </button>
+        <div className="mt-auto pt-5 md:pt-4">
+          <div className="border-t border-bone/10 pt-4">
+            <button className="group/btn flex min-h-[48px] w-full items-center justify-center gap-2 whitespace-nowrap font-sans text-[12px] md:text-[10px] uppercase tracking-sanctuary text-ignite hover:text-bone transition-colors">
+              Begin this Ritual
+              <ArrowRight className="h-3.5 w-3.5 md:h-3 md:w-3 transition-transform duration-500 group-hover/btn:translate-x-1" />
+            </button>
+          </div>
         </div>
       </div>
     </motion.article>
