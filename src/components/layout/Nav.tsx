@@ -44,15 +44,25 @@ export default function Nav() {
         </Link>
 
         <nav className="hidden md:flex items-center gap-10" aria-label="Primary">
-          {links.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              className="relative font-sans text-[10px] uppercase tracking-sanctuary text-bone/80 hover:text-bone transition-colors duration-500 after:absolute after:-bottom-1.5 after:left-0 after:right-0 after:h-px after:bg-ignite after:origin-left after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-500"
-            >
-              {l.label}
-            </a>
-          ))}
+          {links.map((l) => {
+            const isRoute = l.href.startsWith("/") && !l.href.includes("#");
+            const active = isRoute && pathname === l.href;
+            const cls = cn(
+              "relative font-sans text-[10px] uppercase tracking-sanctuary transition-colors duration-500 after:absolute after:-bottom-1.5 after:left-0 after:right-0 after:h-px after:bg-ignite after:origin-left after:transition-transform after:duration-500",
+              active
+                ? "text-bone after:scale-x-100"
+                : "text-bone/80 hover:text-bone after:scale-x-0 hover:after:scale-x-100",
+            );
+            return isRoute ? (
+              <Link key={l.href} to={l.href} className={cls}>
+                {l.label}
+              </Link>
+            ) : (
+              <a key={l.href} href={l.href} className={cls}>
+                {l.label}
+              </a>
+            );
+          })}
         </nav>
 
         <div className="flex items-center gap-4">
