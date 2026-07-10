@@ -268,11 +268,9 @@ export default function Product() {
 
               <p className="mt-6 font-serif text-[1.75rem] text-bone">BDT 2,800</p>
 
-              <div className="mt-5 space-y-1 font-sans text-[15px] text-mist/80 leading-relaxed">
-                <p>Leather, smoke, and the memory of a library at midnight.</p>
-                <p>Noir Cuir doesn't enter a room — it claims it.</p>
-                <p>For evenings when you need to feel anchored.</p>
-              </div>
+              <p className="mt-5 max-w-[560px] font-sans text-[18px] text-mist leading-[1.8]">
+                Leather, smoke, and the memory of a library at midnight. Noir Cuir doesn't enter a room — it claims it. For evenings when you need to feel anchored.
+              </p>
 
               {/* Scent Journey */}
               <div className="mt-12">
