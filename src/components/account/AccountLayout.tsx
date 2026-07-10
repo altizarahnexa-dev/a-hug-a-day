@@ -33,10 +33,10 @@ export default function AccountLayout() {
       <section className="bg-ink pb-24">
         <Container>
           <div className="grid w-full gap-8 lg:grid-cols-[260px_1fr] lg:gap-12">
-            <aside className="min-w-0 lg:sticky lg:top-28 lg:self-start">
+            <aside className="w-full min-w-0 max-w-full lg:sticky lg:top-28 lg:self-start">
               <nav
                 aria-label="Account"
-                className="-mx-1 flex max-w-full flex-row gap-2 overflow-x-auto rounded-2xl border border-bone/10 bg-cosmos/30 p-2 [scrollbar-width:none] [-ms-overflow-style:none] [scroll-snap-type:x_mandatory] lg:mx-0 lg:flex-col lg:overflow-visible lg:p-3 [&::-webkit-scrollbar]:hidden"
+                className="flex w-full max-w-full flex-nowrap gap-2 overflow-x-auto overflow-y-hidden rounded-2xl border border-bone/10 bg-cosmos/30 p-2 [scroll-snap-type:x_mandatory] [scrollbar-width:none] [-ms-overflow-style:none] [-webkit-overflow-scrolling:touch] lg:flex-col lg:overflow-visible lg:p-3 [&::-webkit-scrollbar]:hidden"
               >
                 {links.map(({ to, label, icon: Icon, end }) => (
                   <NavLink
@@ -44,7 +44,7 @@ export default function AccountLayout() {
                     to={to}
                     end={end}
                     className={({ isActive }) =>
-                      `group flex min-h-[48px] shrink-0 items-center gap-3 whitespace-nowrap rounded-xl px-4 py-3 font-sans text-[11px] uppercase tracking-wider transition-all duration-500 [scroll-snap-align:start] lg:shrink ${
+                      `group flex min-h-[48px] flex-[0_0_auto] items-center gap-3 whitespace-nowrap rounded-xl px-4 py-3 font-sans text-[11px] uppercase tracking-wider transition-all duration-500 [scroll-snap-align:start] ${
                         isActive
                           ? "bg-morocco text-bone shadow-[inset_0_0_18px_rgba(229,56,52,0.35)]"
                           : "text-mist/70 hover:bg-ink/60 hover:text-bone"
@@ -57,7 +57,7 @@ export default function AccountLayout() {
                 ))}
                 <button
                   type="button"
-                  className="mt-0 flex min-h-[48px] shrink-0 items-center gap-3 whitespace-nowrap rounded-xl px-4 py-3 font-sans text-[11px] uppercase tracking-wider text-mist/50 transition-colors hover:text-ignite lg:mt-2 lg:shrink"
+                  className="mt-0 flex min-h-[48px] flex-[0_0_auto] items-center gap-3 whitespace-nowrap rounded-xl px-4 py-3 font-sans text-[11px] uppercase tracking-wider text-mist/50 transition-colors hover:text-ignite lg:mt-2"
                 >
                   <LogOut className="h-4 w-4" strokeWidth={1.6} />
                   <span>Sign Out</span>
