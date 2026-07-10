@@ -51,7 +51,7 @@ export default function Nav() {
       <Container className="flex items-center justify-between gap-6">
         <Link
           to="/"
-          className="flex flex-col items-start leading-none"
+          className="inline-flex items-center leading-none"
           aria-label="Enkindle — home"
         >
           <img
@@ -65,9 +65,6 @@ export default function Nav() {
             className="block h-[38px] md:h-[46px] lg:h-[52px] w-auto max-w-[220px] object-contain select-none"
             draggable={false}
           />
-          <span className="mt-1 font-sans text-[9px] tracking-[0.24em] text-mist/60 uppercase">
-            A daily return to yourself
-          </span>
         </Link>
 
         <nav className="hidden md:flex items-center gap-10" aria-label="Primary">
