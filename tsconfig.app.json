@@ -8,6 +8,7 @@
     ],
     "jsx": "react-jsx",
     "module": "ESNext",
+    "types": ["vite/client"],
     "moduleResolution": "Bundler",
     "allowImportingTsExtensions": false,
     "resolveJsonModule": true,
