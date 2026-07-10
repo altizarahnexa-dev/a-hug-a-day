@@ -250,18 +250,23 @@ export default function Product() {
               </div>
 
               {/* Features (mobile 2×2 grid, desktop hidden — uses top bar) */}
-              <div className="mt-8 grid grid-cols-2 gap-5 md:hidden">
+              <div className="mt-8 grid grid-cols-2 gap-4 md:hidden">
                 {features.map(({ icon: Icon, top, label }) => (
-                  <div key={label} className="flex flex-col items-center rounded-xl border border-bone/10 bg-cosmos/20 px-3 py-5 text-center">
-                    <span className="flex h-14 w-14 items-center justify-center rounded-full border border-ignite/40 bg-ink/60">
+                  <div
+                    key={label}
+                    className="flex min-h-[128px] flex-col items-center justify-center gap-3 rounded-xl border border-bone/10 bg-cosmos/20 p-5 text-center"
+                  >
+                    <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-ignite/40 bg-ink/60">
                       <Icon className="h-6 w-6 text-ignite" strokeWidth={1.4} />
                     </span>
-                    <span className="mt-3 font-sans text-[12px] uppercase tracking-widest text-bone leading-tight">
-                      {top}
-                    </span>
-                    <span className="mt-1 font-sans text-[11px] uppercase tracking-widest text-mist/60 leading-tight">
-                      {label}
-                    </span>
+                    <div className="flex flex-col items-center gap-1">
+                      <span className="font-sans text-[12px] uppercase tracking-widest text-bone leading-snug break-words">
+                        {top}
+                      </span>
+                      <span className="font-sans text-[11px] uppercase tracking-widest text-mist/60 leading-snug break-words">
+                        {label}
+                      </span>
+                    </div>
                   </div>
                 ))}
               </div>
