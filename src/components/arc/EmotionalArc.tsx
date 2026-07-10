@@ -1,82 +1,65 @@
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+import { motion } from "framer-motion";
 import { Container } from "@/components/ui/Container";
-import { Eyebrow } from "@/components/ui/Eyebrow";
 
 const arc = [
-  { label: "Depth", body: "You arrive from the day. The room lowers its voice.", color: "#491111" },
-  { label: "Desire", body: "Something pulls at you. A softer register of wanting.", color: "#A31E22" },
-  { label: "Ignition", body: "The wick catches. The room becomes a decision.", color: "#E53834", ignite: true },
-  { label: "Warmth", body: "You stop performing. The evening begins again.", color: "#C9D3D3" },
+  { n: "01", label: "Depth", body: "You feel the weight of the day." },
+  { n: "02", label: "Desire", body: "You crave something more." },
+  { n: "03", label: "Ignition", body: "A spark. A shift. A choice.", active: true },
+  { n: "04", label: "Warmth", body: "You return to yourself." },
 ];
 
 export default function EmotionalArc() {
-  const ref = useRef<HTMLElement>(null);
-  const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start 80%", "end 40%"],
-  });
-  const height = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
-
   return (
     <section
-      ref={ref}
-      className="relative bg-dark py-32 md:py-44 noise overflow-hidden"
+      className="relative bg-ink py-20 md:py-24 border-t border-bone/10"
       aria-label="The emotional arc"
     >
       <Container>
-        <div className="grid gap-16 md:grid-cols-12">
-          <div className="md:col-span-4">
-            <Eyebrow>The Arc</Eyebrow>
-            <h2 className="mt-6 font-serif text-5xl md:text-6xl leading-[1.05] text-balance text-bone">
-              Four movements
-              <br />
-              <em className="text-mist/70 font-light">of an evening.</em>
-            </h2>
-            <p className="mt-8 max-w-sm text-mist/60 leading-relaxed">
-              Every candle we make is written along the same quiet score. It begins in the
-              room and ends inside you.
-            </p>
-          </div>
+        <p className="text-center font-sans text-[10px] uppercase tracking-sanctuary text-mist/60">
+          The Emotional Arc
+        </p>
 
-          <ol className="md:col-span-8 relative pl-8 md:pl-16">
-            {/* Track */}
-            <div className="absolute left-2 top-2 bottom-2 w-px bg-bone/10 md:left-6" />
-            {/* Progress fill */}
-            <motion.div
-              className="absolute left-2 top-2 w-px origin-top md:left-6"
-              style={{ height: reduce ? "100%" : height, background: "linear-gradient(to bottom,#491111,#A31E22,#E53834)" }}
-            />
+        <div className="mt-12 relative">
+          {/* horizontal line */}
+          <div className="absolute left-[10%] right-[10%] top-[38px] h-px bg-bone/10 hidden sm:block" />
+          <motion.div
+            initial={{ scaleX: 0 }}
+            whileInView={{ scaleX: 1 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 1.8, ease: [0.16, 1, 0.3, 1] }}
+            className="absolute left-[10%] right-[10%] top-[38px] h-px hidden sm:block origin-left"
+            style={{ background: "linear-gradient(to right,#491111,#A31E22,#E53834,#A31E22)" }}
+          />
 
-            {arc.map((step, i) => (
+          <ol className="grid grid-cols-2 sm:grid-cols-4 gap-y-12 gap-x-6 relative">
+            {arc.map((s, i) => (
               <motion.li
-                key={step.label}
-                initial={{ opacity: 0, y: 32 }}
+                key={s.n}
+                initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-100px" }}
-                transition={{ duration: 0.9, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
-                className="relative pb-16 last:pb-0"
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.8, delay: 0.15 + i * 0.12 }}
+                className="flex flex-col items-center text-center"
               >
                 <span
-                  className={`absolute -left-8 top-2 flex h-4 w-4 items-center justify-center rounded-full md:-left-16 ${step.ignite ? "animate-ignite-pulse" : ""}`}
-                  style={{
-                    background: step.color,
-                    boxShadow: step.ignite
-                      ? "0 0 0 4px rgba(229,56,52,0.15), 0 0 24px rgba(229,56,52,0.6)"
-                      : "0 0 0 4px rgba(100,100,100,0.08)",
-                  }}
+                  className={`font-mono text-xs ${s.active ? "text-ignite" : "text-mist/50"}`}
+                >
+                  {s.n}
+                </span>
+                <span
+                  className={`mt-4 flex h-3 w-3 rounded-full ${s.active ? "bg-ignite animate-ignite-pulse ignite-glow" : "bg-bone/20"}`}
                   aria-hidden
                 />
-                <p className="font-mono text-[10px] uppercase tracking-widest text-mist/50">
-                  0{i + 1}
-                </p>
                 <h3
-                  className={`mt-2 font-serif text-4xl md:text-5xl ${step.ignite ? "text-ignite" : "text-bone"}`}
+                  className={`mt-5 font-serif text-2xl md:text-3xl tracking-wide uppercase ${s.active ? "text-ignite" : "text-bone"}`}
                 >
-                  {step.label}
+                  {s.label}
                 </h3>
-                <p className="mt-3 max-w-md text-mist/70 leading-relaxed">{step.body}</p>
+                <p
+                  className={`mt-2 max-w-[16ch] text-xs md:text-sm leading-relaxed ${s.active ? "text-ignite/80" : "text-mist/60"}`}
+                >
+                  {s.body}
+                </p>
               </motion.li>
             ))}
           </ol>

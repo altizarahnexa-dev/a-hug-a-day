@@ -1,52 +1,45 @@
 import { motion } from "framer-motion";
 import { Container } from "@/components/ui/Container";
-import { Eyebrow } from "@/components/ui/Eyebrow";
-import { confessions } from "@/data/testimonials";
+import candleImg from "@/assets/testimonial-candle.jpg";
+
+const items = [
+  { quote: "I light it before difficult conversations." },
+  { quote: "My room became a place I wanted to return to." },
+  { quote: "It reminds me to breathe." },
+];
 
 export default function WhisperedConfessions() {
   return (
-    <section className="relative bg-dark py-32 md:py-44 border-t border-bone/10 overflow-hidden">
-      <div
-        className="absolute inset-0 opacity-40"
-        style={{
-          background:
-            "radial-gradient(ellipse at 80% 20%, rgba(163,30,34,0.18), transparent 55%), radial-gradient(ellipse at 20% 80%, rgba(229,56,52,0.1), transparent 55%)",
-        }}
-      />
-      <Container className="relative">
-        <div className="mb-16 max-w-xl">
-          <Eyebrow>Whispered Confessions</Eyebrow>
-          <h2 className="mt-6 font-serif text-5xl md:text-6xl leading-[1.05] text-balance">
-            What people quietly
-            <br />
-            <em className="text-mist/70 font-light">tell us later.</em>
-          </h2>
-        </div>
+    <section className="relative bg-ink py-20 md:py-24 border-t border-bone/10">
+      <Container>
+        <h2 className="text-center font-sans text-[10px] uppercase tracking-sanctuary text-mist/70">
+          Whispered Confessions
+        </h2>
 
-        <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-          {confessions.map((c, i) => (
+        <ul className="mt-10 grid gap-4 md:grid-cols-3">
+          {items.map((t, i) => (
             <motion.li
-              key={c.id}
-              initial={{ opacity: 0, y: 30 }}
+              key={i}
+              initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.9, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
-              animate={{ y: [0, -6, 0] }}
-              // eslint-disable-next-line react/jsx-props-no-multi-spaces
-              style={{ animationDelay: `${i * 0.3}s` }}
-              className="glass border border-bone/10 p-8 rounded-sm relative"
+              transition={{ duration: 0.8, delay: i * 0.12 }}
+              className="group relative overflow-hidden rounded-sm border border-bone/10 aspect-[4/3] hover:border-ignite/40 transition-colors duration-500"
             >
-              <span className="absolute -top-3 left-6 font-serif text-4xl text-ignite/70 leading-none">
-                &ldquo;
-              </span>
-              <p className="font-serif italic text-lg leading-relaxed text-bone/90">
-                {c.quote}
-              </p>
-              <div className="mt-6 flex items-center gap-3">
-                <span className="h-px w-6 bg-ignite" />
-                <p className="font-sans text-[10px] uppercase tracking-sanctuary text-mist/60">
-                  {c.by} · {c.place}
+              <img
+                src={candleImg}
+                alt=""
+                width={1200}
+                height={912}
+                loading="lazy"
+                className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1800ms] group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/60 to-transparent" />
+              <div className="relative h-full flex flex-col justify-end p-8">
+                <p className="font-serif italic text-2xl md:text-[1.6rem] leading-snug text-bone">
+                  &ldquo;{t.quote}&rdquo;
                 </p>
+                <span className="mt-4 h-px w-10 bg-ignite" />
               </div>
             </motion.li>
           ))}

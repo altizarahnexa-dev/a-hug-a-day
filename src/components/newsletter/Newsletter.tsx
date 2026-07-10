@@ -1,96 +1,67 @@
 import { useState, type FormEvent } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { Container } from "@/components/ui/Container";
-import { Eyebrow } from "@/components/ui/Eyebrow";
 
 export default function Newsletter() {
   const [email, setEmail] = useState("");
-  const [status, setStatus] = useState<"idle" | "sent" | "error">("idle");
+  const [sent, setSent] = useState(false);
 
-  const submit = (e: FormEvent) => {
+  const onSubmit = (e: FormEvent) => {
     e.preventDefault();
-    if (!/^\S+@\S+\.\S+$/.test(email)) {
-      setStatus("error");
-      return;
-    }
-    setStatus("sent");
+    if (!email) return;
+    setSent(true);
     setEmail("");
+    setTimeout(() => setSent(false), 3500);
   };
 
   return (
     <section
-      className="relative bg-cosmos py-32 md:py-44 border-t border-bone/10 overflow-hidden"
+      className="relative overflow-hidden bg-ink py-20 md:py-24 border-t border-bone/10"
+      aria-label="Newsletter"
     >
-      <div
-        className="absolute inset-0 opacity-60"
-        style={{
-          background:
-            "radial-gradient(ellipse at 50% 20%, rgba(229,56,52,0.14), transparent 60%)",
-        }}
-      />
-      <Container className="relative max-w-3xl text-center">
-        <Eyebrow className="justify-center">Correspondence</Eyebrow>
-        <h2 className="mt-6 font-serif text-5xl md:text-6xl leading-[1.05] text-balance">
-          Receive quiet
-          <br />
-          <em className="text-mist/70 font-light">once a week.</em>
-        </h2>
-        <p className="mt-6 max-w-lg mx-auto text-mist/60 leading-relaxed">
-          A single letter each Sunday. Notes from the studio, a scent, a small thing to
-          notice. Never a promotion.
-        </p>
+      {/* Glow floor */}
+      <div className="absolute inset-x-0 bottom-0 h-64 bg-[radial-gradient(ellipse_at_50%_100%,rgba(229,56,52,0.35),transparent_65%)] pointer-events-none" />
+      <div className="absolute inset-x-0 bottom-6 flex justify-center pointer-events-none">
+        <div className="relative">
+          <div className="h-8 w-8 rounded-full bg-ignite blur-md opacity-70 animate-flicker" />
+          <div className="absolute inset-0 h-8 w-8 rounded-full bg-ignite/60 animate-flicker" />
+        </div>
+      </div>
+
+      <Container className="relative">
+        <motion.h2
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.9 }}
+          className="text-center font-serif text-3xl md:text-4xl uppercase tracking-wide text-bone"
+        >
+          Receive Quiet Once a Week.
+        </motion.h2>
 
         <form
-          onSubmit={submit}
-          className="mt-14 flex flex-col sm:flex-row gap-3 max-w-lg mx-auto"
-          aria-label="Subscribe to the ENKINDLE letter"
+          onSubmit={onSubmit}
+          className="mx-auto mt-10 flex max-w-xl items-stretch gap-2 rounded-full border border-bone/15 bg-ink/70 p-1.5 backdrop-blur"
         >
-          <label htmlFor="newsletter-email" className="sr-only">
+          <label htmlFor="email" className="sr-only">
             Email address
           </label>
           <input
-            id="newsletter-email"
+            id="email"
             type="email"
             required
             value={email}
-            onChange={(e) => {
-              setEmail(e.target.value);
-              if (status === "error") setStatus("idle");
-            }}
-            placeholder="you@somewhere.com"
-            className="flex-1 rounded-full bg-dark/50 border border-bone/15 px-6 py-4 text-bone placeholder:text-mist/40 focus:outline-none focus:border-ignite transition-colors"
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="Your email address"
+            className="flex-1 bg-transparent px-5 py-3 font-sans text-sm text-bone placeholder:text-mist/50 focus:outline-none"
           />
           <button
             type="submit"
-            className="rounded-full bg-ignite px-8 py-4 font-sans text-[11px] uppercase tracking-widest text-bone hover:bg-morocco transition-colors duration-500 ignite-glow"
+            className="rounded-full bg-ignite px-6 py-3 font-sans text-[10px] uppercase tracking-sanctuary text-bone hover:bg-morocco transition-colors ignite-glow"
           >
-            Send Me Silence
+            {sent ? "Silence sent" : "Send Me Silence"}
           </button>
         </form>
-
-        <AnimatePresence>
-          {status === "sent" && (
-            <motion.p
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0 }}
-              className="mt-6 font-mono text-xs text-ignite"
-            >
-              — Received. The first letter arrives Sunday.
-            </motion.p>
-          )}
-          {status === "error" && (
-            <motion.p
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0 }}
-              className="mt-6 font-mono text-xs text-mist/80"
-              role="alert"
-            >
-              — That email looks incomplete. Try once more.
-            </motion.p>
-          )}
-        </AnimatePresence>
       </Container>
     </section>
   );

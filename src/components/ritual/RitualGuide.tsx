@@ -1,59 +1,47 @@
 import { motion } from "framer-motion";
-import { Container } from "@/components/ui/Container";
-import { Eyebrow } from "@/components/ui/Eyebrow";
-import { rituals } from "@/data/rituals";
+import { Sunrise, Sunset, BookOpen, Bath, CloudRain, User } from "lucide-react";
+
+const rituals = [
+  { icon: Sunrise, label: "Morning Ritual" },
+  { icon: Sunset, label: "Evening Ritual" },
+  { icon: BookOpen, label: "Reading Ritual" },
+  { icon: Bath, label: "Bath Ritual" },
+  { icon: CloudRain, label: "Rain Ritual" },
+  { icon: User, label: "Meditation Ritual" },
+];
 
 export default function RitualGuide() {
   return (
-    <section id="ritual" className="relative bg-dark py-32 md:py-44 border-t border-bone/10">
-      <Container>
-        <div className="mb-16 max-w-2xl">
-          <Eyebrow>Ritual Guide</Eyebrow>
-          <h2 className="mt-6 font-serif text-5xl md:text-6xl leading-[1.05] text-balance">
-            Six invitations
-            <br />
-            <em className="text-mist/70 font-light">to slow the room.</em>
-          </h2>
-        </div>
+    <div id="ritual" className="h-full p-8 md:p-10">
+      <p className="font-sans text-[10px] uppercase tracking-sanctuary text-mist/70">
+        Ritual Guide
+      </p>
 
-        <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {rituals.map((r, i) => (
+      <ul className="mt-8 grid grid-cols-3 sm:grid-cols-6 gap-2">
+        {rituals.map((r, i) => {
+          const Icon = r.icon;
+          return (
             <motion.li
-              key={r.id}
-              initial={{ opacity: 0, y: 32 }}
+              key={r.label}
+              initial={{ opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.8, delay: i * 0.06, ease: [0.16, 1, 0.3, 1] }}
-              whileHover={{ y: -6 }}
-              className="group relative aspect-[4/5] border border-bone/10 p-8 flex flex-col justify-between overflow-hidden transition-colors duration-500 hover:border-ignite/60"
+              transition={{ duration: 0.5, delay: 0.05 * i }}
             >
-              <div
-                className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700"
-                style={{
-                  background:
-                    "radial-gradient(circle at 30% 20%, rgba(229,56,52,0.18), transparent 60%)",
-                }}
-              />
-              <div className="relative flex items-start justify-between">
-                <span className="font-mono text-[10px] uppercase tracking-widest text-mist/40">
-                  0{i + 1}
+              <button className="group w-full h-full min-h-[92px] flex flex-col items-center justify-center gap-2 p-3 rounded-sm border border-bone/10 bg-ink/40 hover:border-ignite/50 hover:bg-ignite/5 transition-all duration-500">
+                <Icon className="h-5 w-5 text-bone/70 group-hover:text-ignite transition-colors" />
+                <span className="text-center font-sans text-[9px] uppercase tracking-widest text-bone/70 group-hover:text-ignite transition-colors leading-tight">
+                  {r.label}
                 </span>
-                <span className="font-mono text-[10px] uppercase tracking-widest text-mist/40">
-                  {r.hour}
-                </span>
-              </div>
-              <div className="relative">
-                <h3 className="font-serif text-4xl text-bone group-hover:text-ignite transition-colors duration-500">
-                  {r.name}
-                </h3>
-                <p className="mt-3 font-serif italic text-mist/60 max-w-[220px]">
-                  {r.invitation}
-                </p>
-              </div>
+              </button>
             </motion.li>
-          ))}
-        </ul>
-      </Container>
-    </section>
+          );
+        })}
+      </ul>
+
+      <p className="mt-6 text-[12px] text-mist/50 max-w-md leading-relaxed">
+        Choose a ritual to see how Enkindle moves with your moment.
+      </p>
+    </div>
   );
 }
