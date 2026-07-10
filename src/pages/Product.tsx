@@ -250,18 +250,23 @@ export default function Product() {
               </div>
 
               {/* Features (mobile 2×2 grid, desktop hidden — uses top bar) */}
-              <div className="mt-8 grid grid-cols-2 gap-5 md:hidden">
+              <div className="mt-8 grid grid-cols-2 gap-4 md:hidden">
                 {features.map(({ icon: Icon, top, label }) => (
-                  <div key={label} className="flex flex-col items-center rounded-xl border border-bone/10 bg-cosmos/20 px-3 py-5 text-center">
-                    <span className="flex h-14 w-14 items-center justify-center rounded-full border border-ignite/40 bg-ink/60">
+                  <div
+                    key={label}
+                    className="flex min-h-[128px] flex-col items-center justify-center gap-3 rounded-xl border border-bone/10 bg-cosmos/20 p-5 text-center"
+                  >
+                    <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-ignite/40 bg-ink/60">
                       <Icon className="h-6 w-6 text-ignite" strokeWidth={1.4} />
                     </span>
-                    <span className="mt-3 font-sans text-[12px] uppercase tracking-widest text-bone leading-tight">
-                      {top}
-                    </span>
-                    <span className="mt-1 font-sans text-[11px] uppercase tracking-widest text-mist/60 leading-tight">
-                      {label}
-                    </span>
+                    <div className="flex flex-col items-center gap-1">
+                      <span className="font-sans text-[12px] uppercase tracking-widest text-bone leading-snug break-words">
+                        {top}
+                      </span>
+                      <span className="font-sans text-[11px] uppercase tracking-widest text-mist/60 leading-snug break-words">
+                        {label}
+                      </span>
+                    </div>
                   </div>
                 ))}
               </div>
@@ -342,12 +347,12 @@ export default function Product() {
                 <p className="font-sans text-[10px] uppercase tracking-sanctuary text-mist/70">
                   Add to Ritual
                 </p>
-                <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-stretch">
-                  <div className="inline-flex h-[52px] items-center justify-between gap-8 rounded-full border border-bone/15 bg-ink/40 px-6 backdrop-blur-md sm:h-auto sm:min-h-[52px] sm:gap-6 sm:px-5 sm:py-3">
+                <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-stretch sm:gap-3">
+                  <div className="flex h-[52px] w-full items-center justify-between rounded-full border border-bone/15 bg-ink/40 px-2 backdrop-blur-md sm:inline-flex sm:w-auto sm:gap-6 sm:px-5">
                     <button
                       aria-label="Decrease quantity"
                       onClick={() => setQty((q) => Math.max(1, q - 1))}
-                      className="flex h-11 w-11 items-center justify-center text-mist/80 transition-colors hover:text-ignite"
+                      className="flex h-12 w-12 items-center justify-center rounded-full text-mist/80 transition-colors hover:text-ignite"
                     >
                       <Minus className="h-4 w-4" />
                     </button>
@@ -355,20 +360,20 @@ export default function Product() {
                     <button
                       aria-label="Increase quantity"
                       onClick={() => setQty((q) => q + 1)}
-                      className="flex h-11 w-11 items-center justify-center text-mist/80 transition-colors hover:text-ignite"
+                      className="flex h-12 w-12 items-center justify-center rounded-full text-mist/80 transition-colors hover:text-ignite"
                     >
                       <Plus className="h-4 w-4" />
                     </button>
                   </div>
-                  <button className="group/add inline-flex flex-1 min-h-[52px] items-center justify-center gap-3 whitespace-nowrap rounded-full bg-morocco px-8 font-sans text-[14px] uppercase tracking-wider text-bone transition-all duration-500 hover:bg-ignite hover:shadow-[0_0_32px_rgba(229,56,52,0.55)] sm:text-[13px]">
+                  <button className="group/add inline-flex h-[52px] w-full flex-1 items-center justify-center gap-3 whitespace-nowrap rounded-full bg-morocco px-8 font-sans text-[14px] uppercase tracking-wider text-bone transition-all duration-500 hover:bg-ignite hover:shadow-[0_0_32px_rgba(229,56,52,0.55)] sm:text-[13px]">
                     Add to Ritual
                     <ArrowRight className="h-4 w-4 transition-transform duration-500 group-hover/add:translate-x-1" />
                   </button>
                 </div>
-                <div className="mt-4 text-center sm:text-left">
+                <div className="mt-5 text-center sm:mt-4 sm:text-left">
                   <Link
                     to="/collection"
-                    className="font-sans text-[11px] uppercase tracking-wider text-mist/70 underline-offset-4 hover:text-ignite hover:underline"
+                    className="inline-flex min-h-[44px] items-center justify-center font-sans text-[12px] uppercase tracking-wider text-mist/70 underline-offset-4 hover:text-ignite hover:underline sm:text-[11px]"
                   >
                     Explore other moods
                   </Link>
