@@ -1,5 +1,6 @@
 import { Routes, Route } from "react-router-dom";
 import { useLenis } from "@/hooks/useLenis";
+import ScrollToTop from "@/components/system/ScrollToTop";
 import Layout from "@/components/layout/Layout";
 import Home from "@/pages/Home";
 import Collection from "@/pages/Collection";
