@@ -88,16 +88,16 @@ function RitualCard({ ritual, index }: { ritual: Ritual; index: number }) {
         <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent" />
       </div>
 
-      <div className="relative flex flex-1 flex-col p-5 sm:p-6 md:p-5">
+      <div className="relative flex flex-1 flex-col p-3.5 sm:p-5 md:p-5">
         {/* Emotional indicators */}
-        <div className="grid grid-cols-3 gap-2 pb-4 border-b border-bone/10">
+        <div className="grid grid-cols-3 gap-1.5 pb-4 border-b border-bone/10">
           {[
             { label: "Calm", val: ritual.calm, color: "#C9D3D3" },
             { label: "Focus", val: ritual.focus, color: "#A31E22" },
             { label: "Warmth", val: ritual.warmth, color: "#E53834" },
           ].map((m) => (
-            <div key={m.label} className="text-center">
-              <p className="font-sans text-[10px] md:text-[9px] uppercase tracking-sanctuary text-mist/70">
+            <div key={m.label} className="min-w-0 text-center">
+              <p className="font-sans text-[9px] sm:text-[10px] md:text-[9px] uppercase tracking-wider md:tracking-sanctuary text-mist/70">
                 {m.label}
               </p>
               <Dots level={m.val} color={m.color} />
@@ -105,36 +105,37 @@ function RitualCard({ ritual, index }: { ritual: Ritual; index: number }) {
           ))}
         </div>
 
-        <div className="mt-5 md:mt-4">
-          <h3 className="font-serif leading-tight text-bone [font-size:clamp(1.5rem,5vw,1.9rem)] md:text-2xl">
+        <div className="mt-4 sm:mt-5 md:mt-4">
+          <h3 className="font-serif leading-tight text-bone [font-size:clamp(1.35rem,5.2vw,1.9rem)] md:text-2xl break-words">
             {ritual.name}
           </h3>
-          <p className="mt-2 font-sans text-[13px] md:text-xs text-mist/70 leading-snug">
+          <p className="mt-2 font-sans text-[12px] sm:text-[13px] md:text-xs text-mist/70 leading-snug">
             {ritual.tagline}
           </p>
           <div className="mt-3 h-px w-10 bg-ignite" />
         </div>
 
         {/* Premium details */}
-        <div className="mt-6 md:mt-5 grid grid-cols-4 gap-2 text-center">
+        <div className="mt-5 md:mt-5 grid grid-cols-4 gap-1 sm:gap-2 text-center">
           {[
             { icon: Clock, label: "50 Hrs" },
-            { icon: Leaf, label: "Soy Wax" },
+            { icon: Leaf, label: "Soy" },
             { icon: Feather, label: "Cotton" },
-            { icon: Package, label: "Made BD" },
+            { icon: Package, label: "BD" },
           ].map(({ icon: Icon, label }) => (
-            <div key={label} className="flex flex-col items-center gap-1.5">
+            <div key={label} className="flex min-w-0 flex-col items-center gap-1.5">
               <Icon className="h-4 w-4 shrink-0 text-mist/70" strokeWidth={1.4} />
-              <span className="font-sans text-[10px] md:text-[9px] uppercase tracking-wider text-mist/60 leading-tight">
+              <span className="font-sans text-[9px] sm:text-[10px] md:text-[9px] uppercase tracking-wider text-mist/60 leading-tight">
                 {label}
               </span>
             </div>
           ))}
         </div>
 
-        <p className="mt-5 md:mt-4 text-center font-sans text-[10px] md:text-[9px] uppercase tracking-wider text-mist/50">
+        <p className="mt-5 md:mt-4 text-center font-sans text-[9px] sm:text-[10px] md:text-[9px] uppercase tracking-wider text-mist/50">
           Small Batch · Hand Poured
         </p>
+
 
         <div className="mt-auto pt-5 md:pt-4">
           <div className="border-t border-bone/10 pt-4">
