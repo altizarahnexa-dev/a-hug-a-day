@@ -26,13 +26,13 @@ export default function WhisperedConfessions() {
               transition={{ duration: 0.8, delay: i * 0.12 }}
               className="group relative overflow-hidden rounded-sm border border-bone/10 bg-ink hover:border-ignite/40 transition-colors duration-500"
             >
-              <div className="grid grid-cols-2 items-stretch min-h-[150px]">
+              <div className="grid grid-cols-2 items-stretch min-h-[170px] md:min-h-[190px]">
                 {/* Quote side */}
-                <div className="relative flex flex-col justify-center p-5 md:p-6">
-                  <p className="font-serif italic text-bone leading-snug text-[15px] md:text-base">
+                <div className="relative flex flex-col items-center justify-center text-center p-6 md:p-8">
+                  <p className="font-serif italic text-bone leading-snug text-lg md:text-xl">
                     &ldquo;{t.quote}&rdquo;
                   </p>
-                  <span className="mt-3 h-px w-8 bg-ignite/70" />
+                  <span className="mt-4 h-px w-10 bg-ignite/70" />
                 </div>
                 {/* Image side */}
                 <div className="relative overflow-hidden">
@@ -44,8 +44,8 @@ export default function WhisperedConfessions() {
                     loading="lazy"
                     className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1800ms] group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/40 to-transparent" />
-                  <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_60%_55%,rgba(229,56,52,0.25),transparent_65%)]" />
+                  <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/30 to-transparent" />
+                  <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_65%_55%,rgba(229,56,52,0.28),transparent_65%)]" />
                 </div>
               </div>
             </motion.li>
