@@ -17,7 +17,7 @@ export default function Journal() {
       className="relative bg-cosmos py-14 md:py-16 border-t border-bone/10"
     >
       <Container>
-        <div className="grid gap-4 md:grid-cols-2 md:min-h-[360px]">
+        <div className="grid gap-4 md:grid-cols-3 md:min-h-[260px]">
           {/* Left: full-height image */}
           <motion.figure
             initial={{ opacity: 0, scale: 1.03 }}
