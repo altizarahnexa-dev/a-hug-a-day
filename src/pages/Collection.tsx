@@ -172,10 +172,10 @@ export default function Collection() {
                 <span className="absolute inset-0 rotate-45 bg-ignite" style={{ clipPath: "polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)" }} />
               </span>
             </div>
-            <h1 className="font-serif text-5xl md:text-6xl lg:text-7xl text-bone tracking-tight">
+            <h1 className="font-serif text-bone tracking-tight [font-size:clamp(3rem,8vw,4rem)] md:text-6xl lg:text-7xl leading-[1.05]">
               Find Your Feeling.
             </h1>
-            <p className="mt-5 font-sans text-sm md:text-base text-mist/75 leading-relaxed">
+            <p className="mt-5 font-sans text-mist/75 leading-relaxed [font-size:clamp(1rem,3.5vw,1.05rem)] md:text-base">
               Every room asks for something different.
               <br />
               Find the atmosphere waiting for yours.
