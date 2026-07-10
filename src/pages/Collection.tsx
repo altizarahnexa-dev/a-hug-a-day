@@ -290,26 +290,26 @@ export default function Collection() {
                   <button
                     key={label}
                     onClick={() => setCategory(label)}
-                    className={`group/pill relative inline-flex h-14 items-center justify-center gap-2 rounded-full border px-3 font-sans text-[10px] uppercase tracking-wider backdrop-blur-md transition-all duration-500 active:scale-[0.98] ${
+                    className={`group/pill relative inline-flex min-h-[64px] flex-col items-center justify-center gap-1.5 rounded-2xl border px-2 py-3 font-sans text-[12px] uppercase tracking-wider backdrop-blur-md transition-all duration-500 active:scale-[0.98] ${
                       active
                         ? "border-ignite/50 bg-morocco text-bone shadow-[inset_0_0_20px_rgba(229,56,52,0.35),0_0_22px_rgba(229,56,52,0.4)]"
                         : "border-bone/15 bg-ink/40 text-bone"
                     }`}
                   >
                     <Icon
-                      className={`h-3.5 w-3.5 ${active ? "text-bone" : "text-mist/70"}`}
+                      className={`h-4 w-4 ${active ? "text-bone" : "text-mist/70"}`}
                       strokeWidth={1.6}
                     />
-                    <span>{label}</span>
+                    <span className="leading-none">{label}</span>
                   </button>
                 );
               })}
             </div>
-            <p className="mt-6 text-center font-sans text-[10px] uppercase tracking-sanctuary text-mist/50">
+            <p className="mt-7 text-center font-sans text-[12px] uppercase tracking-sanctuary text-mist/50">
               Scroll to explore rituals
             </p>
-            <div className="mt-1 flex justify-center">
-              <ChevronDown className="h-4 w-4 text-mist/40" />
+            <div className="mt-2 flex justify-center">
+              <ChevronDown className="h-5 w-5 text-mist/40" />
             </div>
           </div>
 
