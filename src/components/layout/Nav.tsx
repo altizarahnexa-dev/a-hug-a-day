@@ -301,10 +301,11 @@ function MobileDrawer({ onClose, count, lastItem, pathname }: DrawerProps) {
             <Link
               to={lastItem ? `/collection/${lastItem.id}` : "/collection"}
               onClick={onClose}
-              className="group relative flex items-center gap-4 rounded-2xl border border-bone/10 p-3.5 overflow-hidden"
+              className="group relative flex items-center gap-4 rounded-2xl p-3.5 overflow-hidden"
               style={{
-                background:
-                  "linear-gradient(135deg, rgba(255,255,255,0.04), rgba(255,255,255,0.015))",
+                background: "rgba(73,17,17,0.45)",
+                border: "1px solid rgba(244,242,242,0.08)",
+                boxShadow: "0 1px 2px rgba(0,0,0,0.25)",
                 backdropFilter: "blur(12px)",
                 WebkitBackdropFilter: "blur(12px)",
               }}
