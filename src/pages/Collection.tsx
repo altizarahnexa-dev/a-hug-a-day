@@ -199,10 +199,12 @@ export default function Collection() {
               </span>
               <div className="relative inline-flex items-center">
                 <select
+                  aria-label="Sort collection"
                   value={sort}
                   onChange={(e) => setSort(e.target.value as (typeof sortTabs)[number])}
                   className="appearance-none bg-transparent pr-7 font-sans text-[16px] uppercase tracking-wider text-bone leading-none focus:outline-none"
                 >
+
                   {sortTabs.map((tab) => (
                     <option key={tab} value={tab} className="bg-ink text-bone">
                       {tab}
