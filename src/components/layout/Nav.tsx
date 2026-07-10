@@ -1,15 +1,15 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Container } from "@/components/ui/Container";
 
 const links = [
-  { label: "Rituals", href: "#ritual" },
-  { label: "Collection", href: "#journey" },
-  { label: "Journal", href: "#journal" },
-  { label: "About", href: "#founder" },
+  { label: "Rituals", href: "/#ritual" },
+  { label: "Collection", href: "/collection" },
+  { label: "Journal", href: "/#journal" },
+  { label: "About", href: "/#founder" },
 ];
 
 export default function Nav() {
