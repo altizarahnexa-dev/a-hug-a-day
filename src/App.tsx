@@ -35,6 +35,8 @@ import PaymentMethods from "@/pages/account/PaymentMethods";
 export default function App() {
   useLenis();
   return (
+    <>
+    <ScrollToTop />
     <Routes>
       <Route element={<Layout />}>
         <Route path="/" element={<Home />} />
