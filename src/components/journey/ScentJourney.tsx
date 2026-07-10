@@ -18,7 +18,8 @@ export default function ScentJourney() {
 
       <div className="mt-8 relative">
         <div className="absolute left-6 right-6 top-6 h-px bg-ignite/30 hidden sm:block" />
-        <ol className="grid grid-cols-5 gap-2 relative">
+        <div className="absolute left-6 top-6 bottom-6 w-px bg-ignite/30 sm:hidden" />
+        <ol className="grid grid-cols-1 sm:grid-cols-5 gap-4 sm:gap-2 relative">
           {steps.map((s, i) => {
             const Icon = s.icon;
             return (
@@ -28,25 +29,28 @@ export default function ScentJourney() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: 0.6, delay: 0.1 + i * 0.08 }}
-                className="flex flex-col items-center text-center"
+                className="flex flex-row sm:flex-col items-center sm:text-center gap-3 sm:gap-0"
               >
                 <span
-                  className="flex h-12 w-12 items-center justify-center rounded-full border border-ignite/50 bg-ink/60"
+                  className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-ignite/50 bg-ink/60"
                   aria-hidden
                 >
                   <Icon className="h-5 w-5 text-ignite" />
                 </span>
-                <span className="mt-3 font-sans text-[9px] uppercase tracking-widest text-ignite">
-                  {s.label}
-                </span>
-                <span className="mt-1 text-[11px] leading-snug text-mist/70">
-                  {s.body}
-                </span>
+                <div className="flex flex-col sm:items-center sm:mt-3">
+                  <span className="font-sans text-[9px] uppercase tracking-widest text-ignite">
+                    {s.label}
+                  </span>
+                  <span className="sm:mt-1 text-[11px] leading-snug text-mist/70">
+                    {s.body}
+                  </span>
+                </div>
               </motion.li>
             );
           })}
         </ol>
       </div>
+
     </div>
   );
 }

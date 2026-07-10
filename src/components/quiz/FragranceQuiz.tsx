@@ -34,7 +34,7 @@ export default function FragranceQuiz() {
           What does your evening need today?
         </h2>
 
-        <ul className="mt-12 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+        <ul className="mt-12 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
           {options.map((o) => {
             const Icon = o.icon;
             const isActive = o.id === selected;
@@ -43,26 +43,30 @@ export default function FragranceQuiz() {
                 <button
                   onClick={() => setSelected(o.id)}
                   aria-pressed={isActive}
-                  className={`group relative w-full h-full min-h-[130px] flex flex-col items-center justify-center gap-3 p-6 rounded-sm border transition-all duration-500 ${
+                  className={`group relative w-full h-full sm:min-h-[130px] flex flex-row sm:flex-col items-center justify-start sm:justify-center gap-3 px-5 py-4 sm:p-6 rounded-sm border transition-all duration-500 ${
                     isActive
                       ? "border-ignite bg-ignite/5 ignite-glow"
                       : "border-bone/10 bg-ink/40 hover:border-bone/30 hover:bg-ink/60"
                   }`}
                 >
                   <Icon
-                    className={`h-6 w-6 transition-colors duration-500 ${isActive ? "text-ignite" : "text-bone/70 group-hover:text-bone"}`}
+                    className={`h-5 w-5 sm:h-6 sm:w-6 shrink-0 transition-colors duration-500 ${isActive ? "text-ignite" : "text-bone/70 group-hover:text-bone"}`}
                     aria-hidden
                   />
                   <span
-                    className={`text-center font-sans text-[11px] uppercase tracking-widest leading-tight ${isActive ? "text-ignite" : "text-bone/80"}`}
+                    className={`text-left sm:text-center font-sans text-[11px] uppercase tracking-widest leading-tight ${isActive ? "text-ignite" : "text-bone/80"}`}
                   >
                     {o.label}
                   </span>
+                  {isActive && (
+                    <span className="sm:hidden ml-auto h-1.5 w-1.5 rounded-full bg-ignite" aria-hidden />
+                  )}
                 </button>
               </li>
             );
           })}
         </ul>
+
 
         {/* Recommendation card */}
         <div className="mt-10 relative overflow-hidden rounded-sm border border-ignite/40 bg-ink/60 ignite-glow">
