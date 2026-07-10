@@ -277,7 +277,40 @@ export default function Collection() {
       {/* Category filter */}
       <section className="bg-ink py-10">
         <Container>
-          <div className="flex items-center gap-4">
+          {/* Mobile: 2 rows, 3 per row */}
+          <div className="md:hidden">
+            <div className="grid grid-cols-3 gap-3">
+              {categories.map(({ label, icon: Icon }) => {
+                const active = category === label;
+                return (
+                  <button
+                    key={label}
+                    onClick={() => setCategory(label)}
+                    className={`group/pill relative inline-flex h-14 items-center justify-center gap-2 rounded-full border px-3 font-sans text-[10px] uppercase tracking-wider backdrop-blur-md transition-all duration-500 active:scale-[0.98] ${
+                      active
+                        ? "border-ignite/50 bg-morocco text-bone shadow-[inset_0_0_20px_rgba(229,56,52,0.35),0_0_22px_rgba(229,56,52,0.4)]"
+                        : "border-bone/15 bg-ink/40 text-bone"
+                    }`}
+                  >
+                    <Icon
+                      className={`h-3.5 w-3.5 ${active ? "text-bone" : "text-mist/70"}`}
+                      strokeWidth={1.6}
+                    />
+                    <span>{label}</span>
+                  </button>
+                );
+              })}
+            </div>
+            <p className="mt-6 text-center font-sans text-[10px] uppercase tracking-sanctuary text-mist/50">
+              Scroll to explore rituals
+            </p>
+            <div className="mt-1 flex justify-center">
+              <ChevronDown className="h-4 w-4 text-mist/40" />
+            </div>
+          </div>
+
+          {/* Desktop: single row with arrows */}
+          <div className="hidden md:flex items-center gap-4">
             <button
               aria-label="Scroll categories left"
               className="group/arrow flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-bone/15 bg-ink/40 text-mist/70 backdrop-blur-md transition-all duration-500 hover:border-ignite/60 hover:bg-ignite/10 hover:text-bone hover:shadow-[0_0_24px_rgba(229,56,52,0.4)]"
@@ -327,6 +360,7 @@ export default function Collection() {
           </div>
         </Container>
       </section>
+
 
       {/* Grid */}
       <section className="bg-ink py-10">
