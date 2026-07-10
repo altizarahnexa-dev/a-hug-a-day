@@ -49,17 +49,17 @@ export default function Dashboard() {
       >
         <ul className="divide-y divide-bone/10">
           {recent.map((o) => (
-            <li key={o.id} className="flex flex-wrap items-center gap-4 py-4">
-              <Package className="h-4 w-4 text-ignite" strokeWidth={1.6} />
-              <div className="min-w-0 flex-1">
-                <p className="font-serif text-lg text-bone">{o.id}</p>
+            <li key={o.id} className="flex flex-wrap items-center gap-x-4 gap-y-2 py-4">
+              <Package className="h-4 w-4 shrink-0 text-ignite" strokeWidth={1.6} />
+              <div className="min-w-0 flex-1 basis-[calc(100%-2rem)] sm:basis-auto">
+                <p className="font-serif text-lg text-bone break-all">{o.id}</p>
                 <p className="font-mono text-[10px] uppercase tracking-widest text-mist/50">{o.date}</p>
               </div>
               <span className="font-sans text-[11px] uppercase tracking-wider text-mist/70">{o.status}</span>
               <span className="font-serif text-bone tabular-nums">{o.total}</span>
               <Link
                 to={`/account/orders/${o.id}`}
-                className="font-sans text-[11px] uppercase tracking-wider text-ignite hover:text-bone"
+                className="ml-auto font-sans text-[11px] uppercase tracking-wider text-ignite hover:text-bone"
               >
                 Details →
               </Link>
