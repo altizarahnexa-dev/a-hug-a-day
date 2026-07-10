@@ -17,7 +17,7 @@ export default function Journal() {
       className="relative bg-cosmos py-14 md:py-16 border-t border-bone/10"
     >
       <Container>
-        <div className="grid gap-4 md:grid-cols-2 md:min-h-[360px]">
+        <div className="grid gap-4 md:grid-cols-3 md:min-h-[260px]">
           {/* Left: full-height image */}
           <motion.figure
             initial={{ opacity: 0, scale: 1.03 }}
@@ -38,7 +38,7 @@ export default function Journal() {
           </motion.figure>
 
           {/* Right: heading + cards */}
-          <div className="flex flex-col justify-between gap-6 py-2 md:py-4 md:pl-4">
+          <div className="md:col-span-2 flex flex-col justify-between gap-5 py-2 md:py-2 md:pl-4">
             <div>
               <p className="font-serif text-2xl md:text-3xl uppercase tracking-wide text-bone">
                 From the Journal
