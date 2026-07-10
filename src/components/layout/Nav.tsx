@@ -5,7 +5,7 @@ import { Menu, X, Search, User, ShoppingBag } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Container } from "@/components/ui/Container";
 import { useCart } from "@/context/CartContext";
-import logoAsset from "@/assets/enkindle-logo.jpg.asset.json";
+import logoAsset from "@/assets/enkindle-logo.png.asset.json";
 import { useBagFeedback } from "@/components/feedback/BagFeedback";
 
 const links = [
@@ -57,7 +57,11 @@ export default function Nav() {
           <img
             src={logoAsset.url}
             alt="Enkindle"
-            className="h-8 w-auto sm:h-9 select-none"
+            fetchPriority="high"
+            decoding="async"
+            width={220}
+            height={42}
+            className="h-8 md:h-[38px] lg:h-[42px] w-auto select-none object-contain [image-rendering:auto]"
             draggable={false}
           />
           <span className="mt-1 font-sans text-[9px] tracking-[0.24em] text-mist/60 uppercase">
