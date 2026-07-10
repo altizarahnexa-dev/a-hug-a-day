@@ -345,37 +345,37 @@ export default function Product() {
 
 
               {/* Add to Ritual */}
-              <div className="mt-12">
+              <div className="mt-14 md:mt-12">
                 <p className="font-sans text-[10px] uppercase tracking-sanctuary text-mist/70">
                   Add to Ritual
                 </p>
-                <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-stretch sm:gap-3">
-                  <div className="flex h-[52px] w-full items-center justify-between rounded-full border border-bone/15 bg-ink/40 px-2 backdrop-blur-md sm:inline-flex sm:w-auto sm:gap-6 sm:px-5">
+                <div className="mt-5 flex flex-row items-stretch gap-3 md:mt-4">
+                  <div className="flex h-12 w-[120px] shrink-0 items-center justify-between rounded-full border border-bone/15 bg-ink/40 px-1 backdrop-blur-md md:h-auto md:min-h-[52px] md:w-auto md:gap-6 md:px-5 md:py-3">
                     <button
                       aria-label="Decrease quantity"
                       onClick={() => setQty((q) => Math.max(1, q - 1))}
-                      className="flex h-12 w-12 items-center justify-center rounded-full text-mist/80 transition-colors hover:text-ignite"
+                      className="flex h-10 w-10 items-center justify-center rounded-full text-mist/80 transition-colors hover:text-ignite md:h-8 md:w-8"
                     >
                       <Minus className="h-4 w-4" />
                     </button>
-                    <span className="font-serif text-xl text-bone tabular-nums sm:text-lg">{qty}</span>
+                    <span className="font-serif text-lg text-bone tabular-nums">{qty}</span>
                     <button
                       aria-label="Increase quantity"
                       onClick={() => setQty((q) => q + 1)}
-                      className="flex h-12 w-12 items-center justify-center rounded-full text-mist/80 transition-colors hover:text-ignite"
+                      className="flex h-10 w-10 items-center justify-center rounded-full text-mist/80 transition-colors hover:text-ignite md:h-8 md:w-8"
                     >
                       <Plus className="h-4 w-4" />
                     </button>
                   </div>
-                  <button className="group/add inline-flex h-[52px] w-full flex-1 items-center justify-center gap-3 whitespace-nowrap rounded-full bg-morocco px-8 font-sans text-[14px] uppercase tracking-wider text-bone transition-all duration-500 hover:bg-ignite hover:shadow-[0_0_32px_rgba(229,56,52,0.55)] sm:text-[13px]">
+                  <button className="group/add inline-flex h-[52px] flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-morocco px-5 font-sans text-[13px] uppercase tracking-wider text-bone transition-all duration-500 hover:bg-ignite hover:shadow-[0_0_32px_rgba(229,56,52,0.55)] md:h-auto md:min-h-[52px] md:gap-3 md:px-8 md:text-[13px]">
                     Add to Ritual
                     <ArrowRight className="h-4 w-4 transition-transform duration-500 group-hover/add:translate-x-1" />
                   </button>
                 </div>
-                <div className="mt-5 text-center sm:mt-4 sm:text-left">
+                <div className="mt-6 text-center md:mt-4 md:text-left">
                   <Link
                     to="/collection"
-                    className="inline-flex min-h-[44px] items-center justify-center font-sans text-[12px] uppercase tracking-wider text-mist/70 underline-offset-4 hover:text-ignite hover:underline sm:text-[11px]"
+                    className="inline-flex min-h-[44px] items-center justify-center font-sans text-[12px] uppercase tracking-wider text-mist/70 underline-offset-4 hover:text-ignite hover:underline md:text-[11px]"
                   >
                     Explore other moods
                   </Link>
