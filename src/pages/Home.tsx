@@ -8,6 +8,7 @@ import PremiumDetails from "@/components/details/PremiumDetails";
 import WhisperedConfessions from "@/components/testimonials/WhisperedConfessions";
 import Journal from "@/components/journal/Journal";
 import Newsletter from "@/components/newsletter/Newsletter";
+import FinalCTA from "@/components/cta/FinalCTA";
 import { Container } from "@/components/ui/Container";
 
 export default function Home() {
