@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { Container } from "@/components/ui/Container";
+import logoAsset from "@/assets/enkindle-logo.png.asset.json";
 
 const columns: { heading: string; links: { label: string; to: string }[] }[] = [
   {
@@ -37,11 +38,19 @@ export default function Footer() {
       <Container className="py-16 md:py-20">
         <div className="grid gap-12 sm:gap-14 md:gap-16 md:grid-cols-12">
           <div className="md:col-span-5">
-            <Link to="/" className="font-serif text-bone tracking-widest [font-size:clamp(2rem,7vw,2.5rem)]">
-              ENKINDLE
-              <span className="text-ignite">.</span>
+            <Link to="/" aria-label="Enkindle — home" className="inline-block">
+              <img
+                src={logoAsset.url}
+                alt="Enkindle"
+                loading="lazy"
+                decoding="async"
+                width={293}
+                height={56}
+                className="h-[42px] md:h-[50px] lg:h-[56px] w-auto object-contain select-none"
+                draggable={false}
+              />
             </Link>
-            <p className="mt-4 max-w-sm font-serif italic text-mist/70 [font-size:clamp(1rem,3.6vw,1.05rem)] leading-relaxed">
+            <p className="mt-6 max-w-sm font-serif italic text-mist/70 [font-size:clamp(1rem,3.6vw,1.05rem)] leading-relaxed">
               Rituals of presence, hand-poured in small batches. A daily return to
               yourself.
             </p>
