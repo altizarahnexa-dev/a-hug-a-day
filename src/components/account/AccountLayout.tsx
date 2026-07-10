@@ -32,11 +32,11 @@ export default function AccountLayout() {
       />
       <section className="bg-ink pb-24">
         <Container>
-          <div className="grid gap-8 lg:grid-cols-[260px_1fr] lg:gap-12">
-            <aside className="lg:sticky lg:top-28 lg:self-start">
+          <div className="grid w-full gap-8 lg:grid-cols-[260px_1fr] lg:gap-12">
+            <aside className="min-w-0 lg:sticky lg:top-28 lg:self-start">
               <nav
                 aria-label="Account"
-                className="flex flex-row gap-2 overflow-x-auto rounded-2xl border border-bone/10 bg-cosmos/30 p-2 lg:flex-col lg:overflow-visible lg:p-3"
+                className="-mx-1 flex max-w-full flex-row gap-2 overflow-x-auto rounded-2xl border border-bone/10 bg-cosmos/30 p-2 [scrollbar-width:none] [-ms-overflow-style:none] [scroll-snap-type:x_mandatory] lg:mx-0 lg:flex-col lg:overflow-visible lg:p-3 [&::-webkit-scrollbar]:hidden"
               >
                 {links.map(({ to, label, icon: Icon, end }) => (
                   <NavLink
@@ -44,7 +44,7 @@ export default function AccountLayout() {
                     to={to}
                     end={end}
                     className={({ isActive }) =>
-                      `group flex min-h-[48px] items-center gap-3 whitespace-nowrap rounded-xl px-4 py-3 font-sans text-[11px] uppercase tracking-wider transition-all duration-500 ${
+                      `group flex min-h-[48px] shrink-0 items-center gap-3 whitespace-nowrap rounded-xl px-4 py-3 font-sans text-[11px] uppercase tracking-wider transition-all duration-500 [scroll-snap-align:start] lg:shrink ${
                         isActive
                           ? "bg-morocco text-bone shadow-[inset_0_0_18px_rgba(229,56,52,0.35)]"
                           : "text-mist/70 hover:bg-ink/60 hover:text-bone"
@@ -57,7 +57,7 @@ export default function AccountLayout() {
                 ))}
                 <button
                   type="button"
-                  className="mt-1 flex min-h-[48px] items-center gap-3 rounded-xl px-4 py-3 font-sans text-[11px] uppercase tracking-wider text-mist/50 transition-colors hover:text-ignite lg:mt-2"
+                  className="mt-0 flex min-h-[48px] shrink-0 items-center gap-3 whitespace-nowrap rounded-xl px-4 py-3 font-sans text-[11px] uppercase tracking-wider text-mist/50 transition-colors hover:text-ignite lg:mt-2 lg:shrink"
                 >
                   <LogOut className="h-4 w-4" strokeWidth={1.6} />
                   <span>Sign Out</span>
@@ -69,7 +69,7 @@ export default function AccountLayout() {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-              className="min-w-0"
+              className="min-w-0 max-w-full"
             >
               <Outlet />
             </motion.div>
