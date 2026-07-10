@@ -526,14 +526,17 @@ export default function Product() {
         </Container>
       </section>
 
+      {/* Spacer so sticky bar never overlaps content on mobile */}
+      <div aria-hidden className="h-20 md:hidden" />
+
       {/* MOBILE STICKY CTA */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-bone/10 bg-ink/95 px-4 py-3 backdrop-blur-md md:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-bone/10 bg-ink/95 px-4 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur-md md:hidden">
         <div className="flex items-center gap-3">
-          <div className="flex flex-col">
-            <span className="font-sans text-[9px] uppercase tracking-wider text-mist/60">Noir Cuir</span>
-            <span className="font-serif text-base text-bone leading-none">BDT 2,800</span>
+          <div className="flex flex-col leading-tight">
+            <span className="font-sans text-[10px] uppercase tracking-wider text-mist/60">Noir Cuir</span>
+            <span className="mt-0.5 font-serif text-[22px] font-medium text-bone leading-none">BDT 2,800</span>
           </div>
-          <button className="group/mcta ml-auto inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-morocco px-6 font-sans text-[13px] font-semibold uppercase tracking-wider text-bone hover:bg-ignite transition-all duration-500">
+          <button className="group/mcta ml-auto inline-flex h-12 min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-morocco px-5 font-sans text-[12px] uppercase tracking-wider text-bone hover:bg-ignite transition-all duration-500">
             Add to Ritual
             <ArrowRight className="h-4 w-4 transition-transform duration-500 group-hover/mcta:translate-x-1" />
           </button>
