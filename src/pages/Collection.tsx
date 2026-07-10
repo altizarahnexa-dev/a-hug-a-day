@@ -249,35 +249,43 @@ export default function Collection() {
       </section>
 
       {/* Category filter */}
-      <section className="bg-ink py-8">
+      <section className="bg-ink py-10">
         <Container>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-4">
             <button
               aria-label="Scroll categories left"
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-bone/15 text-mist/70 hover:border-ignite/50 hover:text-ignite transition-colors"
+              className="group/arrow flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-bone/15 bg-ink/40 text-mist/70 backdrop-blur-md transition-all duration-500 hover:border-ignite/60 hover:bg-ignite/10 hover:text-bone hover:shadow-[0_0_24px_rgba(229,56,52,0.4)]"
             >
-              <ChevronLeft className="h-4 w-4" />
+              <ChevronLeft className="h-5 w-5 transition-transform duration-500 group-hover/arrow:-translate-x-0.5" />
             </button>
 
             <div className="flex-1 overflow-x-auto scrollbar-none">
-              <div className="flex items-center gap-3 min-w-max">
+              <div className="flex items-center justify-between gap-3 min-w-max">
                 {categories.map(({ label, icon: Icon }) => {
                   const active = category === label;
                   return (
                     <button
                       key={label}
                       onClick={() => setCategory(label)}
-                      className={`group/pill inline-flex items-center gap-2.5 rounded-full border px-5 py-2.5 font-sans text-[11px] uppercase tracking-wider transition-all duration-500 ${
+                      className={`group/pill relative inline-flex h-16 items-center gap-3 rounded-full border px-8 font-sans text-[11px] uppercase tracking-wider backdrop-blur-md transition-all duration-500 hover:-translate-y-0.5 ${
                         active
-                          ? "border-transparent bg-morocco text-bone shadow-[0_0_24px_rgba(229,56,52,0.45)]"
-                          : "border-bone/15 text-mist/80 hover:border-ignite/50 hover:text-bone hover:shadow-[0_0_18px_rgba(229,56,52,0.25)]"
+                          ? "border-ignite/50 bg-morocco text-bone shadow-[inset_0_0_20px_rgba(229,56,52,0.35),0_0_28px_rgba(229,56,52,0.45)]"
+                          : "border-bone/15 bg-ink/40 text-bone hover:border-ignite hover:shadow-[0_0_22px_rgba(229,56,52,0.35)]"
                       }`}
                     >
                       <Icon
-                        className={`h-3.5 w-3.5 ${active ? "text-bone" : "text-ignite"}`}
+                        className={`h-4 w-4 transition-colors ${
+                          active ? "text-bone" : "text-mist/70 group-hover/pill:text-ignite"
+                        }`}
                         strokeWidth={1.6}
                       />
-                      {label}
+                      <span>{label}</span>
+                      {active && (
+                        <motion.span
+                          layoutId="category-underline"
+                          className="absolute bottom-3 left-1/2 h-px w-8 -translate-x-1/2 bg-bone"
+                        />
+                      )}
                     </button>
                   );
                 })}
@@ -286,9 +294,9 @@ export default function Collection() {
 
             <button
               aria-label="Scroll categories right"
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-bone/15 text-mist/70 hover:border-ignite/50 hover:text-ignite transition-colors"
+              className="group/arrow flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-bone/15 bg-ink/40 text-mist/70 backdrop-blur-md transition-all duration-500 hover:border-ignite/60 hover:bg-ignite/10 hover:text-bone hover:shadow-[0_0_24px_rgba(229,56,52,0.4)]"
             >
-              <ChevronRight className="h-4 w-4" />
+              <ChevronRight className="h-5 w-5 transition-transform duration-500 group-hover/arrow:translate-x-0.5" />
             </button>
           </div>
         </Container>
