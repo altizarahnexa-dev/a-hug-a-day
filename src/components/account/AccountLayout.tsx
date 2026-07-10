@@ -22,6 +22,12 @@ const links = [
 ];
 
 export default function AccountLayout() {
+  const scrollTabStyle = {
+    flex: "0 0 auto",
+    scrollSnapAlign: "start",
+    whiteSpace: "nowrap",
+  } as const;
+
   return (
     <>
       <PageHero
@@ -36,15 +42,28 @@ export default function AccountLayout() {
             <aside className="w-full min-w-0 max-w-full lg:sticky lg:top-28 lg:self-start">
               <nav
                 aria-label="Account"
-                className="flex w-full max-w-full flex-nowrap gap-2 overflow-x-auto overflow-y-hidden rounded-2xl border border-bone/10 bg-cosmos/30 p-2 [scroll-snap-type:x_mandatory] [scrollbar-width:none] [-ms-overflow-style:none] [-webkit-overflow-scrolling:touch] lg:flex-col lg:overflow-visible lg:p-3 [&::-webkit-scrollbar]:hidden"
+                style={{
+                  overflowX: "auto",
+                  overflowY: "hidden",
+                  display: "flex",
+                  flexWrap: "nowrap",
+                  scrollSnapType: "x mandatory",
+                  WebkitOverflowScrolling: "touch",
+                  scrollbarWidth: "none",
+                  width: "100%",
+                  maxWidth: "100%",
+                  boxSizing: "border-box",
+                }}
+                className="gap-2 rounded-2xl border border-bone/10 bg-cosmos/30 p-2 [-ms-overflow-style:none] lg:flex-col lg:p-3 [&::-webkit-scrollbar]:hidden"
               >
                 {links.map(({ to, label, icon: Icon, end }) => (
                   <NavLink
                     key={to}
                     to={to}
                     end={end}
+                    style={scrollTabStyle}
                     className={({ isActive }) =>
-                      `group flex min-h-[48px] flex-[0_0_auto] items-center gap-3 whitespace-nowrap rounded-xl px-4 py-3 font-sans text-[11px] uppercase tracking-wider transition-all duration-500 [scroll-snap-align:start] ${
+                      `group flex min-h-[48px] items-center gap-3 rounded-xl px-4 py-3 font-sans text-[11px] uppercase tracking-wider transition-all duration-500 ${
                         isActive
                           ? "bg-morocco text-bone shadow-[inset_0_0_18px_rgba(229,56,52,0.35)]"
                           : "text-mist/70 hover:bg-ink/60 hover:text-bone"
@@ -57,7 +76,8 @@ export default function AccountLayout() {
                 ))}
                 <button
                   type="button"
-                  className="mt-0 flex min-h-[48px] flex-[0_0_auto] items-center gap-3 whitespace-nowrap rounded-xl px-4 py-3 font-sans text-[11px] uppercase tracking-wider text-mist/50 transition-colors hover:text-ignite lg:mt-2"
+                  style={scrollTabStyle}
+                  className="mt-0 flex min-h-[48px] items-center gap-3 rounded-xl px-4 py-3 font-sans text-[11px] uppercase tracking-wider text-mist/50 transition-colors hover:text-ignite lg:mt-2"
                 >
                   <LogOut className="h-4 w-4" strokeWidth={1.6} />
                   <span>Sign Out</span>
