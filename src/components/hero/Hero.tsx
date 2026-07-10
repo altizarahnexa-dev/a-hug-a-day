@@ -29,23 +29,10 @@ export default function Hero() {
 
       <div className="relative z-10 flex min-h-[100dvh] flex-col">
         <Container className="flex flex-1 flex-col justify-center pt-32 pb-24">
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.2 }}
-            className="mb-6 flex items-center gap-3 font-sans text-[10px] uppercase tracking-sanctuary text-mist/70"
-          >
-            <span className="relative flex h-1.5 w-1.5">
-              <span className="absolute inline-flex h-full w-full animate-ignite-pulse rounded-full bg-ignite opacity-75" />
-              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-ignite" />
-            </span>
-            A daily return to yourself
-          </motion.p>
-
           <motion.h1
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.2, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 1.2, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
             className="font-serif font-light leading-[0.9] tracking-tight text-bone text-[16vw] md:text-[9rem] lg:text-[11rem]"
           >
             ENKINDLE
@@ -54,8 +41,8 @@ export default function Hero() {
           <motion.p
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.8 }}
-            className="mt-6 max-w-md font-serif italic font-light text-2xl md:text-3xl text-bone/80"
+            transition={{ duration: 1, delay: 0.7 }}
+            className="mt-6 max-w-md font-serif font-light text-2xl md:text-3xl text-bone/85"
           >
             A daily return to yourself.
           </motion.p>
@@ -63,14 +50,11 @@ export default function Hero() {
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 1.05 }}
+            transition={{ duration: 1, delay: 0.95 }}
             className="mt-10 flex flex-wrap items-center gap-4"
           >
             <MagneticButton variant="primary" onClick={() => scrollTo("quiz")}>
               Begin Your Ritual
-            </MagneticButton>
-            <MagneticButton variant="ghost" onClick={() => scrollTo("journey")}>
-              Explore Collection
             </MagneticButton>
           </motion.div>
         </Container>
