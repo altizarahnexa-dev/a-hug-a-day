@@ -257,22 +257,20 @@ export default function Collection() {
               <div className="absolute inset-0 bg-gradient-to-r from-transparent to-ink/60" />
             </div>
 
-            <div className="relative flex flex-col justify-center gap-6 p-8 md:p-14">
-              <span className="font-sans text-[10px] uppercase tracking-sanctuary text-ignite">
+            <div className="relative flex flex-col justify-center gap-5 p-7 sm:p-9 md:gap-6 md:p-14">
+              <span className="font-sans text-[12px] md:text-[10px] uppercase tracking-sanctuary text-ignite">
                 Editor's Ritual
               </span>
-              <h2 className="font-serif text-5xl md:text-6xl text-bone leading-none">
+              <h2 className="font-serif text-bone leading-[1.05] [font-size:clamp(2.5rem,9vw,3.5rem)] md:text-6xl">
                 Sleep Bliss
               </h2>
-              <p className="max-w-sm font-sans text-sm text-mist/75 leading-relaxed">
-                A soft blend for deep rest
-                <br />
-                and quiet dreams.
+              <p className="max-w-sm font-sans text-mist/75 leading-relaxed [font-size:clamp(1rem,3.8vw,1.05rem)] md:text-sm">
+                A soft blend for deep rest and quiet dreams.
               </p>
               <div>
-                <button className="group/cta inline-flex items-center gap-2 rounded-full bg-morocco px-7 py-3 font-sans text-[11px] uppercase tracking-wider text-bone hover:bg-ignite transition-all duration-500 hover:shadow-[0_0_30px_rgba(229,56,52,0.55)]">
+                <button className="group/cta inline-flex min-h-[48px] items-center gap-2 rounded-full bg-morocco px-8 py-3.5 font-sans text-[13px] md:text-[11px] uppercase tracking-wider text-bone hover:bg-ignite transition-all duration-500 hover:shadow-[0_0_30px_rgba(229,56,52,0.55)]">
                   Begin Here
-                  <ArrowRight className="h-3.5 w-3.5 transition-transform duration-500 group-hover/cta:translate-x-1" />
+                  <ArrowRight className="h-4 w-4 md:h-3.5 md:w-3.5 transition-transform duration-500 group-hover/cta:translate-x-1" />
                 </button>
               </div>
             </div>
