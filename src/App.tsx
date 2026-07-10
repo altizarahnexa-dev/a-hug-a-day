@@ -5,6 +5,31 @@ import Home from "@/pages/Home";
 import Collection from "@/pages/Collection";
 import Product from "@/pages/Product";
 import NotFound from "@/pages/NotFound";
+import Bag from "@/pages/Bag";
+import Checkout from "@/pages/Checkout";
+import OrderSuccess from "@/pages/OrderSuccess";
+import OrderTracking from "@/pages/OrderTracking";
+import Search from "@/pages/Search";
+import Contact from "@/pages/Contact";
+import About from "@/pages/About";
+import Journal from "@/pages/Journal";
+import JournalDetail from "@/pages/JournalDetail";
+import FAQ from "@/pages/FAQ";
+import Shipping from "@/pages/Shipping";
+import Returns from "@/pages/Returns";
+import Privacy from "@/pages/Privacy";
+import Terms from "@/pages/Terms";
+import Login from "@/pages/account/Login";
+import Register from "@/pages/account/Register";
+import ForgotPassword from "@/pages/account/ForgotPassword";
+import AccountLayout from "@/components/account/AccountLayout";
+import Dashboard from "@/pages/account/Dashboard";
+import Orders from "@/pages/account/Orders";
+import OrderDetails from "@/pages/account/OrderDetails";
+import SavedRituals from "@/pages/account/SavedRituals";
+import Settings from "@/pages/account/Settings";
+import Addresses from "@/pages/account/Addresses";
+import PaymentMethods from "@/pages/account/PaymentMethods";
 
 export default function App() {
   useLenis();
@@ -14,6 +39,37 @@ export default function App() {
         <Route path="/" element={<Home />} />
         <Route path="/collection" element={<Collection />} />
         <Route path="/product/:slug?" element={<Product />} />
+        <Route path="/search" element={<Search />} />
+
+        <Route path="/bag" element={<Bag />} />
+        <Route path="/checkout" element={<Checkout />} />
+        <Route path="/order-success" element={<OrderSuccess />} />
+        <Route path="/order-tracking" element={<OrderTracking />} />
+
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
+
+        <Route path="/account" element={<AccountLayout />}>
+          <Route index element={<Dashboard />} />
+          <Route path="orders" element={<Orders />} />
+          <Route path="orders/:id" element={<OrderDetails />} />
+          <Route path="saved" element={<SavedRituals />} />
+          <Route path="addresses" element={<Addresses />} />
+          <Route path="payment" element={<PaymentMethods />} />
+          <Route path="settings" element={<Settings />} />
+        </Route>
+
+        <Route path="/contact" element={<Contact />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/journal" element={<Journal />} />
+        <Route path="/journal/:id" element={<JournalDetail />} />
+        <Route path="/faq" element={<FAQ />} />
+        <Route path="/shipping" element={<Shipping />} />
+        <Route path="/returns" element={<Returns />} />
+        <Route path="/privacy" element={<Privacy />} />
+        <Route path="/terms" element={<Terms />} />
+
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
