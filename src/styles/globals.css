@@ -13,9 +13,9 @@
     --mist: #c9d3d3;
   }
 
-  html {
-    scroll-behavior: smooth;
-  }
+  /* Lenis handles smooth scroll; native smooth-scroll would fight it. */
+
+
 
   html,
   body,
