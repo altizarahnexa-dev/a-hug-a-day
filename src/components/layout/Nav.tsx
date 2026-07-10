@@ -419,9 +419,11 @@ function QuickAction({
     <Link
       to={to}
       onClick={onClose}
-      className="group relative flex flex-col items-center justify-center gap-1.5 rounded-2xl border border-bone/10 py-3.5 px-2 text-bone hover:border-bone/25 hover:text-ignite transition-colors"
+      className="group relative flex flex-col items-center justify-center gap-1.5 rounded-2xl py-3.5 px-2 text-bone hover:text-ignite transition-colors"
       style={{
-        background: "linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.015))",
+        background: "rgba(73,17,17,0.45)",
+        border: "1px solid rgba(244,242,242,0.08)",
+        boxShadow: "0 1px 2px rgba(0,0,0,0.25)",
         backdropFilter: "blur(10px)",
         WebkitBackdropFilter: "blur(10px)",
       }}
