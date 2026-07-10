@@ -349,8 +349,8 @@ export default function Product() {
                 <p className="font-sans text-[10px] uppercase tracking-sanctuary text-mist/70">
                   Add to Ritual
                 </p>
-                <div className="mt-5 flex flex-row items-stretch gap-3 md:mt-4">
-                  <div className="flex h-12 w-[120px] shrink-0 items-center justify-between rounded-full border border-bone/15 bg-ink/40 px-1 backdrop-blur-md md:h-auto md:min-h-[52px] md:w-auto md:gap-6 md:px-5 md:py-3">
+                <div className="mt-5 flex w-full min-w-0 flex-row items-stretch gap-2.5 md:mt-4 md:gap-3">
+                  <div className="flex h-12 w-[112px] shrink-0 items-center justify-between rounded-full border border-bone/15 bg-ink/40 px-1 backdrop-blur-md md:h-auto md:min-h-[52px] md:w-auto md:gap-6 md:px-5 md:py-3">
                     <button
                       aria-label="Decrease quantity"
                       onClick={() => setQty((q) => Math.max(1, q - 1))}
@@ -367,9 +367,9 @@ export default function Product() {
                       <Plus className="h-4 w-4" />
                     </button>
                   </div>
-                  <button className="group/add inline-flex h-[52px] flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-morocco px-5 font-sans text-[13px] uppercase tracking-wider text-bone transition-all duration-500 hover:bg-ignite hover:shadow-[0_0_32px_rgba(229,56,52,0.55)] md:h-auto md:min-h-[52px] md:gap-3 md:px-8 md:text-[13px]">
+                  <button className="group/add inline-flex h-[52px] min-w-0 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-morocco px-4 font-sans text-[13px] uppercase tracking-wider text-bone transition-all duration-500 hover:bg-ignite hover:shadow-[0_0_32px_rgba(229,56,52,0.55)] md:h-auto md:min-h-[52px] md:gap-3 md:px-8 md:text-[13px]">
                     Add to Ritual
-                    <ArrowRight className="h-4 w-4 transition-transform duration-500 group-hover/add:translate-x-1" />
+                    <ArrowRight className="h-4 w-4 shrink-0 transition-transform duration-500 group-hover/add:translate-x-1" />
                   </button>
                 </div>
                 <div className="mt-6 text-center md:mt-4 md:text-left">
