@@ -66,6 +66,7 @@ export default function Search() {
               <SearchIcon className="pointer-events-none absolute left-5 top-1/2 h-5 w-5 -translate-y-1/2 text-mist/50" />
               <input
                 autoFocus
+                aria-label="Search"
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
                 placeholder="A ritual, a memory, a fragrance…"
