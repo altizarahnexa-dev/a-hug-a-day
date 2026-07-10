@@ -343,24 +343,24 @@ export default function Product() {
                   Add to Ritual
                 </p>
                 <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-stretch">
-                  <div className="inline-flex items-center justify-between gap-6 rounded-full border border-bone/15 bg-ink/40 px-5 py-3 backdrop-blur-md">
+                  <div className="inline-flex h-[52px] items-center justify-between gap-8 rounded-full border border-bone/15 bg-ink/40 px-6 backdrop-blur-md sm:h-auto sm:min-h-[52px] sm:gap-6 sm:px-5 sm:py-3">
                     <button
                       aria-label="Decrease quantity"
                       onClick={() => setQty((q) => Math.max(1, q - 1))}
-                      className="text-mist/80 transition-colors hover:text-ignite"
+                      className="flex h-11 w-11 items-center justify-center text-mist/80 transition-colors hover:text-ignite"
                     >
                       <Minus className="h-4 w-4" />
                     </button>
-                    <span className="font-serif text-lg text-bone tabular-nums">{qty}</span>
+                    <span className="font-serif text-xl text-bone tabular-nums sm:text-lg">{qty}</span>
                     <button
                       aria-label="Increase quantity"
                       onClick={() => setQty((q) => q + 1)}
-                      className="text-mist/80 transition-colors hover:text-ignite"
+                      className="flex h-11 w-11 items-center justify-center text-mist/80 transition-colors hover:text-ignite"
                     >
                       <Plus className="h-4 w-4" />
                     </button>
                   </div>
-                  <button className="group/add inline-flex flex-1 min-h-[52px] items-center justify-center gap-3 whitespace-nowrap rounded-full bg-morocco px-8 font-sans text-[13px] uppercase tracking-wider text-bone transition-all duration-500 hover:bg-ignite hover:shadow-[0_0_32px_rgba(229,56,52,0.55)]">
+                  <button className="group/add inline-flex flex-1 min-h-[52px] items-center justify-center gap-3 whitespace-nowrap rounded-full bg-morocco px-8 font-sans text-[14px] uppercase tracking-wider text-bone transition-all duration-500 hover:bg-ignite hover:shadow-[0_0_32px_rgba(229,56,52,0.55)] sm:text-[13px]">
                     Add to Ritual
                     <ArrowRight className="h-4 w-4 transition-transform duration-500 group-hover/add:translate-x-1" />
                   </button>
