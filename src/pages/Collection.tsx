@@ -97,7 +97,7 @@ function RitualCard({ ritual, index }: { ritual: Ritual; index: number }) {
             { label: "Warmth", val: ritual.warmth, color: "#E53834" },
           ].map((m) => (
             <div key={m.label} className="min-w-0 text-center">
-              <p className="font-sans text-[9px] sm:text-[10px] md:text-[9px] uppercase tracking-wider md:tracking-sanctuary text-mist/70">
+              <p className="font-sans text-[9px] sm:text-[10px] md:text-[9px] uppercase tracking-normal sm:tracking-wider md:tracking-sanctuary text-mist/70">
                 {m.label}
               </p>
               <Dots level={m.val} color={m.color} />
