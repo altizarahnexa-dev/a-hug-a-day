@@ -1,0 +1,485 @@
+import { useState } from "react";
+import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
+import {
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+  ChevronRight as Crumb,
+  Heart,
+  Minus,
+  Plus,
+  RotateCcw,
+  Pause,
+  ZoomIn,
+  Flame,
+  Clock,
+  Leaf,
+  Feather,
+  Hand,
+  Sparkles,
+  BookOpen,
+  Cloud,
+  HeartHandshake,
+} from "lucide-react";
+import { Container } from "@/components/ui/Container";
+import candleHero from "@/assets/hero-match.jpg";
+import candleJournal from "@/assets/journal-candle.jpg";
+import candleTestimonial from "@/assets/testimonial-candle.jpg";
+import candleSleep from "@/assets/candle-sleep.jpg";
+
+const thumbs = [candleHero, candleTestimonial, candleJournal, candleSleep, candleHero];
+
+const features = [
+  { icon: Clock, top: "50+", label: "Hrs Burn" },
+  { icon: Leaf, top: "Natural", label: "Soy Wax" },
+  { icon: Feather, top: "Cotton", label: "Wick" },
+  { icon: Hand, top: "Hand-Poured", label: "in Bangladesh" },
+];
+
+const scentJourney = [
+  { icon: Sparkles, label: "Top Note", notes: "Bergamot, Black Pepper, Cardamom" },
+  { icon: HeartHandshake, label: "Heart Note", notes: "Leather, Jasmine, Violet" },
+  { icon: Flame, label: "Base Note", notes: "Amber, Patchouli, Vetiver" },
+  { icon: Cloud, label: "Emotion", notes: "Confidence, Mystery, Presence" },
+  { icon: BookOpen, label: "Memory", notes: "Late nights, deep talks, old letters" },
+];
+
+const reviews = [
+  {
+    name: "Sarah M.",
+    role: "A quiet returner",
+    quote: "I light this before difficult conversations. It reminds me to breathe before I speak.",
+    rating: 4.8,
+    avatar: candleTestimonial,
+  },
+  {
+    name: "Ayaan R.",
+    role: "A quiet returner",
+    quote: "My room became a place I wanted to return to.",
+    rating: 4.9,
+    avatar: candleJournal,
+  },
+  {
+    name: "Meher N.",
+    role: "A quiet returner",
+    quote: "It's the first thing I pack when I travel. Home, in a jar.",
+    rating: 4.9,
+    avatar: candleSleep,
+  },
+];
+
+const related = [
+  { name: "Sleep Bliss", tagline: "For Deep Sleep", image: candleSleep },
+  { name: "Rose Noir", tagline: "For Romance", image: candleJournal },
+  { name: "Oud Silence", tagline: "For Focus", image: candleTestimonial },
+  { name: "Lavender Fog", tagline: "For Calm", image: candleHero },
+];
+
+function FlameRating({ value }: { value: number }) {
+  const full = Math.round(value);
+  return (
+    <div className="flex items-center gap-2">
+      <div className="flex items-center gap-0.5">
+        {Array.from({ length: 5 }).map((_, i) => (
+          <Flame
+            key={i}
+            className={`h-3.5 w-3.5 ${i < full ? "text-ignite" : "text-mist/25"}`}
+            fill={i < full ? "currentColor" : "none"}
+            strokeWidth={1.5}
+          />
+        ))}
+      </div>
+      <span className="font-mono text-[11px] text-mist/70">{value.toFixed(1)}/5</span>
+    </div>
+  );
+}
+
+export default function Product() {
+  const [activeThumb, setActiveThumb] = useState(0);
+  const [qty, setQty] = useState(1);
+  const [reviewIdx, setReviewIdx] = useState(0);
+
+  return (
+    <>
+      {/* HERO / PRODUCT SECTION */}
+      <section className="relative bg-ink pt-28 md:pt-32">
+        <Container className="!px-0 md:!px-10 lg:!px-16">
+          <div className="grid gap-10 md:grid-cols-[minmax(0,42%)_minmax(0,58%)] md:gap-12 lg:gap-16">
+            {/* LEFT — Gallery */}
+            <div className="relative">
+              {/* Small-batch pill (desktop only, over image) */}
+              <div className="hidden md:block absolute left-6 top-6 z-20">
+                <span className="inline-flex items-center gap-2 rounded-full bg-morocco px-4 py-2 font-sans text-[10px] uppercase tracking-sanctuary text-bone shadow-[0_0_24px_rgba(229,56,52,0.35)]">
+                  Small Batch <span className="text-bone/60">·</span> Hand Poured
+                </span>
+              </div>
+
+              {/* Hero image */}
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
+                className="group relative overflow-hidden md:rounded-r-3xl bg-[#050b0b]"
+              >
+                <div className="relative aspect-[4/5] md:aspect-[4/5]">
+                  <img
+                    src={thumbs[activeThumb]}
+                    alt="Noir Cuir candle"
+                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1500ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
+                  />
+                  {/* smoke / glow */}
+                  <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_35%,rgba(229,56,52,0.18),transparent_60%)]" />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-ink/40 via-transparent to-ink/60" />
+                </div>
+
+                {/* Vertical floating controls */}
+                <div className="absolute left-4 top-1/2 hidden -translate-y-1/2 flex-col gap-3 md:flex">
+                  {[
+                    { icon: RotateCcw, label: "360°" },
+                    { icon: Pause, label: "Pause" },
+                    { icon: ZoomIn, label: "Zoom" },
+                  ].map(({ icon: Icon, label }) => (
+                    <button
+                      key={label}
+                      className="glass group/tool flex h-14 w-14 flex-col items-center justify-center rounded-full border border-bone/15 text-mist/80 transition-all duration-500 hover:border-ignite/60 hover:text-bone hover:shadow-[0_0_22px_rgba(229,56,52,0.45)]"
+                    >
+                      <Icon className="h-4 w-4" strokeWidth={1.6} />
+                      <span className="mt-1 font-sans text-[8px] uppercase tracking-widest">{label}</span>
+                    </button>
+                  ))}
+                </div>
+              </motion.div>
+
+              {/* Thumbnails */}
+              <div className="mt-5 flex gap-3 overflow-x-auto px-6 pb-1 md:px-0 scrollbar-none">
+                {thumbs.map((src, i) => (
+                  <button
+                    key={i}
+                    onClick={() => setActiveThumb(i)}
+                    className={`relative aspect-square h-20 w-20 shrink-0 overflow-hidden rounded-lg border transition-all duration-500 md:h-24 md:w-24 ${
+                      activeThumb === i
+                        ? "border-ignite shadow-[0_0_22px_rgba(229,56,52,0.55)]"
+                        : "border-bone/10 hover:border-bone/40"
+                    }`}
+                    aria-label={`View image ${i + 1}`}
+                  >
+                    <img src={src} alt="" className="h-full w-full object-cover" />
+                  </button>
+                ))}
+              </div>
+
+              {/* Premium details bar */}
+              <div className="mt-6 hidden md:block">
+                <div className="rounded-2xl border border-bone/10 bg-cosmos/30 p-6">
+                  <div className="grid grid-cols-4 gap-4">
+                    {features.map(({ icon: Icon, top, label }) => (
+                      <div key={label} className="flex flex-col items-center text-center">
+                        <span className="flex h-12 w-12 items-center justify-center rounded-full border border-ignite/40 bg-ink/60">
+                          <Icon className="h-5 w-5 text-ignite" strokeWidth={1.4} />
+                        </span>
+                        <span className="mt-3 font-sans text-[11px] uppercase tracking-widest text-bone leading-tight">
+                          {top}
+                        </span>
+                        <span className="font-sans text-[10px] uppercase tracking-widest text-mist/60 leading-tight">
+                          {label}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* RIGHT — Info */}
+            <div className="px-6 md:px-0">
+              {/* Breadcrumb + wishlist */}
+              <div className="flex items-start justify-between gap-4">
+                <nav
+                  aria-label="Breadcrumb"
+                  className="flex items-center gap-2 font-sans text-[11px] uppercase tracking-wider text-mist/60"
+                >
+                  <Link to="/" className="hover:text-bone transition-colors">Home</Link>
+                  <Crumb className="h-3 w-3 text-mist/40" />
+                  <Link to="/collection" className="hover:text-bone transition-colors">Collection</Link>
+                  <Crumb className="h-3 w-3 text-mist/40" />
+                  <span className="text-bone">Noir Cuir</span>
+                </nav>
+                <button
+                  aria-label="Save to wishlist"
+                  className="text-mist/70 transition-colors hover:text-ignite"
+                >
+                  <Heart className="h-5 w-5" strokeWidth={1.5} />
+                </button>
+              </div>
+
+              {/* Title */}
+              <h1 className="mt-6 font-serif text-bone leading-[1.02] [font-size:clamp(2.75rem,6vw,4.5rem)]">
+                Noir Cuir
+              </h1>
+
+              <div className="mt-4 flex flex-wrap items-center gap-3">
+                <span className="inline-flex items-center rounded-full bg-morocco/90 px-4 py-2 font-sans text-[11px] uppercase tracking-wider text-bone">
+                  For the Bold Return
+                </span>
+              </div>
+
+              {/* Features (mobile inline, desktop right-top row) */}
+              <div className="mt-8 grid grid-cols-4 gap-3 md:hidden">
+                {features.map(({ icon: Icon, top, label }) => (
+                  <div key={label} className="flex flex-col items-center text-center">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-full border border-ignite/40 bg-ink/60">
+                      <Icon className="h-4 w-4 text-ignite" strokeWidth={1.4} />
+                    </span>
+                    <span className="mt-2 font-sans text-[10px] uppercase tracking-widest text-bone leading-tight">
+                      {top}
+                    </span>
+                    <span className="font-sans text-[9px] uppercase tracking-widest text-mist/60 leading-tight">
+                      {label}
+                    </span>
+                  </div>
+                ))}
+              </div>
+
+              <p className="mt-6 font-serif text-[1.75rem] text-bone">BDT 2,800</p>
+
+              <div className="mt-5 space-y-1 font-sans text-[15px] text-mist/80 leading-relaxed">
+                <p>Leather, smoke, and the memory of a library at midnight.</p>
+                <p>Noir Cuir doesn't enter a room — it claims it.</p>
+                <p>For evenings when you need to feel anchored.</p>
+              </div>
+
+              {/* Scent Journey */}
+              <div className="mt-12">
+                <p className="font-sans text-[10px] uppercase tracking-sanctuary text-ignite">
+                  Scent Journey
+                </p>
+                <ul className="relative mt-6 space-y-6">
+                  {/* connecting line */}
+                  <span className="absolute left-[18px] top-2 bottom-2 w-px bg-gradient-to-b from-ignite/60 via-ignite/25 to-transparent" />
+                  {scentJourney.map(({ icon: Icon, label, notes }, i) => (
+                    <motion.li
+                      key={label}
+                      initial={{ opacity: 0, x: -8 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true, margin: "-80px" }}
+                      transition={{ duration: 0.6, delay: i * 0.08 }}
+                      className="relative flex items-start gap-4"
+                    >
+                      <span className="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-ignite/50 bg-ink shadow-[0_0_18px_rgba(229,56,52,0.35)]">
+                        <Icon className="h-4 w-4 text-ignite" strokeWidth={1.6} />
+                      </span>
+                      <div>
+                        <p className="font-serif text-lg text-bone leading-none">{label}</p>
+                        <p className="mt-1.5 font-sans text-[13px] text-mist/70">{notes}</p>
+                      </div>
+                    </motion.li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Add to Ritual */}
+              <div className="mt-12">
+                <p className="font-sans text-[10px] uppercase tracking-sanctuary text-mist/70">
+                  Add to Ritual
+                </p>
+                <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-stretch">
+                  <div className="inline-flex items-center justify-between gap-6 rounded-full border border-bone/15 bg-ink/40 px-5 py-3 backdrop-blur-md">
+                    <button
+                      aria-label="Decrease quantity"
+                      onClick={() => setQty((q) => Math.max(1, q - 1))}
+                      className="text-mist/80 transition-colors hover:text-ignite"
+                    >
+                      <Minus className="h-4 w-4" />
+                    </button>
+                    <span className="font-serif text-lg text-bone tabular-nums">{qty}</span>
+                    <button
+                      aria-label="Increase quantity"
+                      onClick={() => setQty((q) => q + 1)}
+                      className="text-mist/80 transition-colors hover:text-ignite"
+                    >
+                      <Plus className="h-4 w-4" />
+                    </button>
+                  </div>
+                  <button className="group/add inline-flex flex-1 min-h-[52px] items-center justify-center gap-3 whitespace-nowrap rounded-full bg-morocco px-8 font-sans text-[13px] uppercase tracking-wider text-bone transition-all duration-500 hover:bg-ignite hover:shadow-[0_0_32px_rgba(229,56,52,0.55)]">
+                    Add to Ritual
+                    <ArrowRight className="h-4 w-4 transition-transform duration-500 group-hover/add:translate-x-1" />
+                  </button>
+                </div>
+                <div className="mt-4 text-center sm:text-left">
+                  <Link
+                    to="/collection"
+                    className="font-sans text-[11px] uppercase tracking-wider text-mist/70 underline-offset-4 hover:text-ignite hover:underline"
+                  >
+                    Explore other moods
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* REVIEWS */}
+      <section className="bg-ink py-20 md:py-28">
+        <Container>
+          <div className="flex items-center justify-between gap-6">
+            <h2 className="font-serif text-bone [font-size:clamp(1.75rem,4vw,2.5rem)]">
+              Loved by quiet souls
+            </h2>
+            <div className="flex items-center gap-3">
+              <Flame className="h-5 w-5 text-ignite" fill="currentColor" strokeWidth={1.5} />
+              <span className="font-serif text-xl text-ignite">4.9</span>
+              <span className="font-sans text-[11px] uppercase tracking-wider text-mist/50">
+                / 5.0
+              </span>
+            </div>
+          </div>
+
+          <div className="relative mt-10">
+            <div className="grid gap-5 md:grid-cols-3">
+              {reviews.map((r, i) => (
+                <motion.article
+                  key={r.name}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-80px" }}
+                  transition={{ duration: 0.7, delay: i * 0.1 }}
+                  className={`rounded-2xl border border-bone/10 bg-gradient-to-b from-cosmos/30 to-ink/60 p-6 md:p-7 ${
+                    i !== reviewIdx ? "hidden md:block" : ""
+                  }`}
+                >
+                  <div className="flex items-center gap-3">
+                    <img src={r.avatar} alt="" className="h-11 w-11 rounded-full object-cover" />
+                    <div>
+                      <p className="font-serif text-lg text-bone leading-none">{r.name}</p>
+                      <p className="mt-1 font-sans text-[11px] uppercase tracking-wider text-mist/60">
+                        {r.role}
+                      </p>
+                    </div>
+                  </div>
+                  <p className="mt-5 font-serif italic text-mist/80 leading-relaxed text-[15px]">
+                    "{r.quote}"
+                  </p>
+                  <div className="mt-6 border-t border-bone/10 pt-4">
+                    <FlameRating value={r.rating} />
+                  </div>
+                </motion.article>
+              ))}
+            </div>
+
+            {/* mobile controls */}
+            <div className="mt-6 flex items-center justify-center gap-4 md:hidden">
+              <button
+                aria-label="Previous review"
+                onClick={() => setReviewIdx((i) => (i === 0 ? reviews.length - 1 : i - 1))}
+                className="glass flex h-11 w-11 items-center justify-center rounded-full border border-bone/15 text-bone hover:border-ignite/60 hover:text-ignite transition-colors"
+              >
+                <ChevronLeft className="h-4 w-4" />
+              </button>
+              <span className="font-mono text-[11px] tracking-widest text-mist/50">
+                {reviewIdx + 1} / {reviews.length}
+              </span>
+              <button
+                aria-label="Next review"
+                onClick={() => setReviewIdx((i) => (i + 1) % reviews.length)}
+                className="glass flex h-11 w-11 items-center justify-center rounded-full border border-bone/15 text-bone hover:border-ignite/60 hover:text-ignite transition-colors"
+              >
+                <ChevronRight className="h-4 w-4" />
+              </button>
+            </div>
+          </div>
+
+          <div className="mt-10 text-center md:text-right">
+            <a
+              href="#"
+              className="group/wr inline-flex items-center gap-2 font-sans text-[11px] uppercase tracking-wider text-ignite hover:text-bone transition-colors"
+            >
+              Write Your Ritual
+              <ArrowRight className="h-3.5 w-3.5 transition-transform duration-500 group-hover/wr:translate-x-1" />
+            </a>
+          </div>
+        </Container>
+      </section>
+
+      {/* CONTINUE THE RITUAL */}
+      <section className="bg-ink pb-24 md:pb-32">
+        <Container>
+          <div className="flex items-end justify-between gap-6">
+            <div>
+              <h2 className="font-serif text-bone [font-size:clamp(1.75rem,4vw,2.5rem)]">
+                Continue the Ritual
+              </h2>
+              <p className="mt-2 font-sans text-[13px] text-mist/60">
+                Other atmospheres waiting for you.
+              </p>
+            </div>
+            <div className="hidden md:flex items-center gap-3">
+              <button
+                aria-label="Previous"
+                className="glass flex h-11 w-11 items-center justify-center rounded-full border border-bone/15 text-bone hover:border-ignite/60 hover:text-ignite transition-colors"
+              >
+                <ChevronLeft className="h-4 w-4" />
+              </button>
+              <button
+                aria-label="Next"
+                className="glass flex h-11 w-11 items-center justify-center rounded-full border border-bone/15 text-bone hover:border-ignite/60 hover:text-ignite transition-colors"
+              >
+                <ChevronRight className="h-4 w-4" />
+              </button>
+            </div>
+          </div>
+
+          <div className="mt-8 grid grid-cols-2 gap-5 sm:gap-6 lg:grid-cols-4">
+            {related.map((p, i) => (
+              <motion.article
+                key={p.name}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-80px" }}
+                transition={{ duration: 0.7, delay: (i % 4) * 0.08 }}
+                className="group relative flex h-full flex-col overflow-hidden rounded-lg border border-bone/10 bg-gradient-to-b from-cosmos/30 to-ink/60 transition-all duration-500 hover:-translate-y-1 hover:border-ignite/40 hover:shadow-[0_20px_60px_-20px_rgba(229,56,52,0.45)]"
+              >
+                <div className="relative aspect-[4/5] overflow-hidden">
+                  <img
+                    src={p.image}
+                    alt={p.name}
+                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1200ms] group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent" />
+                </div>
+                <div className="flex flex-1 flex-col p-4 sm:p-5">
+                  <h3 className="font-serif text-bone leading-tight [font-size:clamp(1.25rem,4.5vw,1.5rem)]">
+                    {p.name}
+                  </h3>
+                  <p className="mt-1 font-sans text-[12px] text-mist/70">{p.tagline}</p>
+                  <div className="mt-3 h-px w-8 bg-ignite" />
+                  <div className="mt-auto pt-4">
+                    <button className="group/rl inline-flex items-center gap-2 font-sans text-[11px] uppercase tracking-wider text-ignite hover:text-bone transition-colors">
+                      Begin this Ritual
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform duration-500 group-hover/rl:translate-x-1" />
+                    </button>
+                  </div>
+                </div>
+              </motion.article>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* MOBILE STICKY CTA */}
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-bone/10 bg-ink/95 px-4 py-3 backdrop-blur-md md:hidden">
+        <div className="flex items-center gap-3">
+          <div className="flex flex-col">
+            <span className="font-sans text-[9px] uppercase tracking-wider text-mist/60">Noir Cuir</span>
+            <span className="font-serif text-base text-bone leading-none">BDT 2,800</span>
+          </div>
+          <button className="group/mcta ml-auto inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-morocco px-6 font-sans text-[13px] font-semibold uppercase tracking-wider text-bone hover:bg-ignite transition-all duration-500">
+            Add to Ritual
+            <ArrowRight className="h-4 w-4 transition-transform duration-500 group-hover/mcta:translate-x-1" />
+          </button>
+        </div>
+      </div>
+    </>
+  );
+}
