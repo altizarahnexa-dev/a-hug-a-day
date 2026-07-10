@@ -181,7 +181,32 @@ export default function Collection() {
       {/* Sort */}
       <section className="bg-ink">
         <Container>
-          <div className="flex flex-wrap items-center justify-end gap-6 md:gap-8 pb-8">
+          {/* Mobile: rounded dropdown */}
+          <div className="flex justify-center pb-8 md:hidden">
+            <div className="relative inline-flex items-center gap-2 rounded-full border border-bone/15 bg-ink/50 px-5 py-2.5 backdrop-blur-md">
+              <span className="font-sans text-[11px] uppercase tracking-wider text-mist/70">
+                Sort By:
+              </span>
+              <div className="relative">
+                <select
+                  value={sort}
+                  onChange={(e) => setSort(e.target.value as (typeof sortTabs)[number])}
+                  className="appearance-none bg-transparent pr-6 font-sans text-[12px] uppercase tracking-wider text-bone focus:outline-none"
+                >
+                  {sortTabs.map((tab) => (
+                    <option key={tab} value={tab} className="bg-ink text-bone">
+                      {tab}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown className="pointer-events-none absolute right-0 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ignite" />
+              </div>
+              <span className="absolute bottom-1.5 left-1/2 h-px w-10 -translate-x-1/2 bg-ignite" />
+            </div>
+          </div>
+
+          {/* Desktop: horizontal tabs */}
+          <div className="hidden md:flex flex-wrap items-center justify-end gap-6 md:gap-8 pb-8">
             <span className="font-sans text-[10px] uppercase tracking-sanctuary text-mist/60">
               Sort By:
             </span>
@@ -205,6 +230,7 @@ export default function Collection() {
           </div>
         </Container>
       </section>
+
 
       {/* Editor's Ritual */}
       <section className="bg-ink pb-10">
