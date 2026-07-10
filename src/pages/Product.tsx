@@ -279,8 +279,8 @@ export default function Product() {
                 </p>
 
                 {/* Mobile — vertical */}
-                <ul className="relative mt-6 space-y-6 md:hidden">
-                  <span className="absolute left-[18px] top-2 bottom-2 w-px bg-gradient-to-b from-ignite/60 via-ignite/25 to-transparent" />
+                <ul className="relative mt-7 space-y-7 md:hidden">
+                  <span className="absolute left-[22px] top-3 bottom-3 w-px bg-gradient-to-b from-ignite/60 via-ignite/25 to-transparent" />
                   {scentJourney.map(({ icon: Icon, label, notes }, i) => (
                     <motion.li
                       key={label}
@@ -288,14 +288,14 @@ export default function Product() {
                       whileInView={{ opacity: 1, x: 0 }}
                       viewport={{ once: true, margin: "-80px" }}
                       transition={{ duration: 0.6, delay: i * 0.08 }}
-                      className="relative flex items-start gap-4"
+                      className="relative flex items-start gap-5"
                     >
-                      <span className="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-ignite/50 bg-ink shadow-[0_0_18px_rgba(229,56,52,0.35)]">
-                        <Icon className="h-4 w-4 text-ignite" strokeWidth={1.6} />
+                      <span className="relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-ignite/50 bg-ink shadow-[0_0_18px_rgba(229,56,52,0.35)]">
+                        <Icon className="h-5 w-5 text-ignite" strokeWidth={1.6} />
                       </span>
-                      <div>
-                        <p className="font-serif text-lg text-bone leading-none">{label}</p>
-                        <p className="mt-1.5 font-sans text-[13px] text-mist/70">{notes}</p>
+                      <div className="pt-1">
+                        <p className="font-serif text-[20px] text-bone leading-none">{label}</p>
+                        <p className="mt-2 font-sans text-[14px] text-mist/75 leading-[1.6]">{notes}</p>
                       </div>
                     </motion.li>
                   ))}
