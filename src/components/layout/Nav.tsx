@@ -5,7 +5,7 @@ import { Menu, X, Search, User, ShoppingBag } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Container } from "@/components/ui/Container";
 import { useCart } from "@/context/CartContext";
-import logoAsset from "@/assets/enkindle-logo.jpg.asset.json";
+import logoAsset from "@/assets/enkindle-logo.png.asset.json";
 import { useBagFeedback } from "@/components/feedback/BagFeedback";
 
 const links = [
