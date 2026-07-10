@@ -1,0 +1,325 @@
+import { useMemo, useState } from "react";
+import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
+import {
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+  ChevronDown,
+  Sun,
+  Moon,
+  BookOpen,
+  Bath,
+  CloudRain,
+  Flower2,
+  Clock,
+  Leaf,
+  Feather,
+  Package,
+} from "lucide-react";
+import { Container } from "@/components/ui/Container";
+import candleSleep from "@/assets/candle-sleep.jpg";
+import candleJournal from "@/assets/journal-candle.jpg";
+import candleTestimonial from "@/assets/testimonial-candle.jpg";
+import candleHero from "@/assets/hero-match.jpg";
+
+const sortTabs = ["Newest", "Most Loved", "Morning", "Evening", "Limited Edition"] as const;
+
+const categories = [
+  { label: "Morning", icon: Sun },
+  { label: "Evening", icon: Moon },
+  { label: "Reading", icon: BookOpen },
+  { label: "Bath", icon: Bath },
+  { label: "Rain", icon: CloudRain },
+  { label: "Meditation", icon: Flower2 },
+];
+
+type Ritual = {
+  id: string;
+  name: string;
+  tagline: string;
+  image: string;
+  calm: number;
+  focus: number;
+  warmth: number;
+};
+
+const rituals: Ritual[] = [
+  { id: "noir", name: "Noir Cuir", tagline: "For the Bold Return", image: candleHero, calm: 2, focus: 4, warmth: 5 },
+  { id: "oud", name: "Oud Silence", tagline: "For the Deep Return", image: candleTestimonial, calm: 3, focus: 5, warmth: 4 },
+  { id: "rose", name: "Rose Noir", tagline: "For the Romantic Return", image: candleJournal, calm: 3, focus: 3, warmth: 5 },
+  { id: "santal", name: "Santal Smoke", tagline: "For the Grounded Return", image: candleSleep, calm: 4, focus: 4, warmth: 4 },
+  { id: "lavender", name: "Lavender Fog", tagline: "For the Calm Return", image: candleSleep, calm: 5, focus: 3, warmth: 2 },
+  { id: "citrus", name: "Citrus Dawn", tagline: "For the Bright Return", image: candleHero, calm: 3, focus: 5, warmth: 3 },
+  { id: "vanilla", name: "Vanilla Ember", tagline: "For the Cozy Return", image: candleJournal, calm: 4, focus: 3, warmth: 5 },
+  { id: "moss", name: "Moss & Rain", tagline: "For the Quiet Return", image: candleTestimonial, calm: 5, focus: 4, warmth: 2 },
+];
+
+function Dots({ level, color }: { level: number; color: string }) {
+  return (
+    <div className="mt-1.5 flex items-center justify-center gap-1">
+      {Array.from({ length: 5 }).map((_, i) => (
+        <span
+          key={i}
+          className="h-1.5 w-1.5 rounded-full"
+          style={{ backgroundColor: i < level ? color : "rgba(201,211,211,0.18)" }}
+        />
+      ))}
+    </div>
+  );
+}
+
+function RitualCard({ ritual, index }: { ritual: Ritual; index: number }) {
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-80px" }}
+      transition={{ duration: 0.7, delay: (index % 4) * 0.08, ease: [0.16, 1, 0.3, 1] }}
+      className="group relative flex flex-col overflow-hidden rounded-lg border border-bone/10 bg-gradient-to-b from-cosmos/30 to-ink/60 transition-all duration-500 hover:-translate-y-1 hover:border-ignite/40 hover:shadow-[0_20px_60px_-20px_rgba(229,56,52,0.45)]"
+    >
+      <div className="relative aspect-[4/5] overflow-hidden">
+        <img
+          src={ritual.image}
+          alt={`${ritual.name} candle`}
+          loading="lazy"
+          className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent" />
+      </div>
+
+      <div className="relative p-5">
+        {/* Emotional indicators */}
+        <div className="grid grid-cols-3 gap-2 pb-4 border-b border-bone/10">
+          {[
+            { label: "Calm", val: ritual.calm, color: "#C9D3D3" },
+            { label: "Focus", val: ritual.focus, color: "#A31E22" },
+            { label: "Warmth", val: ritual.warmth, color: "#E53834" },
+          ].map((m) => (
+            <div key={m.label} className="text-center">
+              <p className="font-sans text-[9px] uppercase tracking-sanctuary text-mist/70">
+                {m.label}
+              </p>
+              <Dots level={m.val} color={m.color} />
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-4">
+          <h3 className="font-serif text-2xl text-bone leading-tight">{ritual.name}</h3>
+          <p className="mt-1 font-sans text-xs text-mist/70">{ritual.tagline}</p>
+          <div className="mt-2 h-px w-10 bg-ignite" />
+        </div>
+
+        {/* Premium details */}
+        <div className="mt-5 grid grid-cols-4 gap-2 text-center">
+          {[
+            { icon: Clock, label: "50 Hrs" },
+            { icon: Leaf, label: "Soy Wax" },
+            { icon: Feather, label: "Cotton Wick" },
+            { icon: Package, label: "Made in BD" },
+          ].map(({ icon: Icon, label }) => (
+            <div key={label} className="flex flex-col items-center gap-1.5">
+              <Icon className="h-4 w-4 text-mist/70" strokeWidth={1.4} />
+              <span className="font-sans text-[9px] uppercase tracking-wider text-mist/60">
+                {label}
+              </span>
+            </div>
+          ))}
+        </div>
+
+        <p className="mt-4 text-center font-sans text-[9px] uppercase tracking-wider text-mist/50">
+          Small Batch · Hand Poured · Ships in 24 Hrs
+        </p>
+
+        <div className="mt-4 pt-4 border-t border-bone/10">
+          <button className="group/btn flex w-full items-center justify-center gap-2 font-sans text-[10px] uppercase tracking-sanctuary text-ignite hover:text-bone transition-colors">
+            Begin this Ritual
+            <ArrowRight className="h-3 w-3 transition-transform duration-500 group-hover/btn:translate-x-1" />
+          </button>
+        </div>
+      </div>
+    </motion.article>
+  );
+}
+
+export default function Collection() {
+  const [sort, setSort] = useState<(typeof sortTabs)[number]>("Newest");
+  const [category, setCategory] = useState("Morning");
+
+  const list = useMemo(() => rituals, []);
+
+  return (
+    <>
+      {/* Hero */}
+      <section className="relative bg-ink pt-32 pb-10 md:pt-40 md:pb-14">
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-64 bg-[radial-gradient(ellipse_at_50%_0%,rgba(229,56,52,0.18),transparent_70%)]" />
+        <Container className="relative">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+            className="mx-auto max-w-2xl text-center"
+          >
+            <div className="mx-auto mb-4 flex justify-center">
+              <span className="relative inline-block h-3 w-3">
+                <span className="absolute inset-0 rotate-45 bg-ignite" style={{ clipPath: "polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)" }} />
+              </span>
+            </div>
+            <h1 className="font-serif text-5xl md:text-6xl lg:text-7xl text-bone tracking-tight">
+              Find Your Feeling.
+            </h1>
+            <p className="mt-5 font-sans text-sm md:text-base text-mist/75 leading-relaxed">
+              Every room asks for something different.
+              <br />
+              Find the atmosphere waiting for yours.
+            </p>
+          </motion.div>
+        </Container>
+      </section>
+
+      {/* Sort */}
+      <section className="bg-ink">
+        <Container>
+          <div className="flex flex-wrap items-center justify-end gap-6 md:gap-8 pb-8">
+            <span className="font-sans text-[10px] uppercase tracking-sanctuary text-mist/60">
+              Sort By:
+            </span>
+            {sortTabs.map((tab) => (
+              <button
+                key={tab}
+                onClick={() => setSort(tab)}
+                className={`relative font-sans text-[11px] uppercase tracking-wider transition-colors ${
+                  sort === tab ? "text-bone" : "text-mist/60 hover:text-bone"
+                }`}
+              >
+                {tab}
+                {sort === tab && (
+                  <motion.span
+                    layoutId="sort-underline"
+                    className="absolute -bottom-1.5 left-0 right-0 h-px bg-ignite"
+                  />
+                )}
+              </button>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* Editor's Ritual */}
+      <section className="bg-ink pb-10">
+        <Container>
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+            className="group relative grid overflow-hidden rounded-2xl border border-bone/10 bg-gradient-to-r from-cosmos/40 via-ink to-ink md:grid-cols-2"
+          >
+            <div className="relative aspect-[4/3] md:aspect-auto md:h-full overflow-hidden">
+              <img
+                src={candleSleep}
+                alt="Sleep Bliss — Editor's Ritual"
+                className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1200ms] group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent to-ink/60" />
+            </div>
+
+            <div className="relative flex flex-col justify-center gap-6 p-8 md:p-14">
+              <span className="font-sans text-[10px] uppercase tracking-sanctuary text-ignite">
+                Editor's Ritual
+              </span>
+              <h2 className="font-serif text-5xl md:text-6xl text-bone leading-none">
+                Sleep Bliss
+              </h2>
+              <p className="max-w-sm font-sans text-sm text-mist/75 leading-relaxed">
+                A soft blend for deep rest
+                <br />
+                and quiet dreams.
+              </p>
+              <div>
+                <button className="group/cta inline-flex items-center gap-2 rounded-full bg-morocco px-7 py-3 font-sans text-[11px] uppercase tracking-wider text-bone hover:bg-ignite transition-all duration-500 hover:shadow-[0_0_30px_rgba(229,56,52,0.55)]">
+                  Begin Here
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform duration-500 group-hover/cta:translate-x-1" />
+                </button>
+              </div>
+            </div>
+          </motion.div>
+        </Container>
+      </section>
+
+      {/* Category filter */}
+      <section className="bg-ink py-8">
+        <Container>
+          <div className="flex items-center gap-3">
+            <button
+              aria-label="Scroll categories left"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-bone/15 text-mist/70 hover:border-ignite/50 hover:text-ignite transition-colors"
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </button>
+
+            <div className="flex-1 overflow-x-auto scrollbar-none">
+              <div className="flex items-center gap-3 min-w-max">
+                {categories.map(({ label, icon: Icon }) => {
+                  const active = category === label;
+                  return (
+                    <button
+                      key={label}
+                      onClick={() => setCategory(label)}
+                      className={`group/pill inline-flex items-center gap-2.5 rounded-full border px-5 py-2.5 font-sans text-[11px] uppercase tracking-wider transition-all duration-500 ${
+                        active
+                          ? "border-transparent bg-morocco text-bone shadow-[0_0_24px_rgba(229,56,52,0.45)]"
+                          : "border-bone/15 text-mist/80 hover:border-ignite/50 hover:text-bone hover:shadow-[0_0_18px_rgba(229,56,52,0.25)]"
+                      }`}
+                    >
+                      <Icon
+                        className={`h-3.5 w-3.5 ${active ? "text-bone" : "text-ignite"}`}
+                        strokeWidth={1.6}
+                      />
+                      {label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <button
+              aria-label="Scroll categories right"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-bone/15 text-mist/70 hover:border-ignite/50 hover:text-ignite transition-colors"
+            >
+              <ChevronRight className="h-4 w-4" />
+            </button>
+          </div>
+        </Container>
+      </section>
+
+      {/* Grid */}
+      <section className="bg-ink py-10">
+        <Container>
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {list.map((r, i) => (
+              <RitualCard key={r.id} ritual={r} index={i} />
+            ))}
+          </div>
+
+          <div className="mt-14 flex justify-center">
+            <button className="group/rm inline-flex items-center gap-2 rounded-full bg-morocco px-9 py-3.5 font-sans text-[11px] uppercase tracking-wider text-bone hover:bg-ignite transition-all duration-500 hover:shadow-[0_0_30px_rgba(229,56,52,0.55)]">
+              Reveal More
+              <ChevronDown className="h-4 w-4 transition-transform duration-500 group-hover/rm:translate-y-0.5" />
+            </button>
+          </div>
+
+          <p className="mt-6 text-center">
+            <Link
+              to="/"
+              className="font-sans text-[10px] uppercase tracking-sanctuary text-mist/50 hover:text-ignite transition-colors"
+            >
+              ← Return to Sanctuary
+            </Link>
+          </p>
+        </Container>
+      </section>
+    </>
+  );
+}
