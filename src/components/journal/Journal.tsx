@@ -1,107 +1,72 @@
 import { motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
-import { Eyebrow } from "@/components/ui/Eyebrow";
-import { journal } from "@/data/journal";
+import journalImg from "@/assets/journal-candle.jpg";
 
-function Cover({ delay = 0 }: { delay?: number }) {
-  return (
-    <div className="relative h-full w-full overflow-hidden bg-dark">
-      <div
-        className="absolute inset-0 transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
-        style={{
-          background:
-            "radial-gradient(ellipse at 30% 30%, rgba(229,56,52,0.35), transparent 55%), radial-gradient(ellipse at 70% 80%, rgba(73,17,17,0.9), rgba(11,28,28,1) 70%)",
-          animationDelay: `${delay}s`,
-        }}
-      />
-      <div className="absolute inset-0 noise" />
-    </div>
-  );
-}
+const articles = [
+  { title: "How to Build a Night Ritual" },
+  { title: "The Psychology of Warm Light" },
+  { title: "A Letter to Your Quiet Self" },
+];
 
 export default function Journal() {
-  const [featured, ...rest] = journal;
-
   return (
     <section
       id="journal"
-      className="relative bg-cosmos py-32 md:py-44 border-t border-bone/10"
+      className="relative bg-cosmos py-20 md:py-24 border-t border-bone/10"
     >
       <Container>
-        <div className="mb-16 flex items-end justify-between gap-6 flex-wrap">
-          <div>
-            <Eyebrow>The Journal</Eyebrow>
-            <h2 className="mt-6 font-serif text-5xl md:text-6xl leading-[1.05] text-balance">
-              Long-form writing
-              <br />
-              <em className="text-mist/70 font-light">on slow things.</em>
-            </h2>
-          </div>
-          <a
-            href="#"
-            className="inline-flex items-center gap-2 font-sans text-[10px] uppercase tracking-sanctuary text-ignite hover:text-bone transition-colors"
-          >
-            All entries <ArrowUpRight className="h-3 w-3" />
-          </a>
-        </div>
-
-        <div className="grid gap-8 lg:grid-cols-2">
-          <motion.a
-            href="#"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
+        <div className="grid gap-6 md:grid-cols-2">
+          <motion.figure
+            initial={{ opacity: 0, scale: 1.03 }}
+            whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-            className="group block"
+            transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+            className="relative overflow-hidden rounded-sm aspect-[4/5] md:aspect-auto md:min-h-[420px]"
           >
-            <div className="aspect-[4/5] mb-6 overflow-hidden">
-              <Cover />
-            </div>
-            <p className="font-mono text-[10px] uppercase tracking-widest text-mist/40">
-              {featured.date} · {featured.kicker}
-            </p>
-            <h3 className="mt-3 font-serif text-4xl md:text-5xl text-bone group-hover:text-ignite transition-colors duration-500">
-              {featured.title}
-            </h3>
-            <p className="mt-4 max-w-lg text-mist/60 leading-relaxed">{featured.excerpt}</p>
-            <p className="mt-4 font-mono text-[10px] uppercase tracking-widest text-mist/40">
-              {featured.read} read →
-            </p>
-          </motion.a>
+            <img
+              src={journalImg}
+              alt="Candle beside book and dried flowers"
+              width={1200}
+              height={1408}
+              loading="lazy"
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-ink/60 to-transparent" />
+          </motion.figure>
 
-          <div className="grid gap-8">
-            {rest.map((e, i) => (
-              <motion.a
-                key={e.id}
-                href="#"
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-80px" }}
-                transition={{
-                  duration: 0.9,
-                  delay: 0.15 + i * 0.1,
-                  ease: [0.16, 1, 0.3, 1],
-                }}
-                className="group grid grid-cols-12 gap-6 items-start"
-              >
-                <div className="col-span-5 aspect-[4/5] overflow-hidden">
-                  <Cover delay={i * 0.2} />
-                </div>
-                <div className="col-span-7">
-                  <p className="font-mono text-[10px] uppercase tracking-widest text-mist/40">
-                    {e.date} · {e.kicker}
-                  </p>
-                  <h3 className="mt-3 font-serif text-2xl md:text-3xl text-bone group-hover:text-ignite transition-colors duration-500">
-                    {e.title}
-                  </h3>
-                  <p className="mt-3 text-mist/60 leading-relaxed">{e.excerpt}</p>
-                  <p className="mt-4 font-mono text-[10px] uppercase tracking-widest text-mist/40">
-                    {e.read} read →
-                  </p>
-                </div>
-              </motion.a>
-            ))}
+          <div className="flex flex-col justify-center p-2 md:p-6">
+            <p className="font-serif text-3xl md:text-4xl uppercase tracking-wide text-bone">
+              From the Journal
+            </p>
+            <p className="mt-3 text-mist/70 max-w-md">
+              Read stories from our world of rituals, notes, and quiet thoughts.
+            </p>
+
+            <ul className="mt-8 grid gap-3 sm:grid-cols-3">
+              {articles.map((a, i) => (
+                <motion.li
+                  key={a.title}
+                  initial={{ opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-60px" }}
+                  transition={{ duration: 0.6, delay: i * 0.1 }}
+                >
+                  <a
+                    href="#"
+                    className="group block h-full p-5 rounded-sm border border-bone/10 bg-ink/40 hover:border-ignite/50 hover:bg-ignite/5 transition-all duration-500"
+                  >
+                    <p className="font-serif text-lg text-bone leading-snug">
+                      {a.title}
+                    </p>
+                    <span className="mt-4 inline-flex items-center gap-1 font-sans text-[10px] uppercase tracking-sanctuary text-ignite">
+                      Read Article
+                      <ArrowRight className="h-3 w-3 transition-transform duration-500 group-hover:translate-x-1" />
+                    </span>
+                  </a>
+                </motion.li>
+              ))}
+            </ul>
           </div>
         </div>
       </Container>

@@ -8,7 +8,7 @@ import PremiumDetails from "@/components/details/PremiumDetails";
 import WhisperedConfessions from "@/components/testimonials/WhisperedConfessions";
 import Journal from "@/components/journal/Journal";
 import Newsletter from "@/components/newsletter/Newsletter";
-import FinalCTA from "@/components/cta/FinalCTA";
+import { Container } from "@/components/ui/Container";
 
 export default function Home() {
   return (
@@ -16,14 +16,38 @@ export default function Home() {
       <Hero />
       <EmotionalArc />
       <FragranceQuiz />
-      <ScentJourney />
-      <FounderStory />
-      <RitualGuide />
-      <PremiumDetails />
+
+      {/* Journey + Founder */}
+      <section className="relative bg-ink py-6 border-t border-bone/10">
+        <Container>
+          <div className="grid gap-4 md:grid-cols-2">
+            <div className="rounded-sm border border-bone/10 bg-cosmos/40">
+              <ScentJourney />
+            </div>
+            <div className="rounded-sm border border-bone/10 bg-cosmos/40 overflow-hidden">
+              <FounderStory />
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* Ritual + Details */}
+      <section className="relative bg-ink pt-2 pb-6">
+        <Container>
+          <div className="grid gap-4 md:grid-cols-2">
+            <div className="rounded-sm border border-bone/10 bg-cosmos/40">
+              <RitualGuide />
+            </div>
+            <div className="rounded-sm border border-bone/10 bg-cosmos/40">
+              <PremiumDetails />
+            </div>
+          </div>
+        </Container>
+      </section>
+
       <WhisperedConfessions />
       <Journal />
       <Newsletter />
-      <FinalCTA />
     </>
   );
 }

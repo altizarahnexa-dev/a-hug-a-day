@@ -1,135 +1,109 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { Flower2, Sun, Heart, Moon, Sunrise, ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
-import { Eyebrow } from "@/components/ui/Eyebrow";
-import { MagneticButton } from "@/components/ui/MagneticButton";
-import { quizOptions, quizPrompt } from "@/data/quiz";
-import { scentByMood } from "@/data/scents";
-import { cn } from "@/lib/utils";
+import candleSleep from "@/assets/candle-sleep.jpg";
+
+type Option = {
+  id: string;
+  label: string;
+  icon: typeof Flower2;
+  candle: { name: string; blurb: string };
+};
+
+const options: Option[] = [
+  { id: "calm", label: "Calm & Stillness", icon: Flower2, candle: { name: "Sleep Bliss", blurb: "A soft blend for deep rest and quiet dreams." } },
+  { id: "focus", label: "Deep Focus", icon: Sun, candle: { name: "Clear Mind", blurb: "Cedarwood and vetiver for a room that listens." } },
+  { id: "romance", label: "Romantic Intimacy", icon: Heart, candle: { name: "Slow Ember", blurb: "Rose, oud and low light — evenings undone." } },
+  { id: "sleep", label: "Deep Sleep", icon: Moon, candle: { name: "Hush", blurb: "Lavender and chamomile for the last hour of the day." } },
+  { id: "morning", label: "Slow Morning", icon: Sunrise, candle: { name: "First Light", blurb: "Bergamot and cotton for a softer opening." } },
+];
 
 export default function FragranceQuiz() {
-  const [selectedId, setSelectedId] = useState<string | null>(null);
-
-  const selected = quizOptions.find((o) => o.id === selectedId) ?? null;
-  const recommended = useMemo(
-    () => (selected ? scentByMood(selected.mood) : null),
-    [selected],
-  );
+  const [selected, setSelected] = useState<string>("calm");
+  const active = options.find((o) => o.id === selected) ?? options[0];
 
   return (
-    <section id="quiz" className="relative bg-cosmos py-32 md:py-44 border-t border-bone/10">
+    <section
+      id="quiz"
+      className="relative bg-cosmos py-20 md:py-24 border-t border-bone/10"
+      aria-label="Fragrance quiz"
+    >
       <Container>
-        <div className="grid gap-16 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <Eyebrow>The Quiz</Eyebrow>
-            <h2 className="mt-6 font-serif text-5xl md:text-6xl leading-[1.05] text-balance">
-              {quizPrompt.split(" ").slice(0, 3).join(" ")}
-              <br />
-              <em className="text-ignite font-light">
-                {quizPrompt.split(" ").slice(3).join(" ")}
-              </em>
-            </h2>
-            <p className="mt-8 max-w-sm text-mist/60 leading-relaxed">
-              Choose the register of the room. We'll offer a single candle — never a
-              catalogue.
-            </p>
-          </div>
+        <h2 className="text-center font-serif text-3xl md:text-4xl tracking-wide uppercase text-bone">
+          What does your evening need today?
+        </h2>
 
-          <div className="lg:col-span-7">
-            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3" role="radiogroup" aria-label={quizPrompt}>
-              {quizOptions.map((opt, i) => {
-                const isSelected = selectedId === opt.id;
-                return (
-                  <li key={opt.id}>
-                    <button
-                      role="radio"
-                      aria-checked={isSelected}
-                      onClick={() => setSelectedId(opt.id)}
-                      className={cn(
-                        "group relative w-full text-left p-8 border transition-all duration-500 overflow-hidden",
-                        "hover:bg-dark/40 hover:-translate-y-0.5",
-                        isSelected
-                          ? "border-ignite bg-dark/60 ignite-glow"
-                          : "border-bone/15 bg-transparent",
-                      )}
-                    >
-                      {isSelected && (
-                        <motion.span
-                          layoutId="quiz-halo"
-                          className="pointer-events-none absolute inset-0 -z-10"
-                          style={{
-                            background:
-                              "radial-gradient(circle at 20% 20%, rgba(229,56,52,0.18), transparent 60%)",
-                          }}
-                          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-                        />
-                      )}
-                      <span className="flex items-baseline justify-between">
-                        <span
-                          className={cn(
-                            "font-serif text-3xl transition-colors duration-500",
-                            isSelected ? "text-ignite" : "text-bone group-hover:text-bone",
-                          )}
-                        >
-                          {opt.label}
-                        </span>
-                        <span className="font-mono text-[10px] uppercase tracking-widest text-mist/40">
-                          0{i + 1}
-                        </span>
-                      </span>
-                      <span className="mt-2 block font-serif italic text-mist/60">
-                        {opt.caption}
-                      </span>
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-
-            <AnimatePresence mode="wait">
-              {recommended && (
-                <motion.div
-                  key={recommended.id}
-                  initial={{ opacity: 0, y: 24 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -12 }}
-                  transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-                  className="mt-8 border border-bone/15 p-8 md:p-10 bg-dark/40 relative overflow-hidden"
+        <ul className="mt-12 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+          {options.map((o) => {
+            const Icon = o.icon;
+            const isActive = o.id === selected;
+            return (
+              <li key={o.id}>
+                <button
+                  onClick={() => setSelected(o.id)}
+                  aria-pressed={isActive}
+                  className={`group relative w-full h-full min-h-[130px] flex flex-col items-center justify-center gap-3 p-6 rounded-sm border transition-all duration-500 ${
+                    isActive
+                      ? "border-ignite bg-ignite/5 ignite-glow"
+                      : "border-bone/10 bg-ink/40 hover:border-bone/30 hover:bg-ink/60"
+                  }`}
                 >
-                  <div className="absolute -top-24 -right-24 h-64 w-64 rounded-full bg-ignite/10 blur-3xl" />
-                  <p className="font-sans text-[10px] uppercase tracking-sanctuary text-ignite">
-                    We recommend
-                  </p>
-                  <div className="mt-3 flex flex-wrap items-baseline justify-between gap-4">
-                    <h3 className="font-serif text-5xl md:text-6xl text-bone">
-                      {recommended.name}
-                    </h3>
-                    <span className="font-mono text-xs text-mist/60">
-                      ${(recommended.priceCents / 100).toFixed(0)} · {recommended.burnHours}h
-                    </span>
-                  </div>
-                  <p className="mt-3 font-serif italic text-xl text-mist/70">
-                    {recommended.tagline}
-                  </p>
-                  <div className="mt-6 flex flex-wrap gap-x-8 gap-y-2 font-sans text-[10px] uppercase tracking-widest text-mist/50">
-                    <span>Top · {recommended.notes.top}</span>
-                    <span>Heart · {recommended.notes.heart}</span>
-                    <span>Base · {recommended.notes.base}</span>
-                  </div>
-                  <div className="mt-8 flex flex-wrap items-center gap-4">
-                    <MagneticButton variant="primary">Add to Sanctuary Bag</MagneticButton>
-                    <MagneticButton
-                      variant="quiet"
-                      magnetic={false}
-                      onClick={() => setSelectedId(null)}
-                    >
-                      Choose again
-                    </MagneticButton>
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
+                  <Icon
+                    className={`h-6 w-6 transition-colors duration-500 ${isActive ? "text-ignite" : "text-bone/70 group-hover:text-bone"}`}
+                    aria-hidden
+                  />
+                  <span
+                    className={`text-center font-sans text-[11px] uppercase tracking-widest leading-tight ${isActive ? "text-ignite" : "text-bone/80"}`}
+                  >
+                    {o.label}
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+
+        {/* Recommendation card */}
+        <div className="mt-10 relative overflow-hidden rounded-sm border border-ignite/40 bg-ink/60 ignite-glow">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={active.id}
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -16 }}
+              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+              className="grid md:grid-cols-2 items-center"
+            >
+              <div className="p-8 md:p-12">
+                <p className="font-sans text-[10px] uppercase tracking-sanctuary text-ignite">
+                  We recommend
+                </p>
+                <h3 className="mt-3 font-serif text-4xl md:text-5xl text-bone">
+                  {active.candle.name}
+                </h3>
+                <p className="mt-4 max-w-md text-mist/70 leading-relaxed">
+                  {active.candle.blurb}
+                </p>
+                <button className="mt-6 group inline-flex items-center gap-2 font-sans text-[11px] uppercase tracking-sanctuary text-ignite">
+                  Explore this candle
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform duration-500 group-hover:translate-x-1" />
+                </button>
+              </div>
+              <div className="relative h-64 md:h-72 lg:h-80">
+                <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(229,56,52,0.35),transparent_65%)]" />
+                <img
+                  src={candleSleep}
+                  alt={active.candle.name}
+                  width={1200}
+                  height={1200}
+                  loading="lazy"
+                  className="absolute inset-0 h-full w-full object-cover object-center"
+                />
+                <div className="absolute inset-0 bg-gradient-to-l from-transparent to-ink/40 md:to-ink/60" />
+              </div>
+            </motion.div>
+          </AnimatePresence>
         </div>
       </Container>
     </section>

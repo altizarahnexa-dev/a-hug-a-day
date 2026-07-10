@@ -1,56 +1,49 @@
 import { motion } from "framer-motion";
 import { Snowflake, Clock, Leaf, Feather, Hand } from "lucide-react";
-import { Container } from "@/components/ui/Container";
-import { Eyebrow } from "@/components/ui/Eyebrow";
 
 const details = [
-  { icon: Snowflake, label: "Frosted Glass", note: "Vessel by hand" },
-  { icon: Clock, label: "50+ Hours", note: "Slow burn" },
-  { icon: Leaf, label: "Soy Wax", note: "Coconut & apricot blend" },
-  { icon: Feather, label: "Cotton Wick", note: "Untreated, lead-free" },
-  { icon: Hand, label: "Hand Poured", note: "In Bangladesh" },
+  { icon: Snowflake, label: "Frosted", sub: "Glass" },
+  { icon: Clock, label: "50+ Hrs", sub: "Burn Time" },
+  { icon: Leaf, label: "Natural", sub: "Soy Wax" },
+  { icon: Feather, label: "Cotton", sub: "Wick" },
+  { icon: Hand, label: "Hand-Poured", sub: "in Bangladesh" },
 ];
 
 export default function PremiumDetails() {
   return (
-    <section className="relative bg-cosmos py-24 md:py-32 border-t border-bone/10">
-      <Container>
-        <div className="mb-14 flex items-end justify-between flex-wrap gap-6">
-          <div>
-            <Eyebrow>The Object</Eyebrow>
-            <h2 className="mt-6 font-serif text-3xl md:text-4xl text-bone max-w-lg">
-              Every candle is made slowly, on purpose.
-            </h2>
-          </div>
-        </div>
+    <div className="h-full p-8 md:p-10">
+      <p className="font-sans text-[10px] uppercase tracking-sanctuary text-mist/70">
+        Premium Details
+      </p>
 
-        <ul className="grid grid-cols-2 md:grid-cols-5 border-t border-bone/10">
+      <div className="mt-8 relative">
+        <div className="absolute left-6 right-6 top-6 h-px bg-ignite/20 hidden sm:block" />
+        <ul className="grid grid-cols-5 gap-2 relative">
           {details.map((d, i) => {
             const Icon = d.icon;
             return (
               <motion.li
                 key={d.label}
-                initial={{ opacity: 0, y: 16 }}
+                initial={{ opacity: 0, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.7, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
-                className="group border-b border-r border-bone/10 last:border-r-0 md:last:border-r-0 p-8 md:p-10 flex flex-col gap-6 hover:bg-dark/40 transition-colors duration-500"
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.6, delay: 0.08 * i }}
+                className="flex flex-col items-center text-center"
               >
-                <Icon
-                  className="h-6 w-6 text-mist/60 group-hover:text-ignite transition-colors duration-500"
-                  aria-hidden
-                />
-                <div>
-                  <p className="font-serif text-xl text-bone">{d.label}</p>
-                  <p className="mt-1 font-mono text-[10px] uppercase tracking-widest text-mist/40">
-                    {d.note}
-                  </p>
-                </div>
+                <span className="flex h-12 w-12 items-center justify-center rounded-full border border-ignite/40 bg-ink/60">
+                  <Icon className="h-5 w-5 text-ignite" />
+                </span>
+                <span className="mt-3 font-sans text-[10px] uppercase tracking-widest text-bone leading-tight">
+                  {d.label}
+                </span>
+                <span className="font-sans text-[9px] uppercase tracking-widest text-mist/60 leading-tight">
+                  {d.sub}
+                </span>
               </motion.li>
             );
           })}
         </ul>
-      </Container>
-    </section>
+      </div>
+    </div>
   );
 }

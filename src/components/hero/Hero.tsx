@@ -1,68 +1,61 @@
-import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+import { motion } from "framer-motion";
 import { Container } from "@/components/ui/Container";
 import { MagneticButton } from "@/components/ui/MagneticButton";
-import { SplitText } from "@/components/ui/SplitText";
-import EmberField from "./EmberField";
-import Flame from "./Flame";
+import heroImg from "@/assets/hero-match.jpg";
 
 export default function Hero() {
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], ["0%", "35%"]);
-  const opacity = useTransform(scrollYProgress, [0, 0.9], [1, 0]);
-  const flameY = useTransform(scrollYProgress, [0, 1], ["0%", "-50%"]);
-
   const scrollTo = (id: string) =>
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
 
   return (
     <section
-      ref={ref}
-      className="relative min-h-[100dvh] w-full overflow-hidden bg-cosmos noise"
+      className="relative min-h-[100dvh] w-full overflow-hidden bg-ink"
       aria-label="ENKINDLE — A daily return to yourself."
     >
-      {/* Ambient WebGL layer */}
-      <EmberField />
+      {/* Background photograph */}
+      <img
+        src={heroImg}
+        alt=""
+        width={1920}
+        height={1088}
+        className="absolute inset-0 h-full w-full object-cover object-center scale-105"
+        fetchPriority="high"
+      />
+      {/* Cinematic gradient wash */}
+      <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/70 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-ink/40" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_60%_45%,rgba(229,56,52,0.18),transparent_55%)]" />
+      <div className="absolute inset-0 noise" />
 
-      {/* Vignette + gradient wash */}
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,rgba(229,56,52,0.08),transparent_60%)]" />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-transparent via-transparent to-dark/80" />
-
-      {/* Distant flame silhouette right side */}
-      <motion.div
-        style={{ y: flameY }}
-        className="pointer-events-none absolute right-[6%] top-[18%] hidden md:block"
-      >
-        <Flame size="lg" />
-      </motion.div>
-
-      <motion.div style={{ y, opacity }} className="relative z-10 flex min-h-[100dvh] flex-col">
-        <Container className="flex flex-1 flex-col justify-end pb-24 pt-40 md:pb-32 md:pt-44">
+      <div className="relative z-10 flex min-h-[100dvh] flex-col">
+        <Container className="flex flex-1 flex-col justify-center pt-32 pb-24">
           <motion.p
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="mb-10 flex items-center gap-4 font-sans text-[10px] uppercase tracking-sanctuary text-mist/70"
+            transition={{ duration: 1, delay: 0.2 }}
+            className="mb-6 flex items-center gap-3 font-sans text-[10px] uppercase tracking-sanctuary text-mist/70"
           >
             <span className="relative flex h-1.5 w-1.5">
               <span className="absolute inline-flex h-full w-full animate-ignite-pulse rounded-full bg-ignite opacity-75" />
               <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-ignite" />
             </span>
-            Vol. 04 &nbsp;·&nbsp; Hand-poured in small batches
+            A daily return to yourself
           </motion.p>
 
-          <h1 className="font-serif font-light leading-[0.9] tracking-tight text-balance">
-            <span className="block text-[19vw] md:text-[13vw] lg:text-[11.5rem] xl:text-[13rem]">
-              <SplitText delay={0.35}>ENKINDLE</SplitText>
-            </span>
-          </h1>
+          <motion.h1
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1.2, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
+            className="font-serif font-light leading-[0.9] tracking-tight text-bone text-[16vw] md:text-[9rem] lg:text-[11rem]"
+          >
+            ENKINDLE
+          </motion.h1>
 
           <motion.p
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 1.2, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-10 max-w-md font-serif text-2xl italic font-light leading-snug text-bone/80 md:text-3xl"
+            transition={{ duration: 1, delay: 0.8 }}
+            className="mt-6 max-w-md font-serif italic font-light text-2xl md:text-3xl text-bone/80"
           >
             A daily return to yourself.
           </motion.p>
@@ -70,8 +63,8 @@ export default function Hero() {
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 1.5, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-14 flex flex-wrap items-center gap-5"
+            transition={{ duration: 1, delay: 1.05 }}
+            className="mt-10 flex flex-wrap items-center gap-4"
           >
             <MagneticButton variant="primary" onClick={() => scrollTo("quiz")}>
               Begin Your Ritual
@@ -82,20 +75,19 @@ export default function Hero() {
           </motion.div>
         </Container>
 
-        {/* Bottom meta strip */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 2, duration: 1 }}
-          className="border-t border-bone/10 py-6"
+          transition={{ delay: 1.6, duration: 1 }}
+          className="border-t border-bone/10 py-5"
         >
           <Container className="flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-mist/50">
-            <span>N° 01 — Hush</span>
+            <span>N° 04 — Sanctuary Edition</span>
             <span className="hidden md:inline">Scroll · slowly</span>
-            <span>50h burn · Soy wax</span>
+            <span>Hand-poured · 50h burn</span>
           </Container>
         </motion.div>
-      </motion.div>
+      </div>
     </section>
   );
 }
