@@ -59,18 +59,6 @@ export default function Hero() {
           </motion.div>
         </Container>
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.6, duration: 1 }}
-          className="border-t border-bone/10 py-5"
-        >
-          <Container className="flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-mist/50">
-            <span>N° 04 — Sanctuary Edition</span>
-            <span className="hidden md:inline">Scroll · slowly</span>
-            <span>Hand-poured · 50h burn</span>
-          </Container>
-        </motion.div>
       </div>
     </section>
   );
