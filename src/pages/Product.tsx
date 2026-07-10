@@ -382,8 +382,8 @@ export default function Product() {
       {/* REVIEWS */}
       <section className="bg-ink py-20 md:py-28">
         <Container>
-          <div className="flex items-center justify-between gap-6">
-            <h2 className="font-serif text-bone [font-size:clamp(1.75rem,4vw,2.5rem)]">
+          <div className="flex flex-wrap items-center justify-between gap-4 md:gap-6">
+            <h2 className="whitespace-nowrap font-serif text-bone [font-size:clamp(1.5rem,6.5vw,2.5rem)]">
               Loved by quiet souls
             </h2>
             <div className="flex items-center gap-3">
