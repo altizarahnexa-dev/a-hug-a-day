@@ -404,20 +404,20 @@ export default function Product() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-80px" }}
                   transition={{ duration: 0.7, delay: i * 0.1 }}
-                  className={`rounded-2xl border border-bone/10 bg-gradient-to-b from-cosmos/30 to-ink/60 p-6 md:p-7 ${
+                  className={`rounded-2xl border border-bone/10 bg-gradient-to-b from-cosmos/30 to-ink/60 p-7 md:p-7 ${
                     i !== reviewIdx ? "hidden md:block" : ""
                   }`}
                 >
-                  <div className="flex items-center gap-3">
-                    <img src={r.avatar} alt="" className="h-11 w-11 rounded-full object-cover" />
+                  <div className="flex items-center gap-4">
+                    <img src={r.avatar} alt="" className="h-12 w-12 rounded-full object-cover md:h-11 md:w-11" />
                     <div>
-                      <p className="font-serif text-lg text-bone leading-none">{r.name}</p>
-                      <p className="mt-1 font-sans text-[11px] uppercase tracking-wider text-mist/60">
+                      <p className="font-serif text-xl text-bone leading-none md:text-lg">{r.name}</p>
+                      <p className="mt-1.5 font-sans text-[12px] uppercase tracking-wider text-mist/60 md:text-[11px]">
                         {r.role}
                       </p>
                     </div>
                   </div>
-                  <p className="mt-5 font-serif italic text-mist/80 leading-relaxed text-[15px]">
+                  <p className="mt-6 font-serif italic text-mist/85 leading-[1.7] text-[17px] md:mt-5 md:text-[15px] md:leading-relaxed">
                     "{r.quote}"
                   </p>
                   <div className="mt-6 border-t border-bone/10 pt-4">
