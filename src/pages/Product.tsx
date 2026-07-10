@@ -100,6 +100,19 @@ export default function Product() {
   const [activeThumb, setActiveThumb] = useState(0);
   const [qty, setQty] = useState(1);
   const [reviewIdx, setReviewIdx] = useState(0);
+  const { add } = useCart();
+  const nav = useNavigate();
+  const addToBag = (goToBag = false) => {
+    add({
+      id: "noir",
+      name: "Noir Cuir",
+      fragrance: "Leather · Smoke · Amber",
+      priceBDT: 2800,
+      image: candleHero,
+      qty,
+    });
+    if (goToBag) nav("/bag");
+  };
 
   return (
     <>
