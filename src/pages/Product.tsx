@@ -115,49 +115,73 @@ export default function Product() {
                 </span>
               </div>
 
-              {/* Hero image */}
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
-                className="group relative overflow-hidden md:rounded-r-3xl bg-[#050b0b]"
-              >
-                <div className="relative aspect-[4/5] md:aspect-[4/5]">
-                  <img
-                    src={thumbs[activeThumb]}
-                    alt="Noir Cuir candle"
-                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1500ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
-                  />
-                  {/* smoke / glow */}
-                  <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_35%,rgba(229,56,52,0.18),transparent_60%)]" />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-ink/40 via-transparent to-ink/60" />
-                </div>
-
-                {/* Vertical floating controls */}
-                <div className="absolute left-4 top-1/2 hidden -translate-y-1/2 flex-col gap-3 md:flex">
-                  {[
-                    { icon: RotateCcw, label: "360°" },
-                    { icon: Pause, label: "Pause" },
-                    { icon: ZoomIn, label: "Zoom" },
-                  ].map(({ icon: Icon, label }) => (
+              {/* Gallery: vertical thumbs (desktop) + hero image */}
+              <div className="md:flex md:items-start md:gap-4">
+                {/* Vertical thumbnail rail — desktop only */}
+                <div className="hidden md:flex flex-col gap-3 shrink-0">
+                  {thumbs.map((src, i) => (
                     <button
-                      key={label}
-                      className="glass group/tool flex h-14 w-14 flex-col items-center justify-center rounded-full border border-bone/15 text-mist/80 transition-all duration-500 hover:border-ignite/60 hover:text-bone hover:shadow-[0_0_22px_rgba(229,56,52,0.45)]"
+                      key={i}
+                      onClick={() => setActiveThumb(i)}
+                      className={`relative h-20 w-20 shrink-0 overflow-hidden rounded-lg border transition-all duration-500 lg:h-24 lg:w-24 ${
+                        activeThumb === i
+                          ? "border-ignite shadow-[0_0_22px_rgba(229,56,52,0.55)]"
+                          : "border-bone/10 hover:border-ignite/50 hover:shadow-[0_0_18px_rgba(229,56,52,0.35)]"
+                      }`}
+                      aria-label={`View image ${i + 1}`}
                     >
-                      <Icon className="h-4 w-4" strokeWidth={1.6} />
-                      <span className="mt-1 font-sans text-[8px] uppercase tracking-widest">{label}</span>
+                      <img src={src} alt="" className="h-full w-full object-cover" />
                     </button>
                   ))}
                 </div>
-              </motion.div>
 
-              {/* Thumbnails */}
-              <div className="mt-5 flex gap-3 overflow-x-auto px-6 pb-1 md:px-0 scrollbar-none">
+                {/* Hero image */}
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
+                  className="group relative flex-1 overflow-hidden md:rounded-3xl bg-[#050b0b]"
+                >
+                  <div className="relative aspect-[4/5]">
+                    <motion.img
+                      key={activeThumb}
+                      initial={{ opacity: 0, scale: 1.02 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+                      src={thumbs[activeThumb]}
+                      alt="Noir Cuir candle"
+                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1500ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
+                    />
+                    <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_35%,rgba(229,56,52,0.18),transparent_60%)]" />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-ink/40 via-transparent to-ink/60" />
+                  </div>
+
+                  {/* Vertical floating controls */}
+                  <div className="absolute right-4 top-1/2 hidden -translate-y-1/2 flex-col gap-3 md:flex">
+                    {[
+                      { icon: RotateCcw, label: "360°" },
+                      { icon: Pause, label: "Pause" },
+                      { icon: ZoomIn, label: "Zoom" },
+                    ].map(({ icon: Icon, label }) => (
+                      <button
+                        key={label}
+                        className="glass group/tool flex h-14 w-14 flex-col items-center justify-center rounded-full border border-bone/15 text-mist/80 transition-all duration-500 hover:border-ignite/60 hover:text-bone hover:shadow-[0_0_22px_rgba(229,56,52,0.45)]"
+                      >
+                        <Icon className="h-4 w-4" strokeWidth={1.6} />
+                        <span className="mt-1 font-sans text-[8px] uppercase tracking-widest">{label}</span>
+                      </button>
+                    ))}
+                  </div>
+                </motion.div>
+              </div>
+
+              {/* Mobile horizontal thumbnails */}
+              <div className="mt-5 flex gap-3 overflow-x-auto px-6 pb-1 scrollbar-none md:hidden">
                 {thumbs.map((src, i) => (
                   <button
                     key={i}
                     onClick={() => setActiveThumb(i)}
-                    className={`relative aspect-square h-20 w-20 shrink-0 overflow-hidden rounded-lg border transition-all duration-500 md:h-24 md:w-24 ${
+                    className={`relative aspect-square h-20 w-20 shrink-0 overflow-hidden rounded-lg border transition-all duration-500 ${
                       activeThumb === i
                         ? "border-ignite shadow-[0_0_22px_rgba(229,56,52,0.55)]"
                         : "border-bone/10 hover:border-bone/40"
@@ -168,6 +192,7 @@ export default function Product() {
                   </button>
                 ))}
               </div>
+
 
               {/* Premium details bar */}
               <div className="mt-6 hidden md:block">
