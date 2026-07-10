@@ -38,7 +38,7 @@ export default function Journal() {
           </motion.figure>
 
           {/* Right: heading + cards */}
-          <div className="flex flex-col justify-between gap-6 py-2 md:py-4 md:pl-4">
+          <div className="md:col-span-2 flex flex-col justify-between gap-5 py-2 md:py-2 md:pl-4">
             <div>
               <p className="font-serif text-2xl md:text-3xl uppercase tracking-wide text-bone">
                 From the Journal
