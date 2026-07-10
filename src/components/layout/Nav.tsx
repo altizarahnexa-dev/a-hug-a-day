@@ -211,10 +211,10 @@ function MobileDrawer({ onClose, count, lastItem, pathname }: DrawerProps) {
         className="absolute inset-y-0 right-0 w-full max-w-full h-full flex flex-col overflow-y-auto overflow-x-hidden"
         style={{
           background:
-            "radial-gradient(120% 60% at 50% 0%, rgba(229,56,52,0.08), transparent 60%), radial-gradient(90% 60% at 50% 100%, rgba(11,28,28,0.9), #0B1C1C 70%)",
+            "radial-gradient(120% 55% at 50% 0%, rgba(73,17,17,0.55), rgba(73,17,17,0) 60%), linear-gradient(180deg, #1a0a0a 0%, #0B1C1C 45%, #000000 100%)",
           backdropFilter: "blur(24px)",
           WebkitBackdropFilter: "blur(24px)",
-          boxShadow: "inset 0 0 120px rgba(0,0,0,0.55)",
+          boxShadow: "inset 0 0 120px rgba(0,0,0,0.6), inset 0 0 200px rgba(100,100,100,0.03)",
         }}
       >
         {/* Vignette */}
