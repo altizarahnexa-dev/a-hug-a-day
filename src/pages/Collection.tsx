@@ -138,10 +138,10 @@ function RitualCard({ ritual, index }: { ritual: Ritual; index: number }) {
 
 
         <div className="mt-auto pt-5 md:pt-4">
-          <div className="border-t border-bone/10 pt-4">
-            <button className="group/btn flex min-h-[48px] w-full items-center justify-center gap-2 whitespace-nowrap font-sans text-[12px] md:text-[10px] uppercase tracking-sanctuary text-ignite hover:text-bone transition-colors">
-              Begin this Ritual
-              <ArrowRight className="h-3.5 w-3.5 md:h-3 md:w-3 transition-transform duration-500 group-hover/btn:translate-x-1" />
+          <div className="-mx-3.5 sm:-mx-5 md:mx-0 border-t border-bone/10 px-3.5 pt-4 sm:px-5 md:px-0">
+            <button className="group/btn flex min-h-[48px] w-full items-center justify-center gap-2 whitespace-nowrap px-2 font-sans text-[15px] font-semibold md:text-[10px] md:font-normal uppercase tracking-wider md:tracking-sanctuary text-ignite hover:text-bone transition-colors">
+              <span className="whitespace-nowrap">Begin this Ritual</span>
+              <ArrowRight className="h-4 w-4 shrink-0 md:h-3 md:w-3 transition-transform duration-500 group-hover/btn:translate-x-1" />
             </button>
           </div>
         </div>
