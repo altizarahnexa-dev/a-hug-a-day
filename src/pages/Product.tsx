@@ -395,9 +395,28 @@ export default function Product() {
                       <Plus className="h-4 w-4" />
                     </button>
                   </div>
-                  <button onClick={() => addToBag(false)} className="group/add inline-flex h-[52px] min-w-0 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-morocco px-4 font-sans text-[13px] uppercase tracking-wider text-bone transition-all duration-500 hover:bg-ignite hover:shadow-[0_0_32px_rgba(229,56,52,0.55)] md:h-auto md:min-h-[52px] md:gap-3 md:px-8 md:text-[13px]">
-                    Add to Ritual
-                    <ArrowRight className="h-4 w-4 shrink-0 transition-transform duration-500 group-hover/add:translate-x-1" />
+                  <button
+                    onClick={() => addToBag(false)}
+                    disabled={addState !== "idle"}
+                    aria-live="polite"
+                    className="group/add relative inline-flex h-[52px] min-w-0 flex-1 items-center justify-center gap-2 overflow-hidden whitespace-nowrap rounded-full bg-morocco px-4 font-sans text-[13px] uppercase tracking-wider text-bone transition-all duration-500 hover:bg-ignite hover:shadow-[0_0_32px_rgba(229,56,52,0.55)] disabled:cursor-default disabled:hover:bg-morocco disabled:hover:shadow-none md:h-auto md:min-h-[52px] md:gap-3 md:px-8 md:text-[13px]"
+                  >
+                    <AnimatePresence mode="wait" initial={false}>
+                      {addState === "adding" ? (
+                        <motion.span key="a" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.25 }} className="inline-flex items-center gap-2">
+                          <Loader2 className="h-4 w-4 animate-spin" strokeWidth={1.8} /> Adding…
+                        </motion.span>
+                      ) : addState === "added" ? (
+                        <motion.span key="d" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.25 }} className="inline-flex items-center gap-2">
+                          <Check className="h-4 w-4" strokeWidth={2.2} /> Added
+                        </motion.span>
+                      ) : (
+                        <motion.span key="i" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.25 }} className="inline-flex items-center gap-2">
+                          Add to Ritual
+                          <ArrowRight className="h-4 w-4 shrink-0 transition-transform duration-500 group-hover/add:translate-x-1" />
+                        </motion.span>
+                      )}
+                    </AnimatePresence>
                   </button>
                 </div>
                 <div className="mt-6 text-center md:mt-4 md:text-left">
@@ -571,9 +590,27 @@ export default function Product() {
             <span className="font-sans text-[10px] uppercase tracking-wider text-mist/60">Noir Cuir</span>
             <span className="mt-0.5 font-serif text-[22px] font-medium text-bone leading-none">BDT 2,800</span>
           </div>
-          <button onClick={() => addToBag(true)} className="group/mcta ml-auto inline-flex h-12 min-h-[48px] min-w-0 max-w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-morocco px-5 font-sans text-[12px] uppercase tracking-wider text-bone hover:bg-ignite transition-all duration-500">
-            Add to Ritual
-            <ArrowRight className="h-4 w-4 transition-transform duration-500 group-hover/mcta:translate-x-1" />
+          <button
+            onClick={() => addToBag(true)}
+            disabled={addState !== "idle"}
+            className="group/mcta ml-auto inline-flex h-12 min-h-[48px] min-w-0 max-w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-morocco px-5 font-sans text-[12px] uppercase tracking-wider text-bone hover:bg-ignite transition-all duration-500 disabled:hover:bg-morocco"
+          >
+            <AnimatePresence mode="wait" initial={false}>
+              {addState === "adding" ? (
+                <motion.span key="ma" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="inline-flex items-center gap-2">
+                  <Loader2 className="h-4 w-4 animate-spin" strokeWidth={1.8} /> Adding…
+                </motion.span>
+              ) : addState === "added" ? (
+                <motion.span key="md" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="inline-flex items-center gap-2">
+                  <Check className="h-4 w-4" strokeWidth={2.2} /> Added
+                </motion.span>
+              ) : (
+                <motion.span key="mi" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="inline-flex items-center gap-2">
+                  Add to Ritual
+                  <ArrowRight className="h-4 w-4 transition-transform duration-500 group-hover/mcta:translate-x-1" />
+                </motion.span>
+              )}
+            </AnimatePresence>
           </button>
         </div>
       </div>
