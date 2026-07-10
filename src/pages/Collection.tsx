@@ -116,16 +116,16 @@ function RitualCard({ ritual, index }: { ritual: Ritual; index: number }) {
         </div>
 
         {/* Premium details */}
-        <div className="mt-5 md:mt-5 grid grid-cols-4 gap-1 sm:gap-2 text-center">
+        <div className="mt-5 md:mt-5 grid grid-cols-2 gap-x-2 gap-y-3 sm:grid-cols-4 sm:gap-2 text-center">
           {[
             { icon: Clock, label: "50 Hrs" },
-            { icon: Leaf, label: "Soy" },
+            { icon: Leaf, label: "Soy Wax" },
             { icon: Feather, label: "Cotton" },
-            { icon: Package, label: "BD" },
+            { icon: Package, label: "Made BD" },
           ].map(({ icon: Icon, label }) => (
             <div key={label} className="flex min-w-0 flex-col items-center gap-1.5">
               <Icon className="h-4 w-4 shrink-0 text-mist/70" strokeWidth={1.4} />
-              <span className="font-sans text-[9px] sm:text-[10px] md:text-[9px] uppercase tracking-wider text-mist/60 leading-tight">
+              <span className="font-sans text-[10px] sm:text-[10px] md:text-[9px] uppercase tracking-wider text-mist/60 leading-tight whitespace-nowrap">
                 {label}
               </span>
             </div>
