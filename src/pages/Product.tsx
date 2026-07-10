@@ -239,7 +239,7 @@ export default function Product() {
               </div>
 
               {/* Title */}
-              <h1 className="mt-6 font-serif text-bone leading-[1.02] [font-size:clamp(2.75rem,6vw,4.5rem)]">
+              <h1 className="mt-6 font-serif text-bone leading-[1.05] text-balance [font-size:clamp(2.125rem,9vw,4.5rem)] md:leading-[1.02]">
                 Noir Cuir
               </h1>
 
@@ -249,26 +249,26 @@ export default function Product() {
                 </span>
               </div>
 
-              {/* Features (mobile inline, desktop right-top row) */}
-              <div className="mt-8 grid grid-cols-4 gap-3 md:hidden">
+              {/* Features (mobile 2×2 grid, desktop hidden — uses top bar) */}
+              <div className="mt-8 grid grid-cols-2 gap-5 md:hidden">
                 {features.map(({ icon: Icon, top, label }) => (
-                  <div key={label} className="flex flex-col items-center text-center">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-full border border-ignite/40 bg-ink/60">
-                      <Icon className="h-4 w-4 text-ignite" strokeWidth={1.4} />
+                  <div key={label} className="flex flex-col items-center rounded-xl border border-bone/10 bg-cosmos/20 px-3 py-5 text-center">
+                    <span className="flex h-14 w-14 items-center justify-center rounded-full border border-ignite/40 bg-ink/60">
+                      <Icon className="h-6 w-6 text-ignite" strokeWidth={1.4} />
                     </span>
-                    <span className="mt-2 font-sans text-[10px] uppercase tracking-widest text-bone leading-tight">
+                    <span className="mt-3 font-sans text-[12px] uppercase tracking-widest text-bone leading-tight">
                       {top}
                     </span>
-                    <span className="font-sans text-[9px] uppercase tracking-widest text-mist/60 leading-tight">
+                    <span className="mt-1 font-sans text-[11px] uppercase tracking-widest text-mist/60 leading-tight">
                       {label}
                     </span>
                   </div>
                 ))}
               </div>
 
-              <p className="mt-6 font-serif text-[1.75rem] text-bone">BDT 2,800</p>
+              <p className="mt-8 font-serif font-medium text-bone leading-none [font-size:clamp(2rem,9.5vw,2.5rem)] md:mt-6 md:font-normal md:text-[1.75rem]">BDT 2,800</p>
 
-              <p className="mt-5 max-w-[560px] font-sans text-[18px] text-mist leading-[1.8]">
+              <p className="mt-5 max-w-[38ch] font-sans text-mist leading-[1.75] text-[17px] md:max-w-[560px] md:text-[18px] md:leading-[1.8]">
                 Leather, smoke, and the memory of a library at midnight. Noir Cuir doesn't enter a room — it claims it. For evenings when you need to feel anchored.
               </p>
 
