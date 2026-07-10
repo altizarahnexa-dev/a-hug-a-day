@@ -181,7 +181,32 @@ export default function Collection() {
       {/* Sort */}
       <section className="bg-ink">
         <Container>
-          <div className="flex flex-wrap items-center justify-end gap-6 md:gap-8 pb-8">
+          {/* Mobile: rounded dropdown */}
+          <div className="flex justify-center pb-8 md:hidden">
+            <div className="relative inline-flex items-center gap-2 rounded-full border border-bone/15 bg-ink/50 px-5 py-2.5 backdrop-blur-md">
+              <span className="font-sans text-[11px] uppercase tracking-wider text-mist/70">
+                Sort By:
+              </span>
+              <div className="relative">
+                <select
+                  value={sort}
+                  onChange={(e) => setSort(e.target.value as (typeof sortTabs)[number])}
+                  className="appearance-none bg-transparent pr-6 font-sans text-[12px] uppercase tracking-wider text-bone focus:outline-none"
+                >
+                  {sortTabs.map((tab) => (
+                    <option key={tab} value={tab} className="bg-ink text-bone">
+                      {tab}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown className="pointer-events-none absolute right-0 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ignite" />
+              </div>
+              <span className="absolute bottom-1.5 left-1/2 h-px w-10 -translate-x-1/2 bg-ignite" />
+            </div>
+          </div>
+
+          {/* Desktop: horizontal tabs */}
+          <div className="hidden md:flex flex-wrap items-center justify-end gap-6 md:gap-8 pb-8">
             <span className="font-sans text-[10px] uppercase tracking-sanctuary text-mist/60">
               Sort By:
             </span>
@@ -205,6 +230,7 @@ export default function Collection() {
           </div>
         </Container>
       </section>
+
 
       {/* Editor's Ritual */}
       <section className="bg-ink pb-10">
@@ -251,7 +277,40 @@ export default function Collection() {
       {/* Category filter */}
       <section className="bg-ink py-10">
         <Container>
-          <div className="flex items-center gap-4">
+          {/* Mobile: 2 rows, 3 per row */}
+          <div className="md:hidden">
+            <div className="grid grid-cols-3 gap-3">
+              {categories.map(({ label, icon: Icon }) => {
+                const active = category === label;
+                return (
+                  <button
+                    key={label}
+                    onClick={() => setCategory(label)}
+                    className={`group/pill relative inline-flex h-14 items-center justify-center gap-2 rounded-full border px-3 font-sans text-[10px] uppercase tracking-wider backdrop-blur-md transition-all duration-500 active:scale-[0.98] ${
+                      active
+                        ? "border-ignite/50 bg-morocco text-bone shadow-[inset_0_0_20px_rgba(229,56,52,0.35),0_0_22px_rgba(229,56,52,0.4)]"
+                        : "border-bone/15 bg-ink/40 text-bone"
+                    }`}
+                  >
+                    <Icon
+                      className={`h-3.5 w-3.5 ${active ? "text-bone" : "text-mist/70"}`}
+                      strokeWidth={1.6}
+                    />
+                    <span>{label}</span>
+                  </button>
+                );
+              })}
+            </div>
+            <p className="mt-6 text-center font-sans text-[10px] uppercase tracking-sanctuary text-mist/50">
+              Scroll to explore rituals
+            </p>
+            <div className="mt-1 flex justify-center">
+              <ChevronDown className="h-4 w-4 text-mist/40" />
+            </div>
+          </div>
+
+          {/* Desktop: single row with arrows */}
+          <div className="hidden md:flex items-center gap-4">
             <button
               aria-label="Scroll categories left"
               className="group/arrow flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-bone/15 bg-ink/40 text-mist/70 backdrop-blur-md transition-all duration-500 hover:border-ignite/60 hover:bg-ignite/10 hover:text-bone hover:shadow-[0_0_24px_rgba(229,56,52,0.4)]"
@@ -302,17 +361,18 @@ export default function Collection() {
         </Container>
       </section>
 
+
       {/* Grid */}
       <section className="bg-ink py-10">
         <Container>
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
             {list.map((r, i) => (
               <RitualCard key={r.id} ritual={r} index={i} />
             ))}
           </div>
 
           <div className="mt-14 flex justify-center">
-            <button className="group/rm inline-flex items-center gap-2 rounded-full bg-morocco px-9 py-3.5 font-sans text-[11px] uppercase tracking-wider text-bone hover:bg-ignite transition-all duration-500 hover:shadow-[0_0_30px_rgba(229,56,52,0.55)]">
+            <button className="group/rm inline-flex w-full items-center justify-center gap-2 rounded-full bg-morocco px-9 py-4 font-sans text-[11px] uppercase tracking-wider text-bone hover:bg-ignite transition-all duration-500 hover:shadow-[0_0_30px_rgba(229,56,52,0.55)] md:w-auto md:py-3.5">
               Reveal More
               <ChevronDown className="h-4 w-4 transition-transform duration-500 group-hover/rm:translate-y-0.5" />
             </button>
