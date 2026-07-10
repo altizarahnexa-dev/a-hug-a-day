@@ -14,41 +14,39 @@ export default function Journal() {
   return (
     <section
       id="journal"
-      className="relative bg-cosmos py-14 md:py-16 border-t border-bone/10"
+      className="relative bg-cosmos py-10 md:py-12 border-t border-bone/10"
     >
       <Container>
-        <div className="grid gap-4 md:grid-cols-3 md:min-h-[260px]">
-          {/* Left: full-height image */}
+        <div className="grid gap-6 md:grid-cols-[44%_1fr] md:gap-8 items-stretch">
+          {/* Left: editorial candle image */}
           <motion.figure
-            initial={{ opacity: 0, scale: 1.03 }}
+            initial={{ opacity: 0, scale: 1.02 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-            className="relative overflow-hidden rounded-sm aspect-[4/5] md:aspect-auto md:h-full"
+            className="relative overflow-hidden rounded-sm aspect-[16/9] md:aspect-auto md:h-full"
           >
             <img
               src={journalImg}
               alt="Candle beside book and dried flowers"
-              width={1200}
-              height={1408}
               loading="lazy"
               className="absolute inset-0 h-full w-full object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-ink/60 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-r from-transparent to-ink/30" />
           </motion.figure>
 
-          {/* Right: heading + cards */}
-          <div className="md:col-span-2 flex flex-col justify-between gap-5 py-2 md:py-2 md:pl-4">
+          {/* Right: heading + row of 3 cards */}
+          <div className="flex flex-col justify-between gap-5">
             <div>
-              <p className="font-serif text-2xl md:text-3xl uppercase tracking-wide text-bone">
+              <p className="font-serif text-xl md:text-2xl uppercase tracking-wide text-bone">
                 From the Journal
               </p>
-              <p className="mt-3 text-sm text-mist/70 max-w-md">
+              <p className="mt-2 text-sm text-mist/70 max-w-md">
                 Read stories from our world of rituals, notes, and quiet thoughts.
               </p>
             </div>
 
-            <ul className="grid gap-3 sm:grid-cols-3">
+            <ul className="grid gap-3 grid-cols-3">
               {articles.map((a, i) => (
                 <motion.li
                   key={a.title}
@@ -59,29 +57,26 @@ export default function Journal() {
                 >
                   <a
                     href="#"
-                    className="group relative flex flex-col justify-between h-full min-h-[130px] overflow-hidden rounded-sm border border-bone/10 bg-ink/40 hover:border-ignite/50 hover:bg-ignite/5 transition-all duration-500"
+                    className="group relative flex h-full min-h-[110px] overflow-hidden rounded-sm border border-ignite/30 bg-ink/40 hover:border-ignite/60 transition-all duration-500"
                   >
-                    <div className="relative z-10 p-4">
-                      <p className="font-serif text-[15px] leading-snug text-bone">
+                    <div className="relative z-10 flex flex-1 flex-col justify-between p-3 pr-2">
+                      <p className="font-serif text-[13px] md:text-sm leading-snug text-bone">
                         {a.title}
                       </p>
-                    </div>
-                    <div className="relative z-10 flex items-end justify-between p-4 pt-6">
-                      <span className="inline-flex items-center gap-1 font-sans text-[9px] uppercase tracking-sanctuary text-ignite">
+                      <span className="inline-flex items-center gap-1 font-sans text-[9px] uppercase tracking-sanctuary text-ignite mt-2">
                         Read Article
                         <ArrowRight className="h-3 w-3 transition-transform duration-500 group-hover:translate-x-1" />
                       </span>
                     </div>
-                    {/* Thumbnail candle on the right */}
-                    <div className="pointer-events-none absolute right-0 bottom-0 h-20 w-20 opacity-90">
+                    {/* Thumbnail on the right */}
+                    <div className="relative h-full w-16 shrink-0 overflow-hidden">
                       <img
                         src={thumbImg}
                         alt=""
-                        className="h-full w-full object-cover"
                         loading="lazy"
+                        className="absolute inset-0 h-full w-full object-cover"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-l from-transparent via-ink/40 to-ink" />
-                      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_60%,rgba(229,56,52,0.35),transparent_70%)]" />
+                      <div className="absolute inset-0 bg-gradient-to-l from-transparent to-ink/60" />
                     </div>
                   </a>
                 </motion.li>
