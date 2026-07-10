@@ -188,16 +188,16 @@ export default function Collection() {
       <section className="bg-ink">
         <Container>
           {/* Mobile: rounded dropdown */}
-          <div className="flex justify-center pb-8 md:hidden">
-            <div className="relative inline-flex items-center gap-2 rounded-full border border-bone/15 bg-ink/50 px-5 py-2.5 backdrop-blur-md">
-              <span className="font-sans text-[11px] uppercase tracking-wider text-mist/70">
+          <div className="flex justify-center pb-10 md:hidden">
+            <div className="relative inline-flex min-h-[48px] items-center gap-3 rounded-full border border-bone/15 bg-ink/50 px-6 py-3 backdrop-blur-md">
+              <span className="font-sans text-[13px] uppercase tracking-wider text-mist/70">
                 Sort By:
               </span>
               <div className="relative">
                 <select
                   value={sort}
                   onChange={(e) => setSort(e.target.value as (typeof sortTabs)[number])}
-                  className="appearance-none bg-transparent pr-6 font-sans text-[12px] uppercase tracking-wider text-bone focus:outline-none"
+                  className="appearance-none bg-transparent pr-6 font-sans text-[14px] uppercase tracking-wider text-bone focus:outline-none"
                 >
                   {sortTabs.map((tab) => (
                     <option key={tab} value={tab} className="bg-ink text-bone">
@@ -205,7 +205,7 @@ export default function Collection() {
                     </option>
                   ))}
                 </select>
-                <ChevronDown className="pointer-events-none absolute right-0 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ignite" />
+                <ChevronDown className="pointer-events-none absolute right-0 top-1/2 h-4 w-4 -translate-y-1/2 text-ignite" />
               </div>
               <span className="absolute bottom-1.5 left-1/2 h-px w-10 -translate-x-1/2 bg-ignite" />
             </div>
