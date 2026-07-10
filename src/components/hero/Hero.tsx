@@ -19,7 +19,7 @@ export default function Hero() {
         width={1920}
         height={1088}
         className="absolute inset-0 h-full w-full object-cover object-center scale-105"
-        fetchPriority="high"
+        {...({ fetchpriority: "high" } as { fetchpriority: string })}
       />
       {/* Cinematic gradient wash */}
       <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/70 to-transparent" />
