@@ -49,6 +49,7 @@ export default function Home() {
       <WhisperedConfessions />
       <Journal />
       <Newsletter />
+      <FinalCTA />
     </>
   );
 }
