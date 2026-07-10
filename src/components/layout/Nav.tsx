@@ -5,6 +5,7 @@ import { Menu, X, Search, User, ShoppingBag } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Container } from "@/components/ui/Container";
 import { useCart } from "@/context/CartContext";
+import { useBagFeedback } from "@/components/feedback/BagFeedback";
 
 const links = [
   { label: "Collection", href: "/collection" },
@@ -26,6 +27,7 @@ export default function Nav() {
   const { pathname } = useLocation();
   const nav = useNavigate();
   const { count } = useCart();
+  const { pulseKey } = useBagFeedback();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -97,11 +99,27 @@ export default function Nav() {
             aria-label="Sanctuary Bag"
             className="relative inline-flex h-10 items-center gap-2 px-2 text-bone hover:text-ignite transition-colors"
           >
-            <ShoppingBag className="h-4 w-4" strokeWidth={1.7} />
+            <motion.span
+              key={`bag-${pulseKey}`}
+              initial={pulseKey === 0 ? false : { scale: 1 }}
+              animate={pulseKey === 0 ? undefined : { scale: [1, 1.35, 0.92, 1.08, 1], rotate: [0, -8, 6, -3, 0] }}
+              transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+              className="inline-flex"
+            >
+              <ShoppingBag className="h-4 w-4" strokeWidth={1.7} />
+            </motion.span>
             <span className="hidden lg:inline font-sans text-[10px] uppercase tracking-sanctuary">
               Bag
             </span>
-            <span className="font-mono text-[10px] text-mist/70">({count})</span>
+            <motion.span
+              key={`count-${pulseKey}-${count}`}
+              initial={pulseKey === 0 ? false : { scale: 0.6, opacity: 0.4, color: "#E53834" }}
+              animate={{ scale: 1, opacity: 1, color: "rgba(201,211,211,0.7)" }}
+              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+              className="font-mono text-[10px]"
+            >
+              ({count})
+            </motion.span>
           </Link>
           <button
             className="inline-flex h-10 w-10 items-center justify-center text-bone hover:text-ignite transition-colors md:hidden"

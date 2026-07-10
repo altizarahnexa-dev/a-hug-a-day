@@ -4,6 +4,7 @@ import { BrowserRouter } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import App from "./App";
 import { CartProvider } from "@/context/CartContext";
+import { BagFeedbackProvider } from "@/components/feedback/BagFeedback";
 import "./styles/globals.css";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
@@ -13,7 +14,9 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
         future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
       >
         <CartProvider>
-          <App />
+          <BagFeedbackProvider>
+            <App />
+          </BagFeedbackProvider>
         </CartProvider>
       </BrowserRouter>
     </HelmetProvider>
