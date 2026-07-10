@@ -44,9 +44,9 @@ export default function Footer() {
                 alt="Enkindle"
                 loading="lazy"
                 decoding="async"
-                width={293}
-                height={56}
-                className="h-[42px] md:h-[50px] lg:h-[56px] w-auto object-contain select-none"
+                width={360}
+                height={72}
+                className="block h-[52px] md:h-[64px] lg:h-[72px] w-auto object-contain select-none"
                 draggable={false}
               />
             </Link>
