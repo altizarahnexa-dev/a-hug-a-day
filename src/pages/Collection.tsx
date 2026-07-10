@@ -76,7 +76,7 @@ function RitualCard({ ritual, index }: { ritual: Ritual; index: number }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
       transition={{ duration: 0.7, delay: (index % 4) * 0.08, ease: [0.16, 1, 0.3, 1] }}
-      className="group relative flex flex-col overflow-hidden rounded-lg border border-bone/10 bg-gradient-to-b from-cosmos/30 to-ink/60 transition-all duration-500 hover:-translate-y-1 hover:border-ignite/40 hover:shadow-[0_20px_60px_-20px_rgba(229,56,52,0.45)]"
+      className="group relative flex h-full flex-col overflow-hidden rounded-lg border border-bone/10 bg-gradient-to-b from-cosmos/30 to-ink/60 transition-all duration-500 hover:-translate-y-1 hover:border-ignite/40 hover:shadow-[0_20px_60px_-20px_rgba(229,56,52,0.45)]"
     >
       <div className="relative aspect-[4/5] overflow-hidden">
         <img
@@ -88,7 +88,7 @@ function RitualCard({ ritual, index }: { ritual: Ritual; index: number }) {
         <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent" />
       </div>
 
-      <div className="relative p-5">
+      <div className="relative flex flex-1 flex-col p-5 sm:p-6 md:p-5">
         {/* Emotional indicators */}
         <div className="grid grid-cols-3 gap-2 pb-4 border-b border-bone/10">
           {[
@@ -97,7 +97,7 @@ function RitualCard({ ritual, index }: { ritual: Ritual; index: number }) {
             { label: "Warmth", val: ritual.warmth, color: "#E53834" },
           ].map((m) => (
             <div key={m.label} className="text-center">
-              <p className="font-sans text-[9px] uppercase tracking-sanctuary text-mist/70">
+              <p className="font-sans text-[10px] md:text-[9px] uppercase tracking-sanctuary text-mist/70">
                 {m.label}
               </p>
               <Dots level={m.val} color={m.color} />
@@ -105,38 +105,44 @@ function RitualCard({ ritual, index }: { ritual: Ritual; index: number }) {
           ))}
         </div>
 
-        <div className="mt-4">
-          <h3 className="font-serif text-2xl text-bone leading-tight">{ritual.name}</h3>
-          <p className="mt-1 font-sans text-xs text-mist/70">{ritual.tagline}</p>
-          <div className="mt-2 h-px w-10 bg-ignite" />
+        <div className="mt-5 md:mt-4">
+          <h3 className="font-serif leading-tight text-bone [font-size:clamp(1.5rem,5vw,1.9rem)] md:text-2xl">
+            {ritual.name}
+          </h3>
+          <p className="mt-2 font-sans text-[13px] md:text-xs text-mist/70 leading-snug">
+            {ritual.tagline}
+          </p>
+          <div className="mt-3 h-px w-10 bg-ignite" />
         </div>
 
         {/* Premium details */}
-        <div className="mt-5 grid grid-cols-4 gap-2 text-center">
+        <div className="mt-6 md:mt-5 grid grid-cols-4 gap-2 text-center">
           {[
             { icon: Clock, label: "50 Hrs" },
             { icon: Leaf, label: "Soy Wax" },
-            { icon: Feather, label: "Cotton Wick" },
-            { icon: Package, label: "Made in BD" },
+            { icon: Feather, label: "Cotton" },
+            { icon: Package, label: "Made BD" },
           ].map(({ icon: Icon, label }) => (
             <div key={label} className="flex flex-col items-center gap-1.5">
-              <Icon className="h-4 w-4 text-mist/70" strokeWidth={1.4} />
-              <span className="font-sans text-[9px] uppercase tracking-wider text-mist/60">
+              <Icon className="h-4 w-4 shrink-0 text-mist/70" strokeWidth={1.4} />
+              <span className="font-sans text-[10px] md:text-[9px] uppercase tracking-wider text-mist/60 leading-tight">
                 {label}
               </span>
             </div>
           ))}
         </div>
 
-        <p className="mt-4 text-center font-sans text-[9px] uppercase tracking-wider text-mist/50">
-          Small Batch · Hand Poured · Ships in 24 Hrs
+        <p className="mt-5 md:mt-4 text-center font-sans text-[10px] md:text-[9px] uppercase tracking-wider text-mist/50">
+          Small Batch · Hand Poured
         </p>
 
-        <div className="mt-4 pt-4 border-t border-bone/10">
-          <button className="group/btn flex w-full items-center justify-center gap-2 font-sans text-[10px] uppercase tracking-sanctuary text-ignite hover:text-bone transition-colors">
-            Begin this Ritual
-            <ArrowRight className="h-3 w-3 transition-transform duration-500 group-hover/btn:translate-x-1" />
-          </button>
+        <div className="mt-auto pt-5 md:pt-4">
+          <div className="border-t border-bone/10 pt-4">
+            <button className="group/btn flex min-h-[48px] w-full items-center justify-center gap-2 whitespace-nowrap font-sans text-[12px] md:text-[10px] uppercase tracking-sanctuary text-ignite hover:text-bone transition-colors">
+              Begin this Ritual
+              <ArrowRight className="h-3.5 w-3.5 md:h-3 md:w-3 transition-transform duration-500 group-hover/btn:translate-x-1" />
+            </button>
+          </div>
         </div>
       </div>
     </motion.article>
@@ -166,10 +172,10 @@ export default function Collection() {
                 <span className="absolute inset-0 rotate-45 bg-ignite" style={{ clipPath: "polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)" }} />
               </span>
             </div>
-            <h1 className="font-serif text-5xl md:text-6xl lg:text-7xl text-bone tracking-tight">
+            <h1 className="font-serif text-bone tracking-tight [font-size:clamp(3rem,8vw,4rem)] md:text-6xl lg:text-7xl leading-[1.05]">
               Find Your Feeling.
             </h1>
-            <p className="mt-5 font-sans text-sm md:text-base text-mist/75 leading-relaxed">
+            <p className="mt-5 font-sans text-mist/75 leading-relaxed [font-size:clamp(1rem,3.5vw,1.05rem)] md:text-base">
               Every room asks for something different.
               <br />
               Find the atmosphere waiting for yours.
@@ -182,16 +188,16 @@ export default function Collection() {
       <section className="bg-ink">
         <Container>
           {/* Mobile: rounded dropdown */}
-          <div className="flex justify-center pb-8 md:hidden">
-            <div className="relative inline-flex items-center gap-2 rounded-full border border-bone/15 bg-ink/50 px-5 py-2.5 backdrop-blur-md">
-              <span className="font-sans text-[11px] uppercase tracking-wider text-mist/70">
+          <div className="flex justify-center pb-10 md:hidden">
+            <div className="relative inline-flex min-h-[48px] items-center gap-3 rounded-full border border-bone/15 bg-ink/50 px-6 py-3 backdrop-blur-md">
+              <span className="font-sans text-[13px] uppercase tracking-wider text-mist/70">
                 Sort By:
               </span>
               <div className="relative">
                 <select
                   value={sort}
                   onChange={(e) => setSort(e.target.value as (typeof sortTabs)[number])}
-                  className="appearance-none bg-transparent pr-6 font-sans text-[12px] uppercase tracking-wider text-bone focus:outline-none"
+                  className="appearance-none bg-transparent pr-6 font-sans text-[14px] uppercase tracking-wider text-bone focus:outline-none"
                 >
                   {sortTabs.map((tab) => (
                     <option key={tab} value={tab} className="bg-ink text-bone">
@@ -199,7 +205,7 @@ export default function Collection() {
                     </option>
                   ))}
                 </select>
-                <ChevronDown className="pointer-events-none absolute right-0 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ignite" />
+                <ChevronDown className="pointer-events-none absolute right-0 top-1/2 h-4 w-4 -translate-y-1/2 text-ignite" />
               </div>
               <span className="absolute bottom-1.5 left-1/2 h-px w-10 -translate-x-1/2 bg-ignite" />
             </div>
@@ -251,22 +257,20 @@ export default function Collection() {
               <div className="absolute inset-0 bg-gradient-to-r from-transparent to-ink/60" />
             </div>
 
-            <div className="relative flex flex-col justify-center gap-6 p-8 md:p-14">
-              <span className="font-sans text-[10px] uppercase tracking-sanctuary text-ignite">
+            <div className="relative flex flex-col justify-center gap-5 p-7 sm:p-9 md:gap-6 md:p-14">
+              <span className="font-sans text-[12px] md:text-[10px] uppercase tracking-sanctuary text-ignite">
                 Editor's Ritual
               </span>
-              <h2 className="font-serif text-5xl md:text-6xl text-bone leading-none">
+              <h2 className="font-serif text-bone leading-[1.05] [font-size:clamp(2.5rem,9vw,3.5rem)] md:text-6xl">
                 Sleep Bliss
               </h2>
-              <p className="max-w-sm font-sans text-sm text-mist/75 leading-relaxed">
-                A soft blend for deep rest
-                <br />
-                and quiet dreams.
+              <p className="max-w-sm font-sans text-mist/75 leading-relaxed [font-size:clamp(1rem,3.8vw,1.05rem)] md:text-sm">
+                A soft blend for deep rest and quiet dreams.
               </p>
               <div>
-                <button className="group/cta inline-flex items-center gap-2 rounded-full bg-morocco px-7 py-3 font-sans text-[11px] uppercase tracking-wider text-bone hover:bg-ignite transition-all duration-500 hover:shadow-[0_0_30px_rgba(229,56,52,0.55)]">
+                <button className="group/cta inline-flex min-h-[48px] items-center gap-2 rounded-full bg-morocco px-8 py-3.5 font-sans text-[13px] md:text-[11px] uppercase tracking-wider text-bone hover:bg-ignite transition-all duration-500 hover:shadow-[0_0_30px_rgba(229,56,52,0.55)]">
                   Begin Here
-                  <ArrowRight className="h-3.5 w-3.5 transition-transform duration-500 group-hover/cta:translate-x-1" />
+                  <ArrowRight className="h-4 w-4 md:h-3.5 md:w-3.5 transition-transform duration-500 group-hover/cta:translate-x-1" />
                 </button>
               </div>
             </div>
@@ -286,26 +290,26 @@ export default function Collection() {
                   <button
                     key={label}
                     onClick={() => setCategory(label)}
-                    className={`group/pill relative inline-flex h-14 items-center justify-center gap-2 rounded-full border px-3 font-sans text-[10px] uppercase tracking-wider backdrop-blur-md transition-all duration-500 active:scale-[0.98] ${
+                    className={`group/pill relative inline-flex min-h-[64px] flex-col items-center justify-center gap-1.5 rounded-2xl border px-2 py-3 font-sans text-[12px] uppercase tracking-wider backdrop-blur-md transition-all duration-500 active:scale-[0.98] ${
                       active
                         ? "border-ignite/50 bg-morocco text-bone shadow-[inset_0_0_20px_rgba(229,56,52,0.35),0_0_22px_rgba(229,56,52,0.4)]"
                         : "border-bone/15 bg-ink/40 text-bone"
                     }`}
                   >
                     <Icon
-                      className={`h-3.5 w-3.5 ${active ? "text-bone" : "text-mist/70"}`}
+                      className={`h-4 w-4 ${active ? "text-bone" : "text-mist/70"}`}
                       strokeWidth={1.6}
                     />
-                    <span>{label}</span>
+                    <span className="leading-none">{label}</span>
                   </button>
                 );
               })}
             </div>
-            <p className="mt-6 text-center font-sans text-[10px] uppercase tracking-sanctuary text-mist/50">
+            <p className="mt-7 text-center font-sans text-[12px] uppercase tracking-sanctuary text-mist/50">
               Scroll to explore rituals
             </p>
-            <div className="mt-1 flex justify-center">
-              <ChevronDown className="h-4 w-4 text-mist/40" />
+            <div className="mt-2 flex justify-center">
+              <ChevronDown className="h-5 w-5 text-mist/40" />
             </div>
           </div>
 
@@ -365,23 +369,23 @@ export default function Collection() {
       {/* Grid */}
       <section className="bg-ink py-10">
         <Container>
-          <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-5 sm:gap-6 lg:grid-cols-4 lg:gap-6">
             {list.map((r, i) => (
               <RitualCard key={r.id} ritual={r} index={i} />
             ))}
           </div>
 
           <div className="mt-14 flex justify-center">
-            <button className="group/rm inline-flex w-full items-center justify-center gap-2 rounded-full bg-morocco px-9 py-4 font-sans text-[11px] uppercase tracking-wider text-bone hover:bg-ignite transition-all duration-500 hover:shadow-[0_0_30px_rgba(229,56,52,0.55)] md:w-auto md:py-3.5">
+            <button className="group/rm inline-flex min-h-[52px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-morocco px-9 py-4 font-sans text-[14px] md:text-[11px] uppercase tracking-wider text-bone hover:bg-ignite transition-all duration-500 hover:shadow-[0_0_30px_rgba(229,56,52,0.55)] md:w-auto md:py-3.5">
               Reveal More
               <ChevronDown className="h-4 w-4 transition-transform duration-500 group-hover/rm:translate-y-0.5" />
             </button>
           </div>
 
-          <p className="mt-6 text-center">
+          <p className="mt-8 text-center">
             <Link
               to="/"
-              className="font-sans text-[10px] uppercase tracking-sanctuary text-mist/50 hover:text-ignite transition-colors"
+              className="font-sans text-[12px] md:text-[10px] uppercase tracking-sanctuary text-mist/50 hover:text-ignite transition-colors"
             >
               ← Return to Sanctuary
             </Link>
