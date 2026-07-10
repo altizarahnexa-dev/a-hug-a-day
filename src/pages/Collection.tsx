@@ -365,14 +365,14 @@ export default function Collection() {
       {/* Grid */}
       <section className="bg-ink py-10">
         <Container>
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
             {list.map((r, i) => (
               <RitualCard key={r.id} ritual={r} index={i} />
             ))}
           </div>
 
           <div className="mt-14 flex justify-center">
-            <button className="group/rm inline-flex items-center gap-2 rounded-full bg-morocco px-9 py-3.5 font-sans text-[11px] uppercase tracking-wider text-bone hover:bg-ignite transition-all duration-500 hover:shadow-[0_0_30px_rgba(229,56,52,0.55)]">
+            <button className="group/rm inline-flex w-full items-center justify-center gap-2 rounded-full bg-morocco px-9 py-4 font-sans text-[11px] uppercase tracking-wider text-bone hover:bg-ignite transition-all duration-500 hover:shadow-[0_0_30px_rgba(229,56,52,0.55)] md:w-auto md:py-3.5">
               Reveal More
               <ChevronDown className="h-4 w-4 transition-transform duration-500 group-hover/rm:translate-y-0.5" />
             </button>
