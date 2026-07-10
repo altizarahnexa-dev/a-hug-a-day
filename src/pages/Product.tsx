@@ -1,7 +1,9 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { Link, useNavigate } from "react-router-dom";
 import { useCart } from "@/context/CartContext";
+import { useBagFeedback } from "@/components/feedback/BagFeedback";
+import { Check, Loader2 } from "lucide-react";
 import {
   ArrowRight,
   ChevronLeft,
@@ -101,17 +103,29 @@ export default function Product() {
   const [qty, setQty] = useState(1);
   const [reviewIdx, setReviewIdx] = useState(0);
   const { add } = useCart();
+  const { notify } = useBagFeedback();
   const nav = useNavigate();
+  const [addState, setAddState] = useState<"idle" | "adding" | "added">("idle");
   const addToBag = (goToBag = false) => {
-    add({
-      id: "noir",
-      name: "Noir Cuir",
-      fragrance: "Leather · Smoke · Amber",
-      priceBDT: 2800,
-      image: candleHero,
-      qty,
-    });
-    if (goToBag) nav("/bag");
+    if (addState !== "idle") return;
+    setAddState("adding");
+    window.setTimeout(() => {
+      add({
+        id: "noir",
+        name: "Noir Cuir",
+        fragrance: "Leather · Smoke · Amber",
+        priceBDT: 2800,
+        image: candleHero,
+        qty,
+      });
+      notify({ productName: "Noir Cuir" });
+      setAddState("added");
+      if (goToBag) {
+        window.setTimeout(() => nav("/bag"), 500);
+        return;
+      }
+      window.setTimeout(() => setAddState("idle"), 2000);
+    }, 550);
   };
 
   return (
