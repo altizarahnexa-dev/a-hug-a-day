@@ -5,6 +5,7 @@ import { Menu, X, Search, User, ShoppingBag } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Container } from "@/components/ui/Container";
 import { useCart } from "@/context/CartContext";
+import logoAsset from "@/assets/enkindle-logo.jpg.asset.json";
 import { useBagFeedback } from "@/components/feedback/BagFeedback";
 
 const links = [
@@ -50,10 +51,15 @@ export default function Nav() {
       <Container className="flex items-center justify-between gap-6">
         <Link
           to="/"
-          className="flex flex-col leading-none"
-          aria-label="ENKINDLE — home"
+          className="flex flex-col items-start leading-none"
+          aria-label="Enkindle — home"
         >
-          <span className="font-serif text-xl tracking-[0.32em] text-bone">ENKINDLE</span>
+          <img
+            src={logoAsset.url}
+            alt="Enkindle"
+            className="h-8 w-auto sm:h-9 select-none"
+            draggable={false}
+          />
           <span className="mt-1 font-sans text-[9px] tracking-[0.24em] text-mist/60 uppercase">
             A daily return to yourself
           </span>
