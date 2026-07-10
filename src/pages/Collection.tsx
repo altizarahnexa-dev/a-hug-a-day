@@ -138,10 +138,10 @@ function RitualCard({ ritual, index }: { ritual: Ritual; index: number }) {
 
 
         <div className="mt-auto pt-5 md:pt-4">
-          <div className="border-t border-bone/10 pt-4">
-            <button className="group/btn flex min-h-[48px] w-full items-center justify-center gap-2 whitespace-nowrap font-sans text-[12px] md:text-[10px] uppercase tracking-sanctuary text-ignite hover:text-bone transition-colors">
-              Begin this Ritual
-              <ArrowRight className="h-3.5 w-3.5 md:h-3 md:w-3 transition-transform duration-500 group-hover/btn:translate-x-1" />
+          <div className="-mx-3.5 sm:-mx-5 md:mx-0 border-t border-bone/10 px-3.5 pt-4 sm:px-5 md:px-0">
+            <button className="group/btn flex min-h-[48px] w-full items-center justify-center gap-2 whitespace-nowrap px-2 font-sans text-[15px] font-semibold md:text-[10px] md:font-normal uppercase tracking-wider md:tracking-sanctuary text-ignite hover:text-bone transition-colors">
+              <span className="whitespace-nowrap">Begin this Ritual</span>
+              <ArrowRight className="h-4 w-4 shrink-0 md:h-3 md:w-3 transition-transform duration-500 group-hover/btn:translate-x-1" />
             </button>
           </div>
         </div>
@@ -190,15 +190,15 @@ export default function Collection() {
         <Container>
           {/* Mobile: rounded dropdown */}
           <div className="flex justify-center pb-10 md:hidden">
-            <div className="relative inline-flex min-h-[48px] items-center gap-3 rounded-full border border-bone/15 bg-ink/50 px-6 py-3 backdrop-blur-md">
-              <span className="font-sans text-[13px] uppercase tracking-wider text-mist/70">
+            <div className="relative inline-flex min-h-[52px] w-full max-w-[320px] items-center justify-center gap-3 whitespace-nowrap rounded-full border border-bone/15 bg-ink/50 px-5 py-3 backdrop-blur-md">
+              <span className="font-sans text-[15px] uppercase tracking-wider text-mist/70">
                 Sort By:
               </span>
-              <div className="relative">
+              <div className="relative inline-flex items-center">
                 <select
                   value={sort}
                   onChange={(e) => setSort(e.target.value as (typeof sortTabs)[number])}
-                  className="appearance-none bg-transparent pr-6 font-sans text-[14px] uppercase tracking-wider text-bone focus:outline-none"
+                  className="appearance-none bg-transparent pr-7 font-sans text-[16px] uppercase tracking-wider text-bone leading-none focus:outline-none"
                 >
                   {sortTabs.map((tab) => (
                     <option key={tab} value={tab} className="bg-ink text-bone">
@@ -208,7 +208,7 @@ export default function Collection() {
                 </select>
                 <ChevronDown className="pointer-events-none absolute right-0 top-1/2 h-4 w-4 -translate-y-1/2 text-ignite" />
               </div>
-              <span className="absolute bottom-1.5 left-1/2 h-px w-10 -translate-x-1/2 bg-ignite" />
+              <span className="absolute bottom-2 left-1/2 h-px w-10 -translate-x-1/2 bg-ignite" />
             </div>
           </div>
 
