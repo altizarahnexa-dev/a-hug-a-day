@@ -103,11 +103,11 @@ export default function Product() {
   return (
     <>
       {/* HERO / PRODUCT SECTION */}
-      <section className="relative bg-ink pt-28 md:pt-32">
+      <section className="relative max-w-full overflow-x-hidden bg-ink pt-28 md:pt-32">
         <Container className="!px-0 md:!px-10 lg:!px-16">
-          <div className="grid gap-10 md:grid-cols-[minmax(0,42%)_minmax(0,58%)] md:gap-12 lg:gap-16">
+          <div className="grid w-full min-w-0 max-w-full gap-10 md:grid-cols-[minmax(0,42%)_minmax(0,58%)] md:gap-12 lg:gap-16">
             {/* LEFT — Gallery */}
-            <div className="relative">
+            <div className="relative min-w-0 max-w-full">
               {/* Small-batch pill (desktop only, over image) */}
               <div className="hidden md:block absolute left-6 top-6 z-20">
                 <span className="inline-flex items-center gap-2 rounded-full bg-morocco px-4 py-2 font-sans text-[10px] uppercase tracking-sanctuary text-bone shadow-[0_0_24px_rgba(229,56,52,0.35)]">
@@ -116,7 +116,7 @@ export default function Product() {
               </div>
 
               {/* Gallery: vertical thumbs (desktop) + hero image */}
-              <div className="md:flex md:items-start md:gap-4">
+              <div className="w-full min-w-0 max-w-full md:flex md:items-start md:gap-4">
                 {/* Vertical thumbnail rail — desktop only */}
                 <div className="hidden md:flex flex-col gap-3 shrink-0">
                   {thumbs.map((src, i) => (
@@ -140,9 +140,9 @@ export default function Product() {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
-                  className="group relative flex-1 overflow-hidden md:rounded-3xl bg-[#050b0b]"
+                  className="group relative w-full min-w-0 max-w-full flex-1 overflow-hidden md:rounded-3xl bg-[#050b0b]"
                 >
-                  <div className="relative aspect-[4/5]">
+                  <div className="relative aspect-[4/5] w-full max-w-full">
                     <motion.img
                       key={activeThumb}
                       initial={{ opacity: 0, scale: 1.02 }}
@@ -176,7 +176,7 @@ export default function Product() {
               </div>
 
               {/* Mobile horizontal thumbnails */}
-              <div className="mt-5 flex gap-3 overflow-x-auto px-6 pb-1 scrollbar-none md:hidden">
+              <div className="mt-5 flex w-full min-w-0 max-w-full gap-3 overflow-x-auto px-6 pb-1 scrollbar-none md:hidden">
                 {thumbs.map((src, i) => (
                   <button
                     key={i}
@@ -217,7 +217,7 @@ export default function Product() {
             </div>
 
             {/* RIGHT — Info */}
-            <div className="px-6 md:px-0">
+            <div className="w-full min-w-0 max-w-full px-6 md:px-0">
               {/* Breadcrumb + wishlist */}
               <div className="flex items-start justify-between gap-4">
                 <nav
@@ -250,21 +250,21 @@ export default function Product() {
               </div>
 
               {/* Features — mobile: horizontal snap strip. Desktop uses top bar. */}
-              <div className="mt-10 -mx-6 md:hidden">
-                <div className="flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-6 px-6 pb-2 scrollbar-none">
+              <div className="mt-10 w-full min-w-0 max-w-full md:hidden">
+                <div className="grid w-full min-w-0 max-w-full grid-cols-2 gap-3">
                   {features.map(({ icon: Icon, top, label }) => (
                     <div
                       key={label}
-                      className="flex h-[96px] w-[132px] shrink-0 snap-start flex-col items-center justify-center gap-2 rounded-2xl border border-bone/10 bg-ink/50 px-3 text-center backdrop-blur-md"
+                      className="flex h-[96px] min-w-0 max-w-full flex-col items-center justify-center gap-2 rounded-2xl border border-bone/10 bg-ink/50 px-3 text-center backdrop-blur-md"
                     >
                       <span className="flex h-8 w-8 items-center justify-center rounded-full border border-ignite/40 bg-ink/60">
                         <Icon className="h-4 w-4 text-ignite" strokeWidth={1.5} />
                       </span>
-                      <div className="flex flex-col items-center leading-tight">
-                        <span className="font-sans text-[11px] uppercase tracking-widest text-bone">
+                      <div className="flex min-w-0 max-w-full flex-col items-center leading-tight">
+                        <span className="max-w-full break-words font-sans text-[11px] uppercase tracking-widest text-bone">
                           {top}
                         </span>
-                        <span className="mt-0.5 font-sans text-[10px] uppercase tracking-widest text-mist/60">
+                        <span className="mt-0.5 max-w-full break-words font-sans text-[10px] uppercase tracking-widest text-mist/60">
                           {label}
                         </span>
                       </div>
@@ -349,7 +349,7 @@ export default function Product() {
                 <p className="font-sans text-[10px] uppercase tracking-sanctuary text-mist/70">
                   Add to Ritual
                 </p>
-                <div className="mt-5 flex w-full min-w-0 flex-row items-stretch gap-2.5 md:mt-4 md:gap-3">
+                <div className="mt-5 flex w-full min-w-0 max-w-full flex-row items-stretch gap-2.5 md:mt-4 md:gap-3">
                   <div className="flex h-12 w-[112px] shrink-0 items-center justify-between rounded-full border border-bone/15 bg-ink/40 px-1 backdrop-blur-md md:h-auto md:min-h-[52px] md:w-auto md:gap-6 md:px-5 md:py-3">
                     <button
                       aria-label="Decrease quantity"
@@ -537,13 +537,13 @@ export default function Product() {
       <div aria-hidden className="h-20 md:hidden" />
 
       {/* MOBILE STICKY CTA */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-bone/10 bg-ink/95 px-4 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur-md md:hidden">
-        <div className="flex items-center gap-3">
-          <div className="flex flex-col leading-tight">
+      <div className="fixed inset-x-0 bottom-0 z-40 w-full max-w-full overflow-hidden border-t border-bone/10 bg-ink/95 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur-md md:hidden">
+        <div className="flex w-full min-w-0 max-w-full items-center gap-3">
+          <div className="flex min-w-0 flex-col leading-tight">
             <span className="font-sans text-[10px] uppercase tracking-wider text-mist/60">Noir Cuir</span>
             <span className="mt-0.5 font-serif text-[22px] font-medium text-bone leading-none">BDT 2,800</span>
           </div>
-          <button className="group/mcta ml-auto inline-flex h-12 min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-morocco px-5 font-sans text-[12px] uppercase tracking-wider text-bone hover:bg-ignite transition-all duration-500">
+          <button className="group/mcta ml-auto inline-flex h-12 min-h-[48px] min-w-0 max-w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-morocco px-5 font-sans text-[12px] uppercase tracking-wider text-bone hover:bg-ignite transition-all duration-500">
             Add to Ritual
             <ArrowRight className="h-4 w-4 transition-transform duration-500 group-hover/mcta:translate-x-1" />
           </button>
