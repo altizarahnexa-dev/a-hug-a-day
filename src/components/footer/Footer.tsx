@@ -1,17 +1,33 @@
+import { Link } from "react-router-dom";
 import { Container } from "@/components/ui/Container";
 
-const columns = [
+const columns: { heading: string; links: { label: string; to: string }[] }[] = [
   {
     heading: "House",
-    links: ["About", "Founder", "Journal", "Sustainability"],
+    links: [
+      { label: "About", to: "/about" },
+      { label: "Journal", to: "/journal" },
+      { label: "Contact", to: "/contact" },
+      { label: "FAQ", to: "/faq" },
+    ],
   },
   {
     heading: "Shop",
-    links: ["The Four", "Sanctuary Sets", "Refills", "Gift Card"],
+    links: [
+      { label: "Collection", to: "/collection" },
+      { label: "Sanctuary Bag", to: "/bag" },
+      { label: "Saved Rituals", to: "/account/saved" },
+      { label: "Track Order", to: "/order-tracking" },
+    ],
   },
   {
     heading: "Care",
-    links: ["Shipping", "Returns", "Candle Care", "Contact"],
+    links: [
+      { label: "Shipping", to: "/shipping" },
+      { label: "Returns", to: "/returns" },
+      { label: "Privacy", to: "/privacy" },
+      { label: "Terms", to: "/terms" },
+    ],
   },
 ];
 
@@ -21,10 +37,10 @@ export default function Footer() {
       <Container className="py-16 md:py-20">
         <div className="grid gap-12 sm:gap-14 md:gap-16 md:grid-cols-12">
           <div className="md:col-span-5">
-            <p className="font-serif text-bone tracking-widest [font-size:clamp(2rem,7vw,2.5rem)]">
+            <Link to="/" className="font-serif text-bone tracking-widest [font-size:clamp(2rem,7vw,2.5rem)]">
               ENKINDLE
               <span className="text-ignite">.</span>
-            </p>
+            </Link>
             <p className="mt-4 max-w-sm font-serif italic text-mist/70 [font-size:clamp(1rem,3.6vw,1.05rem)] leading-relaxed">
               Rituals of presence, hand-poured in small batches. A daily return to
               yourself.
@@ -41,13 +57,13 @@ export default function Footer() {
               </p>
               <ul className="mt-5 space-y-3.5 md:space-y-3">
                 {col.links.map((link) => (
-                  <li key={link}>
-                    <a
-                      href="#"
+                  <li key={link.label}>
+                    <Link
+                      to={link.to}
                       className="font-serif text-bone/80 hover:text-ignite transition-colors [font-size:clamp(1.05rem,4vw,1.15rem)] md:text-lg"
                     >
-                      {link}
-                    </a>
+                      {link.label}
+                    </Link>
                   </li>
                 ))}
               </ul>

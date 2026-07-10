@@ -1,21 +1,31 @@
 import { useEffect, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Search, User, ShoppingBag } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Container } from "@/components/ui/Container";
+import { useCart } from "@/context/CartContext";
 
 const links = [
-  { label: "Rituals", href: "/#ritual" },
   { label: "Collection", href: "/collection" },
-  { label: "Journal", href: "/#journal" },
-  { label: "About", href: "/#founder" },
+  { label: "Journal", href: "/journal" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
+];
+
+const menuLinks = [
+  ...links,
+  { label: "Saved Rituals", href: "/account/saved" },
+  { label: "Account", href: "/account" },
+  { label: "FAQ", href: "/faq" },
 ];
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
+  const nav = useNavigate();
+  const { count } = useCart();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -23,6 +33,10 @@ export default function Nav() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
 
   return (
     <header
@@ -45,35 +59,52 @@ export default function Nav() {
 
         <nav className="hidden md:flex items-center gap-10" aria-label="Primary">
           {links.map((l) => {
-            const isRoute = l.href.startsWith("/") && !l.href.includes("#");
-            const active = isRoute && pathname === l.href;
-            const cls = cn(
-              "relative font-sans text-[10px] uppercase tracking-sanctuary transition-colors duration-500 after:absolute after:-bottom-1.5 after:left-0 after:right-0 after:h-px after:bg-ignite after:origin-left after:transition-transform after:duration-500",
-              active
-                ? "text-bone after:scale-x-100"
-                : "text-bone/80 hover:text-bone after:scale-x-0 hover:after:scale-x-100",
-            );
-            return isRoute ? (
-              <Link key={l.href} to={l.href} className={cls}>
+            const active = pathname === l.href || pathname.startsWith(l.href + "/");
+            return (
+              <Link
+                key={l.href}
+                to={l.href}
+                className={cn(
+                  "relative font-sans text-[10px] uppercase tracking-sanctuary transition-colors duration-500 after:absolute after:-bottom-1.5 after:left-0 after:right-0 after:h-px after:bg-ignite after:origin-left after:transition-transform after:duration-500",
+                  active
+                    ? "text-bone after:scale-x-100"
+                    : "text-bone/80 hover:text-bone after:scale-x-0 hover:after:scale-x-100",
+                )}
+              >
                 {l.label}
               </Link>
-            ) : (
-              <a key={l.href} href={l.href} className={cls}>
-                {l.label}
-              </a>
             );
           })}
         </nav>
 
-        <div className="flex items-center gap-4">
-          <a
-            href="#quiz"
-            className="hidden md:inline-flex items-center gap-2 font-sans text-[10px] uppercase tracking-sanctuary text-bone/80 hover:text-ignite transition-colors"
-          >
-            Sanctuary Bag <span className="font-mono text-mist/60">(0)</span>
-          </a>
+        <div className="flex items-center gap-1 sm:gap-2">
           <button
+            onClick={() => nav("/search")}
+            aria-label="Search"
             className="inline-flex h-10 w-10 items-center justify-center text-bone hover:text-ignite transition-colors"
+          >
+            <Search className="h-4 w-4" strokeWidth={1.7} />
+          </button>
+          <Link
+            to="/account"
+            aria-label="Account"
+            className="inline-flex h-10 w-10 items-center justify-center text-bone hover:text-ignite transition-colors"
+          >
+            <User className="h-4 w-4" strokeWidth={1.7} />
+          </Link>
+          <Link
+            to="/bag"
+            aria-label="Sanctuary Bag"
+            className="relative inline-flex h-10 items-center gap-2 px-2 text-bone hover:text-ignite transition-colors"
+          >
+            <ShoppingBag className="h-4 w-4" strokeWidth={1.7} />
+            <span className="hidden lg:inline font-sans text-[10px] uppercase tracking-sanctuary">
+              Bag
+            </span>
+            <span className="font-mono text-[10px] text-mist/70">({count})</span>
+          </Link>
+          <button
+            className="inline-flex h-10 w-10 items-center justify-center text-bone hover:text-ignite transition-colors md:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             onClick={() => setOpen((o) => !o)}
@@ -89,18 +120,17 @@ export default function Nav() {
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            className="glass border-t border-bone/10"
+            className="glass border-t border-bone/10 md:hidden"
           >
-            <Container className="py-8 flex flex-col gap-6">
-              {links.map((l) => (
-                <a
+            <Container className="py-8 flex flex-col gap-5">
+              {menuLinks.map((l) => (
+                <Link
                   key={l.href}
-                  href={l.href}
-                  onClick={() => setOpen(false)}
+                  to={l.href}
                   className="font-serif text-3xl text-bone hover:text-ignite transition-colors"
                 >
                   {l.label}
-                </a>
+                </Link>
               ))}
             </Container>
           </motion.div>

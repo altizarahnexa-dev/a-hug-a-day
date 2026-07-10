@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { useCart } from "@/context/CartContext";
 import {
   ArrowRight,
   ChevronLeft,
@@ -99,6 +100,19 @@ export default function Product() {
   const [activeThumb, setActiveThumb] = useState(0);
   const [qty, setQty] = useState(1);
   const [reviewIdx, setReviewIdx] = useState(0);
+  const { add } = useCart();
+  const nav = useNavigate();
+  const addToBag = (goToBag = false) => {
+    add({
+      id: "noir",
+      name: "Noir Cuir",
+      fragrance: "Leather · Smoke · Amber",
+      priceBDT: 2800,
+      image: candleHero,
+      qty,
+    });
+    if (goToBag) nav("/bag");
+  };
 
   return (
     <>
@@ -367,7 +381,7 @@ export default function Product() {
                       <Plus className="h-4 w-4" />
                     </button>
                   </div>
-                  <button className="group/add inline-flex h-[52px] min-w-0 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-morocco px-4 font-sans text-[13px] uppercase tracking-wider text-bone transition-all duration-500 hover:bg-ignite hover:shadow-[0_0_32px_rgba(229,56,52,0.55)] md:h-auto md:min-h-[52px] md:gap-3 md:px-8 md:text-[13px]">
+                  <button onClick={() => addToBag(false)} className="group/add inline-flex h-[52px] min-w-0 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-morocco px-4 font-sans text-[13px] uppercase tracking-wider text-bone transition-all duration-500 hover:bg-ignite hover:shadow-[0_0_32px_rgba(229,56,52,0.55)] md:h-auto md:min-h-[52px] md:gap-3 md:px-8 md:text-[13px]">
                     Add to Ritual
                     <ArrowRight className="h-4 w-4 shrink-0 transition-transform duration-500 group-hover/add:translate-x-1" />
                   </button>
@@ -543,7 +557,7 @@ export default function Product() {
             <span className="font-sans text-[10px] uppercase tracking-wider text-mist/60">Noir Cuir</span>
             <span className="mt-0.5 font-serif text-[22px] font-medium text-bone leading-none">BDT 2,800</span>
           </div>
-          <button className="group/mcta ml-auto inline-flex h-12 min-h-[48px] min-w-0 max-w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-morocco px-5 font-sans text-[12px] uppercase tracking-wider text-bone hover:bg-ignite transition-all duration-500">
+          <button onClick={() => addToBag(true)} className="group/mcta ml-auto inline-flex h-12 min-h-[48px] min-w-0 max-w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-morocco px-5 font-sans text-[12px] uppercase tracking-wider text-bone hover:bg-ignite transition-all duration-500">
             Add to Ritual
             <ArrowRight className="h-4 w-4 transition-transform duration-500 group-hover/mcta:translate-x-1" />
           </button>
