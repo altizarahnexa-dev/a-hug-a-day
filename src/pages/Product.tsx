@@ -239,7 +239,7 @@ export default function Product() {
               </div>
 
               {/* Title */}
-              <h1 className="mt-6 font-serif text-bone leading-[1.02] [font-size:clamp(2.75rem,6vw,4.5rem)]">
+              <h1 className="mt-6 font-serif text-bone leading-[1.05] text-balance [font-size:clamp(2.125rem,9vw,4.5rem)] md:leading-[1.02]">
                 Noir Cuir
               </h1>
 
@@ -249,26 +249,26 @@ export default function Product() {
                 </span>
               </div>
 
-              {/* Features (mobile inline, desktop right-top row) */}
-              <div className="mt-8 grid grid-cols-4 gap-3 md:hidden">
+              {/* Features (mobile 2×2 grid, desktop hidden — uses top bar) */}
+              <div className="mt-8 grid grid-cols-2 gap-5 md:hidden">
                 {features.map(({ icon: Icon, top, label }) => (
-                  <div key={label} className="flex flex-col items-center text-center">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-full border border-ignite/40 bg-ink/60">
-                      <Icon className="h-4 w-4 text-ignite" strokeWidth={1.4} />
+                  <div key={label} className="flex flex-col items-center rounded-xl border border-bone/10 bg-cosmos/20 px-3 py-5 text-center">
+                    <span className="flex h-14 w-14 items-center justify-center rounded-full border border-ignite/40 bg-ink/60">
+                      <Icon className="h-6 w-6 text-ignite" strokeWidth={1.4} />
                     </span>
-                    <span className="mt-2 font-sans text-[10px] uppercase tracking-widest text-bone leading-tight">
+                    <span className="mt-3 font-sans text-[12px] uppercase tracking-widest text-bone leading-tight">
                       {top}
                     </span>
-                    <span className="font-sans text-[9px] uppercase tracking-widest text-mist/60 leading-tight">
+                    <span className="mt-1 font-sans text-[11px] uppercase tracking-widest text-mist/60 leading-tight">
                       {label}
                     </span>
                   </div>
                 ))}
               </div>
 
-              <p className="mt-6 font-serif text-[1.75rem] text-bone">BDT 2,800</p>
+              <p className="mt-8 font-serif font-medium text-bone leading-none [font-size:clamp(2rem,9.5vw,2.5rem)] md:mt-6 md:font-normal md:text-[1.75rem]">BDT 2,800</p>
 
-              <p className="mt-5 max-w-[560px] font-sans text-[18px] text-mist leading-[1.8]">
+              <p className="mt-5 max-w-[38ch] font-sans text-mist leading-[1.75] text-[17px] md:max-w-[560px] md:text-[18px] md:leading-[1.8]">
                 Leather, smoke, and the memory of a library at midnight. Noir Cuir doesn't enter a room — it claims it. For evenings when you need to feel anchored.
               </p>
 
@@ -279,8 +279,8 @@ export default function Product() {
                 </p>
 
                 {/* Mobile — vertical */}
-                <ul className="relative mt-6 space-y-6 md:hidden">
-                  <span className="absolute left-[18px] top-2 bottom-2 w-px bg-gradient-to-b from-ignite/60 via-ignite/25 to-transparent" />
+                <ul className="relative mt-7 space-y-7 md:hidden">
+                  <span className="absolute left-[22px] top-3 bottom-3 w-px bg-gradient-to-b from-ignite/60 via-ignite/25 to-transparent" />
                   {scentJourney.map(({ icon: Icon, label, notes }, i) => (
                     <motion.li
                       key={label}
@@ -288,14 +288,14 @@ export default function Product() {
                       whileInView={{ opacity: 1, x: 0 }}
                       viewport={{ once: true, margin: "-80px" }}
                       transition={{ duration: 0.6, delay: i * 0.08 }}
-                      className="relative flex items-start gap-4"
+                      className="relative flex items-start gap-5"
                     >
-                      <span className="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-ignite/50 bg-ink shadow-[0_0_18px_rgba(229,56,52,0.35)]">
-                        <Icon className="h-4 w-4 text-ignite" strokeWidth={1.6} />
+                      <span className="relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-ignite/50 bg-ink shadow-[0_0_18px_rgba(229,56,52,0.35)]">
+                        <Icon className="h-5 w-5 text-ignite" strokeWidth={1.6} />
                       </span>
-                      <div>
-                        <p className="font-serif text-lg text-bone leading-none">{label}</p>
-                        <p className="mt-1.5 font-sans text-[13px] text-mist/70">{notes}</p>
+                      <div className="pt-1">
+                        <p className="font-serif text-[20px] text-bone leading-none">{label}</p>
+                        <p className="mt-2 font-sans text-[14px] text-mist/75 leading-[1.6]">{notes}</p>
                       </div>
                     </motion.li>
                   ))}
@@ -343,24 +343,24 @@ export default function Product() {
                   Add to Ritual
                 </p>
                 <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-stretch">
-                  <div className="inline-flex items-center justify-between gap-6 rounded-full border border-bone/15 bg-ink/40 px-5 py-3 backdrop-blur-md">
+                  <div className="inline-flex h-[52px] items-center justify-between gap-8 rounded-full border border-bone/15 bg-ink/40 px-6 backdrop-blur-md sm:h-auto sm:min-h-[52px] sm:gap-6 sm:px-5 sm:py-3">
                     <button
                       aria-label="Decrease quantity"
                       onClick={() => setQty((q) => Math.max(1, q - 1))}
-                      className="text-mist/80 transition-colors hover:text-ignite"
+                      className="flex h-11 w-11 items-center justify-center text-mist/80 transition-colors hover:text-ignite"
                     >
                       <Minus className="h-4 w-4" />
                     </button>
-                    <span className="font-serif text-lg text-bone tabular-nums">{qty}</span>
+                    <span className="font-serif text-xl text-bone tabular-nums sm:text-lg">{qty}</span>
                     <button
                       aria-label="Increase quantity"
                       onClick={() => setQty((q) => q + 1)}
-                      className="text-mist/80 transition-colors hover:text-ignite"
+                      className="flex h-11 w-11 items-center justify-center text-mist/80 transition-colors hover:text-ignite"
                     >
                       <Plus className="h-4 w-4" />
                     </button>
                   </div>
-                  <button className="group/add inline-flex flex-1 min-h-[52px] items-center justify-center gap-3 whitespace-nowrap rounded-full bg-morocco px-8 font-sans text-[13px] uppercase tracking-wider text-bone transition-all duration-500 hover:bg-ignite hover:shadow-[0_0_32px_rgba(229,56,52,0.55)]">
+                  <button className="group/add inline-flex flex-1 min-h-[52px] items-center justify-center gap-3 whitespace-nowrap rounded-full bg-morocco px-8 font-sans text-[14px] uppercase tracking-wider text-bone transition-all duration-500 hover:bg-ignite hover:shadow-[0_0_32px_rgba(229,56,52,0.55)] sm:text-[13px]">
                     Add to Ritual
                     <ArrowRight className="h-4 w-4 transition-transform duration-500 group-hover/add:translate-x-1" />
                   </button>
@@ -382,8 +382,8 @@ export default function Product() {
       {/* REVIEWS */}
       <section className="bg-ink py-20 md:py-28">
         <Container>
-          <div className="flex items-center justify-between gap-6">
-            <h2 className="font-serif text-bone [font-size:clamp(1.75rem,4vw,2.5rem)]">
+          <div className="flex flex-wrap items-center justify-between gap-4 md:gap-6">
+            <h2 className="whitespace-nowrap font-serif text-bone [font-size:clamp(1.5rem,6.5vw,2.5rem)]">
               Loved by quiet souls
             </h2>
             <div className="flex items-center gap-3">
@@ -404,20 +404,20 @@ export default function Product() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-80px" }}
                   transition={{ duration: 0.7, delay: i * 0.1 }}
-                  className={`rounded-2xl border border-bone/10 bg-gradient-to-b from-cosmos/30 to-ink/60 p-6 md:p-7 ${
+                  className={`rounded-2xl border border-bone/10 bg-gradient-to-b from-cosmos/30 to-ink/60 p-7 md:p-7 ${
                     i !== reviewIdx ? "hidden md:block" : ""
                   }`}
                 >
-                  <div className="flex items-center gap-3">
-                    <img src={r.avatar} alt="" className="h-11 w-11 rounded-full object-cover" />
+                  <div className="flex items-center gap-4">
+                    <img src={r.avatar} alt="" className="h-12 w-12 rounded-full object-cover md:h-11 md:w-11" />
                     <div>
-                      <p className="font-serif text-lg text-bone leading-none">{r.name}</p>
-                      <p className="mt-1 font-sans text-[11px] uppercase tracking-wider text-mist/60">
+                      <p className="font-serif text-xl text-bone leading-none md:text-lg">{r.name}</p>
+                      <p className="mt-1.5 font-sans text-[12px] uppercase tracking-wider text-mist/60 md:text-[11px]">
                         {r.role}
                       </p>
                     </div>
                   </div>
-                  <p className="mt-5 font-serif italic text-mist/80 leading-relaxed text-[15px]">
+                  <p className="mt-6 font-serif italic text-mist/85 leading-[1.7] text-[17px] md:mt-5 md:text-[15px] md:leading-relaxed">
                     "{r.quote}"
                   </p>
                   <div className="mt-6 border-t border-bone/10 pt-4">
@@ -499,7 +499,7 @@ export default function Product() {
                 transition={{ duration: 0.7, delay: (i % 4) * 0.08 }}
                 className="group relative flex h-full flex-col overflow-hidden rounded-lg border border-bone/10 bg-gradient-to-b from-cosmos/30 to-ink/60 transition-all duration-500 hover:-translate-y-1 hover:border-ignite/40 hover:shadow-[0_20px_60px_-20px_rgba(229,56,52,0.45)]"
               >
-                <div className="relative aspect-[4/5] overflow-hidden">
+                <div className="relative aspect-[3/4] overflow-hidden sm:aspect-[4/5]">
                   <img
                     src={p.image}
                     alt={p.name}
@@ -507,14 +507,14 @@ export default function Product() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent" />
                 </div>
-                <div className="flex flex-1 flex-col p-4 sm:p-5">
-                  <h3 className="font-serif text-bone leading-tight [font-size:clamp(1.25rem,4.5vw,1.5rem)]">
+                <div className="flex flex-1 flex-col p-5 sm:p-5">
+                  <h3 className="font-serif text-bone leading-tight [font-size:clamp(1.35rem,5vw,1.5rem)]">
                     {p.name}
                   </h3>
-                  <p className="mt-1 font-sans text-[12px] text-mist/70">{p.tagline}</p>
+                  <p className="mt-1.5 font-sans text-[13px] text-mist/70 sm:text-[12px]">{p.tagline}</p>
                   <div className="mt-3 h-px w-8 bg-ignite" />
-                  <div className="mt-auto pt-4">
-                    <button className="group/rl inline-flex items-center gap-2 font-sans text-[11px] uppercase tracking-wider text-ignite hover:text-bone transition-colors">
+                  <div className="mt-auto pt-5">
+                    <button className="group/rl inline-flex min-h-[44px] items-center gap-2 rounded-full font-sans text-[12px] uppercase tracking-wider text-ignite hover:text-bone transition-colors sm:min-h-0 sm:text-[11px]">
                       Begin this Ritual
                       <ArrowRight className="h-3.5 w-3.5 transition-transform duration-500 group-hover/rl:translate-x-1" />
                     </button>
@@ -526,14 +526,17 @@ export default function Product() {
         </Container>
       </section>
 
+      {/* Spacer so sticky bar never overlaps content on mobile */}
+      <div aria-hidden className="h-20 md:hidden" />
+
       {/* MOBILE STICKY CTA */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-bone/10 bg-ink/95 px-4 py-3 backdrop-blur-md md:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-bone/10 bg-ink/95 px-4 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur-md md:hidden">
         <div className="flex items-center gap-3">
-          <div className="flex flex-col">
-            <span className="font-sans text-[9px] uppercase tracking-wider text-mist/60">Noir Cuir</span>
-            <span className="font-serif text-base text-bone leading-none">BDT 2,800</span>
+          <div className="flex flex-col leading-tight">
+            <span className="font-sans text-[10px] uppercase tracking-wider text-mist/60">Noir Cuir</span>
+            <span className="mt-0.5 font-serif text-[22px] font-medium text-bone leading-none">BDT 2,800</span>
           </div>
-          <button className="group/mcta ml-auto inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-morocco px-6 font-sans text-[13px] font-semibold uppercase tracking-wider text-bone hover:bg-ignite transition-all duration-500">
+          <button className="group/mcta ml-auto inline-flex h-12 min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-morocco px-5 font-sans text-[12px] uppercase tracking-wider text-bone hover:bg-ignite transition-all duration-500">
             Add to Ritual
             <ArrowRight className="h-4 w-4 transition-transform duration-500 group-hover/mcta:translate-x-1" />
           </button>
