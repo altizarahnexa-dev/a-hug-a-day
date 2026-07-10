@@ -1,79 +1,101 @@
-import { motion } from "framer-motion";
-import { ArrowDown } from "lucide-react";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useRef } from "react";
 import { Container } from "@/components/ui/Container";
-import { Button } from "@/components/ui/Button";
-import { fadeUp, stagger } from "@/animations/variants";
-import EmberCanvas from "./EmberCanvas";
+import { MagneticButton } from "@/components/ui/MagneticButton";
+import { SplitText } from "@/components/ui/SplitText";
+import EmberField from "./EmberField";
+import Flame from "./Flame";
 
 export default function Hero() {
+  const ref = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const y = useTransform(scrollYProgress, [0, 1], ["0%", "35%"]);
+  const opacity = useTransform(scrollYProgress, [0, 0.9], [1, 0]);
+  const flameY = useTransform(scrollYProgress, [0, 1], ["0%", "-50%"]);
+
+  const scrollTo = (id: string) =>
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+
   return (
-    <section className="relative min-h-screen flex items-end pb-20 pt-40 overflow-hidden grain">
-      <EmberCanvas />
-      <div className="absolute inset-0 -z-20 bg-gradient-to-b from-ember/40 via-ink to-ink" />
+    <section
+      ref={ref}
+      className="relative min-h-[100dvh] w-full overflow-hidden bg-cosmos noise"
+      aria-label="ENKINDLE — A daily return to yourself."
+    >
+      {/* Ambient WebGL layer */}
+      <EmberField />
 
-      <Container>
-        <motion.div
-          variants={stagger}
-          initial="hidden"
-          animate="visible"
-          className="max-w-4xl"
-        >
-          <motion.div variants={fadeUp} className="flex items-center gap-3 mb-10">
-            <span className="h-px w-12 bg-brass" />
-            <span className="text-[11px] uppercase tracking-widest text-brass">
-              Vol. 01 — Hand-poured in small batches
-            </span>
-          </motion.div>
+      {/* Vignette + gradient wash */}
+      <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,rgba(229,56,52,0.08),transparent_60%)]" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-transparent via-transparent to-dark/80" />
 
-          <motion.h1
-            variants={fadeUp}
-            className="font-display text-6xl md:text-8xl lg:text-[9rem] leading-[0.95] tracking-tight text-balance"
-          >
-            Slow-burning
-            <br />
-            <em className="text-brass font-light">rituals</em> for
-            <br />
-            long evenings.
-          </motion.h1>
+      {/* Distant flame silhouette right side */}
+      <motion.div
+        style={{ y: flameY }}
+        className="pointer-events-none absolute right-[6%] top-[18%] hidden md:block"
+      >
+        <Flame size="lg" />
+      </motion.div>
 
+      <motion.div style={{ y, opacity }} className="relative z-10 flex min-h-[100dvh] flex-col">
+        <Container className="flex flex-1 flex-col justify-end pb-24 pt-40 md:pb-32 md:pt-44">
           <motion.p
-            variants={fadeUp}
-            className="mt-10 max-w-lg text-base md:text-lg text-bone/60 leading-relaxed"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            className="mb-10 flex items-center gap-4 font-sans text-[10px] uppercase tracking-sanctuary text-mist/70"
           >
-            Ember Atelier makes four candles. Each one is a room, an hour, a small
-            argument for slowing down. Take the scent quiz to find yours.
+            <span className="relative flex h-1.5 w-1.5">
+              <span className="absolute inline-flex h-full w-full animate-ignite-pulse rounded-full bg-ignite opacity-75" />
+              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-ignite" />
+            </span>
+            Vol. 04 &nbsp;·&nbsp; Hand-poured in small batches
           </motion.p>
 
-          <motion.div variants={fadeUp} className="mt-12 flex flex-wrap items-center gap-4">
-            <Button
-              variant="primary"
-              onClick={() =>
-                document.getElementById("quiz")?.scrollIntoView({ behavior: "smooth" })
-              }
-            >
-              Find your scent
-            </Button>
-            <Button
-              variant="ghost"
-              onClick={() =>
-                document.getElementById("scents")?.scrollIntoView({ behavior: "smooth" })
-              }
-            >
-              The four candles
-            </Button>
-          </motion.div>
-        </motion.div>
+          <h1 className="font-serif font-light leading-[0.9] tracking-tight text-balance">
+            <span className="block text-[19vw] md:text-[13vw] lg:text-[11.5rem] xl:text-[13rem]">
+              <SplitText delay={0.35}>ENKINDLE</SplitText>
+            </span>
+          </h1>
 
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: 1.2, ease: [0.16, 1, 0.3, 1] }}
+            className="mt-10 max-w-md font-serif text-2xl italic font-light leading-snug text-bone/80 md:text-3xl"
+          >
+            A daily return to yourself.
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: 1.5, ease: [0.16, 1, 0.3, 1] }}
+            className="mt-14 flex flex-wrap items-center gap-5"
+          >
+            <MagneticButton variant="primary" onClick={() => scrollTo("quiz")}>
+              Begin Your Ritual
+            </MagneticButton>
+            <MagneticButton variant="ghost" onClick={() => scrollTo("journey")}>
+              Explore Collection
+            </MagneticButton>
+          </motion.div>
+        </Container>
+
+        {/* Bottom meta strip */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 1.4, duration: 1 }}
-          className="mt-24 flex items-center gap-3 text-[10px] uppercase tracking-widest text-bone/40"
+          transition={{ delay: 2, duration: 1 }}
+          className="border-t border-bone/10 py-6"
         >
-          <ArrowDown className="h-3 w-3 animate-bounce" />
-          Scroll
+          <Container className="flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-mist/50">
+            <span>N° 01 — Hush</span>
+            <span className="hidden md:inline">Scroll · slowly</span>
+            <span>50h burn · Soy wax</span>
+          </Container>
         </motion.div>
-      </Container>
+      </motion.div>
     </section>
   );
 }

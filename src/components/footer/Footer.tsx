@@ -1,26 +1,64 @@
 import { Container } from "@/components/ui/Container";
 
+const columns = [
+  {
+    heading: "House",
+    links: ["About", "Founder", "Journal", "Sustainability"],
+  },
+  {
+    heading: "Shop",
+    links: ["The Four", "Sanctuary Sets", "Refills", "Gift Card"],
+  },
+  {
+    heading: "Care",
+    links: ["Shipping", "Returns", "Candle Care", "Contact"],
+  },
+];
+
 export default function Footer() {
   return (
-    <footer className="border-t border-bone/10 py-16">
-      <Container className="grid gap-12 md:grid-cols-3 items-end">
-        <div>
-          <p className="font-display text-3xl italic text-bone">
-            Ember<span className="text-brass">.</span>Atelier
-          </p>
-          <p className="mt-3 text-xs text-bone/40 max-w-xs">
-            Portland, Maine · Est. 2022 · Made slowly on purpose.
-          </p>
+    <footer className="relative bg-ink border-t border-bone/10">
+      <Container className="py-20">
+        <div className="grid gap-16 md:grid-cols-12">
+          <div className="md:col-span-5">
+            <p className="font-serif text-4xl text-bone tracking-widest">
+              ENKINDLE
+              <span className="text-ignite">.</span>
+            </p>
+            <p className="mt-4 max-w-sm font-serif italic text-mist/60">
+              Rituals of presence, hand-poured in small batches. A daily return to
+              yourself.
+            </p>
+          </div>
+          {columns.map((col) => (
+            <nav
+              key={col.heading}
+              aria-label={col.heading}
+              className="md:col-span-2 last:md:col-span-3"
+            >
+              <p className="font-sans text-[10px] uppercase tracking-sanctuary text-ignite">
+                {col.heading}
+              </p>
+              <ul className="mt-5 space-y-3">
+                {col.links.map((link) => (
+                  <li key={link}>
+                    <a
+                      href="#"
+                      className="font-serif text-lg text-bone/80 hover:text-ignite transition-colors"
+                    >
+                      {link}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
         </div>
-        <div className="text-[11px] uppercase tracking-widest text-bone/50 flex flex-wrap gap-x-6 gap-y-2">
-          <a href="#" className="hover:text-brass transition-colors">Shipping</a>
-          <a href="#" className="hover:text-brass transition-colors">Care</a>
-          <a href="#" className="hover:text-brass transition-colors">Contact</a>
-          <a href="#" className="hover:text-brass transition-colors">Trade</a>
+
+        <div className="mt-20 pt-8 border-t border-bone/10 flex flex-wrap items-center justify-between gap-4 font-mono text-[10px] uppercase tracking-widest text-mist/40">
+          <p>© {new Date().getFullYear()} ENKINDLE · Dhaka, Bangladesh</p>
+          <p>Hand-poured · Never automated</p>
         </div>
-        <p className="text-xs text-bone/40 md:text-right font-mono">
-          © {new Date().getFullYear()} Ember Atelier
-        </p>
       </Container>
     </footer>
   );
