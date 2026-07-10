@@ -499,7 +499,7 @@ export default function Product() {
                 transition={{ duration: 0.7, delay: (i % 4) * 0.08 }}
                 className="group relative flex h-full flex-col overflow-hidden rounded-lg border border-bone/10 bg-gradient-to-b from-cosmos/30 to-ink/60 transition-all duration-500 hover:-translate-y-1 hover:border-ignite/40 hover:shadow-[0_20px_60px_-20px_rgba(229,56,52,0.45)]"
               >
-                <div className="relative aspect-[4/5] overflow-hidden">
+                <div className="relative aspect-[3/4] overflow-hidden sm:aspect-[4/5]">
                   <img
                     src={p.image}
                     alt={p.name}
@@ -507,14 +507,14 @@ export default function Product() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent" />
                 </div>
-                <div className="flex flex-1 flex-col p-4 sm:p-5">
-                  <h3 className="font-serif text-bone leading-tight [font-size:clamp(1.25rem,4.5vw,1.5rem)]">
+                <div className="flex flex-1 flex-col p-5 sm:p-5">
+                  <h3 className="font-serif text-bone leading-tight [font-size:clamp(1.35rem,5vw,1.5rem)]">
                     {p.name}
                   </h3>
-                  <p className="mt-1 font-sans text-[12px] text-mist/70">{p.tagline}</p>
+                  <p className="mt-1.5 font-sans text-[13px] text-mist/70 sm:text-[12px]">{p.tagline}</p>
                   <div className="mt-3 h-px w-8 bg-ignite" />
-                  <div className="mt-auto pt-4">
-                    <button className="group/rl inline-flex items-center gap-2 font-sans text-[11px] uppercase tracking-wider text-ignite hover:text-bone transition-colors">
+                  <div className="mt-auto pt-5">
+                    <button className="group/rl inline-flex min-h-[44px] items-center gap-2 rounded-full font-sans text-[12px] uppercase tracking-wider text-ignite hover:text-bone transition-colors sm:min-h-0 sm:text-[11px]">
                       Begin this Ritual
                       <ArrowRight className="h-3.5 w-3.5 transition-transform duration-500 group-hover/rl:translate-x-1" />
                     </button>
