@@ -279,8 +279,9 @@ export default function Product() {
                 <p className="font-sans text-[10px] uppercase tracking-sanctuary text-ignite">
                   Scent Journey
                 </p>
-                <ul className="relative mt-6 space-y-6">
-                  {/* connecting line */}
+
+                {/* Mobile — vertical */}
+                <ul className="relative mt-6 space-y-6 md:hidden">
                   <span className="absolute left-[18px] top-2 bottom-2 w-px bg-gradient-to-b from-ignite/60 via-ignite/25 to-transparent" />
                   {scentJourney.map(({ icon: Icon, label, notes }, i) => (
                     <motion.li
@@ -301,7 +302,42 @@ export default function Product() {
                     </motion.li>
                   ))}
                 </ul>
+
+                {/* Desktop / tablet — horizontal */}
+                <div className="relative mt-10 hidden md:block">
+                  {/* Connecting line */}
+                  <div className="absolute left-0 right-0 top-6 h-px bg-bone/10">
+                    <motion.span
+                      initial={{ scaleX: 0 }}
+                      whileInView={{ scaleX: 1 }}
+                      viewport={{ once: true, margin: "-80px" }}
+                      transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
+                      style={{ transformOrigin: "left" }}
+                      className="block h-px bg-gradient-to-r from-ignite via-ignite/60 to-ignite/10 shadow-[0_0_12px_rgba(229,56,52,0.55)]"
+                    />
+                  </div>
+
+                  <ul className="relative grid grid-cols-5 gap-4">
+                    {scentJourney.map(({ icon: Icon, label, notes }, i) => (
+                      <motion.li
+                        key={label}
+                        initial={{ opacity: 0, y: 10 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, margin: "-80px" }}
+                        transition={{ duration: 0.6, delay: 0.15 + i * 0.1 }}
+                        className="group/step flex flex-col items-center text-center"
+                      >
+                        <span className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full border border-ignite/50 bg-ink shadow-[0_0_18px_rgba(229,56,52,0.35)] transition-all duration-500 group-hover/step:border-ignite group-hover/step:shadow-[0_0_28px_rgba(229,56,52,0.7)]">
+                          <Icon className="h-4 w-4 text-ignite" strokeWidth={1.6} />
+                        </span>
+                        <p className="mt-4 font-serif text-lg text-bone leading-none">{label}</p>
+                        <p className="mt-2 font-sans text-[12px] text-mist/70 leading-snug">{notes}</p>
+                      </motion.li>
+                    ))}
+                  </ul>
+                </div>
               </div>
+
 
               {/* Add to Ritual */}
               <div className="mt-12">
