@@ -1,8 +1,7 @@
 import { motion } from "framer-motion";
 import { Helmet } from "react-helmet-async";
 import { ArrowUpRight, Facebook, Instagram, MessageCircle, Globe, Music2 } from "lucide-react";
-import { Container } from "@/components/ui/Container";
-import { PageHero } from "@/components/ui/PageHero";
+import logoAsset from "@/assets/enkindle-logo.png.asset.json";
 
 type Social = {
   name: string;
@@ -21,15 +20,15 @@ const socials: Social[] = [
 
 export default function KnowUs() {
   return (
-    <>
+    <div className="min-h-screen w-full overflow-x-hidden bg-ink text-bone">
       <Helmet>
-        <title>Know ENKINDLE | ENKINDLE</title>
+        <title>KNOW ENKINDLE | ENKINDLE</title>
         <meta
           name="description"
           content="Connect with ENKINDLE on Facebook, Instagram, TikTok, WhatsApp and our official website."
         />
         <link rel="canonical" href="https://myenkindlecandle.com/know_us" />
-        <meta property="og:title" content="Know ENKINDLE | ENKINDLE" />
+        <meta property="og:title" content="KNOW ENKINDLE | ENKINDLE" />
         <meta
           property="og:description"
           content="Connect with ENKINDLE on Facebook, Instagram, TikTok, WhatsApp and our official website."
@@ -38,28 +37,56 @@ export default function KnowUs() {
         <meta property="og:type" content="website" />
       </Helmet>
 
-      <PageHero
-        kicker="Connect with us"
-        title="Know ENKINDLE"
-        subtitle="Wherever your ritual continues, we would love to meet you there."
-        crumbs={[{ label: "Home", to: "/" }, { label: "Know Us" }]}
-      />
-
-      <section className="relative bg-ink pb-28 md:pb-36">
+      <main className="relative min-h-screen w-full pb-20 pt-16 sm:pt-20 md:pt-24">
         {/* Ambient smoke / ember wash */}
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
-          <div className="absolute inset-x-0 top-0 h-[520px] bg-[radial-gradient(ellipse_at_50%_0%,rgba(163,30,34,0.18),transparent_65%)]" />
+          <div className="absolute inset-x-0 top-0 h-[520px] bg-[radial-gradient(ellipse_at_50%_0%,rgba(163,30,34,0.22),transparent_65%)]" />
           <div className="absolute inset-x-0 bottom-0 h-[420px] bg-[radial-gradient(ellipse_at_50%_100%,rgba(73,17,17,0.55),transparent_70%)]" />
           <div className="absolute inset-0 noise opacity-60" />
         </div>
 
-        <Container className="relative">
+        <div className="relative mx-auto w-full max-w-2xl px-5 sm:px-6">
+          {/* Logo */}
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+            className="flex justify-center"
+          >
+            <img
+              src={logoAsset.url}
+              alt="ENKINDLE"
+              width={360}
+              height={72}
+              className="block h-[44px] sm:h-[56px] md:h-[64px] w-auto object-contain select-none"
+              draggable={false}
+            />
+          </motion.div>
+
+          {/* Title */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
+            className="mt-8 sm:mt-10 text-center"
+          >
+            <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-ignite">
+              Connect with us
+            </p>
+            <h1 className="mt-4 font-serif tracking-tight text-bone leading-[1.05] break-words [font-size:clamp(2rem,9vw,3.75rem)]">
+              KNOW ENKINDLE
+            </h1>
+            <p className="mx-auto mt-4 max-w-md font-serif italic text-mist/70 leading-relaxed [font-size:clamp(0.95rem,3.6vw,1.1rem)]">
+              Wherever your ritual continues, we would love to meet you there.
+            </p>
+          </motion.div>
+
+          {/* Card */}
           <motion.div
             initial={{ opacity: 0, y: 32 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-            className="mx-auto max-w-2xl overflow-hidden rounded-2xl border border-bone/10 bg-gradient-to-b from-cosmos/40 via-ink/60 to-ink/40 p-6 shadow-[0_30px_80px_-40px_rgba(0,0,0,0.9)] backdrop-blur-xl sm:p-10"
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+            className="mt-10 sm:mt-12 w-full overflow-hidden rounded-2xl border border-bone/10 bg-gradient-to-b from-cosmos/40 via-ink/60 to-ink/40 p-4 sm:p-6 md:p-10 backdrop-blur-xl"
             style={{
               boxShadow:
                 "0 30px 80px -40px rgba(0,0,0,0.9), inset 0 1px 0 rgba(244,242,242,0.06)",
@@ -67,13 +94,12 @@ export default function KnowUs() {
           >
             <motion.ul
               initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: "-60px" }}
+              animate="visible"
               variants={{
                 hidden: {},
-                visible: { transition: { staggerChildren: 0.09, delayChildren: 0.1 } },
+                visible: { transition: { staggerChildren: 0.09, delayChildren: 0.25 } },
               }}
-              className="flex flex-col gap-4"
+              className="flex flex-col gap-3 sm:gap-4"
             >
               {socials.map(({ name, subtitle, url, Icon }) => (
                 <motion.li
@@ -92,16 +118,16 @@ export default function KnowUs() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`${name} — ${subtitle}`}
-                    className="group relative flex h-[60px] md:h-[68px] w-full items-center gap-4 rounded-2xl border border-bone/10 bg-[rgba(73,17,17,0.35)] px-4 md:px-6 backdrop-blur-md transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:border-morocco/60 hover:bg-[rgba(73,17,17,0.55)] hover:shadow-[0_18px_50px_-20px_rgba(163,30,34,0.55),0_0_0_1px_rgba(163,30,34,0.35)]"
+                    className="group relative flex min-h-[64px] w-full items-center gap-3 sm:gap-4 rounded-2xl border border-bone/10 bg-[rgba(73,17,17,0.35)] px-3 sm:px-4 md:px-6 py-3 backdrop-blur-md transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:border-morocco/60 hover:bg-[rgba(73,17,17,0.55)] hover:shadow-[0_18px_50px_-20px_rgba(163,30,34,0.55),0_0_0_1px_rgba(163,30,34,0.35)]"
                   >
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-bone/10 bg-ink/60 text-bone transition-colors duration-500 group-hover:border-morocco/60 group-hover:text-ignite">
+                    <span className="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-full border border-bone/10 bg-ink/60 text-bone transition-colors duration-500 group-hover:border-morocco/60 group-hover:text-ignite">
                       <Icon className="h-[18px] w-[18px]" strokeWidth={1.5} />
                     </span>
                     <span className="flex min-w-0 flex-1 flex-col text-left">
-                      <span className="font-serif text-lg text-bone leading-tight md:text-xl">
+                      <span className="font-serif text-base sm:text-lg md:text-xl text-bone leading-tight">
                         {name}
                       </span>
-                      <span className="truncate font-sans text-[11px] uppercase tracking-widest text-mist/60">
+                      <span className="font-sans text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-mist/60 leading-snug break-words">
                         {subtitle}
                       </span>
                     </span>
@@ -117,8 +143,12 @@ export default function KnowUs() {
               A quiet hello, whenever you're ready.
             </p>
           </motion.div>
-        </Container>
-      </section>
-    </>
+
+          <p className="mt-10 text-center font-mono text-[10px] uppercase tracking-[0.28em] text-mist/40">
+            © {new Date().getFullYear()} ENKINDLE
+          </p>
+        </div>
+      </main>
+    </div>
   );
 }
