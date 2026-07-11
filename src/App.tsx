@@ -40,9 +40,10 @@ export default function App() {
     <>
     <ScrollToTop />
     <Routes>
+      {/* Homepage temporarily replaced with standalone Coming Soon (no header/footer). Restore by moving "/" back inside <Layout /> with <Home /> element. */}
+      <Route path="/" element={<ComingSoon />} />
+      <Route path="/know_us" element={<KnowUs />} />
       <Route element={<Layout />}>
-        {/* Homepage temporarily replaced with Coming Soon. Restore by swapping element back to <Home />. */}
-        <Route path="/" element={<ComingSoon />} />
         <Route path="/collection" element={<Collection />} />
         <Route path="/product/:slug?" element={<Product />} />
         <Route path="/search" element={<Search />} />
@@ -78,7 +79,6 @@ export default function App() {
 
         <Route path="*" element={<NotFound />} />
       </Route>
-      <Route path="/know_us" element={<KnowUs />} />
     </Routes>
     </>
   );

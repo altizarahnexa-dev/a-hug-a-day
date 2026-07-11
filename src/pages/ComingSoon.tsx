@@ -2,10 +2,12 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { Container } from "@/components/ui/Container";
 import { MagneticButton } from "@/components/ui/MagneticButton";
+import logoUrl from "@/assets/enkindle-logo.png";
 
 export default function ComingSoon() {
   return (
-    <section className="relative min-h-[100dvh] w-full overflow-hidden bg-ink text-bone">
+    <section className="relative h-[100dvh] w-full overflow-hidden bg-ink text-bone">
+
       {/* Ambient background */}
       <div className="absolute inset-0 bg-gradient-to-b from-ink via-cosmos/40 to-ink" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_45%,rgba(229,56,52,0.22),transparent_60%)]" />
@@ -49,7 +51,7 @@ export default function ComingSoon() {
         })}
       </div>
 
-      <div className="relative z-10 flex min-h-[100dvh] items-center">
+      <div className="relative z-10 flex h-[100dvh] items-center">
         <Container className="w-full">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
@@ -57,6 +59,16 @@ export default function ComingSoon() {
             transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
             className="mx-auto flex max-w-3xl flex-col items-center text-center"
           >
+            <motion.img
+              src={logoUrl}
+              alt="ENKINDLE"
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1.2, delay: 0.05 }}
+              className="mb-8 h-10 w-auto md:h-12 select-none"
+              draggable={false}
+            />
+
             <motion.span
               initial={{ opacity: 0, letterSpacing: "0.1em" }}
               animate={{ opacity: 1, letterSpacing: "0.32em" }}
@@ -65,6 +77,7 @@ export default function ComingSoon() {
             >
               Coming Soon
             </motion.span>
+
 
             <motion.h1
               initial={{ opacity: 0, y: 18 }}
@@ -88,16 +101,13 @@ export default function ComingSoon() {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 0.95 }}
-              className="mt-10 flex flex-col items-center gap-6"
+              className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:gap-6"
             >
               <Link to="/collection">
                 <MagneticButton variant="primary">Explore Collection</MagneticButton>
               </Link>
-              <Link
-                to="/know_us"
-                className="font-sans uppercase tracking-widest text-[11px] text-bone/70 hover:text-ignite transition-colors duration-500 relative after:absolute after:left-0 after:right-0 after:-bottom-1 after:h-px after:bg-ignite after:origin-left after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-500"
-              >
-                Know ENKINDLE
+              <Link to="/know_us">
+                <MagneticButton variant="ghost">Know ENKINDLE</MagneticButton>
               </Link>
             </motion.div>
 
@@ -105,12 +115,13 @@ export default function ComingSoon() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 1.4, delay: 1.3 }}
-              className="mt-16 flex items-center gap-3 font-sans text-[10px] uppercase tracking-sanctuary text-bone/50"
+              className="mt-10 flex items-center gap-3 font-sans text-[10px] uppercase tracking-sanctuary text-bone/50"
             >
               <span className="h-px w-8 bg-bone/20" />
               Launching Soon
               <span className="h-px w-8 bg-bone/20" />
             </motion.div>
+
           </motion.div>
         </Container>
       </div>
