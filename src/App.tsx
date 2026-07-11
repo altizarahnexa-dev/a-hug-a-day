@@ -44,6 +44,7 @@ export default function App() {
       <Route path="/" element={<ComingSoon />} />
       <Route path="/know_us" element={<KnowUs />} />
       <Route element={<Layout />}>
+        <Route path="/h" element={<Home />} />
         <Route path="/collection" element={<Collection />} />
         <Route path="/product/:slug?" element={<Product />} />
         <Route path="/search" element={<Search />} />
