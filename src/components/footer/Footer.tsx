@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Container } from "@/components/ui/Container";
-import logoAsset from "@/assets/enkindle-logo.png.asset.json";
+import logoUrl from "@/assets/enkindle-logo.png";
 
 const columns: { heading: string; links: { label: string; to: string }[] }[] = [
   {
@@ -40,7 +40,7 @@ export default function Footer() {
           <div className="md:col-span-5">
             <Link to="/" aria-label="Enkindle — home" className="inline-block">
               <img
-                src={logoAsset.url}
+                src={logoUrl}
                 alt="Enkindle"
                 loading="lazy"
                 decoding="async"
