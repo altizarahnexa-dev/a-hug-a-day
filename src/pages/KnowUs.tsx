@@ -1,0 +1,124 @@
+import { motion } from "framer-motion";
+import { Helmet } from "react-helmet-async";
+import { ArrowUpRight, Facebook, Instagram, MessageCircle, Globe, Music2 } from "lucide-react";
+import { Container } from "@/components/ui/Container";
+import { PageHero } from "@/components/ui/PageHero";
+
+type Social = {
+  name: string;
+  subtitle: string;
+  url: string;
+  Icon: typeof Facebook;
+};
+
+const socials: Social[] = [
+  { name: "Facebook", subtitle: "Join our candle community", url: "https://www.facebook.com/enkindlecandle", Icon: Facebook },
+  { name: "Instagram", subtitle: "Daily rituals & quiet moments", url: "https://www.instagram.com/enkindlecandle", Icon: Instagram },
+  { name: "TikTok", subtitle: "Behind the ritual", url: "https://www.tiktok.com/@myenkindle", Icon: Music2 },
+  { name: "WhatsApp", subtitle: "Talk with our team", url: "https://wa.me/8801300444976", Icon: MessageCircle },
+  { name: "Website", subtitle: "Visit our sanctuary", url: "https://myenkindlecandle.com/", Icon: Globe },
+];
+
+export default function KnowUs() {
+  return (
+    <>
+      <Helmet>
+        <title>Know ENKINDLE | ENKINDLE</title>
+        <meta
+          name="description"
+          content="Connect with ENKINDLE on Facebook, Instagram, TikTok, WhatsApp and our official website."
+        />
+        <link rel="canonical" href="https://myenkindlecandle.com/know_us" />
+        <meta property="og:title" content="Know ENKINDLE | ENKINDLE" />
+        <meta
+          property="og:description"
+          content="Connect with ENKINDLE on Facebook, Instagram, TikTok, WhatsApp and our official website."
+        />
+        <meta property="og:url" content="https://myenkindlecandle.com/know_us" />
+        <meta property="og:type" content="website" />
+      </Helmet>
+
+      <PageHero
+        kicker="Connect with us"
+        title="Know ENKINDLE"
+        subtitle="Wherever your ritual continues, we would love to meet you there."
+        crumbs={[{ label: "Home", to: "/" }, { label: "Know Us" }]}
+      />
+
+      <section className="relative bg-ink pb-28 md:pb-36">
+        {/* Ambient smoke / ember wash */}
+        <div className="pointer-events-none absolute inset-0 overflow-hidden">
+          <div className="absolute inset-x-0 top-0 h-[520px] bg-[radial-gradient(ellipse_at_50%_0%,rgba(163,30,34,0.18),transparent_65%)]" />
+          <div className="absolute inset-x-0 bottom-0 h-[420px] bg-[radial-gradient(ellipse_at_50%_100%,rgba(73,17,17,0.55),transparent_70%)]" />
+          <div className="absolute inset-0 noise opacity-60" />
+        </div>
+
+        <Container className="relative">
+          <motion.div
+            initial={{ opacity: 0, y: 32 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+            className="mx-auto max-w-2xl overflow-hidden rounded-2xl border border-bone/10 bg-gradient-to-b from-cosmos/40 via-ink/60 to-ink/40 p-6 shadow-[0_30px_80px_-40px_rgba(0,0,0,0.9)] backdrop-blur-xl sm:p-10"
+            style={{
+              boxShadow:
+                "0 30px 80px -40px rgba(0,0,0,0.9), inset 0 1px 0 rgba(244,242,242,0.06)",
+            }}
+          >
+            <motion.ul
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-60px" }}
+              variants={{
+                hidden: {},
+                visible: { transition: { staggerChildren: 0.09, delayChildren: 0.1 } },
+              }}
+              className="flex flex-col gap-4"
+            >
+              {socials.map(({ name, subtitle, url, Icon }) => (
+                <motion.li
+                  key={name}
+                  variants={{
+                    hidden: { opacity: 0, y: 16 },
+                    visible: {
+                      opacity: 1,
+                      y: 0,
+                      transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] },
+                    },
+                  }}
+                >
+                  <a
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${name} — ${subtitle}`}
+                    className="group relative flex h-[60px] md:h-[68px] w-full items-center gap-4 rounded-2xl border border-bone/10 bg-[rgba(73,17,17,0.35)] px-4 md:px-6 backdrop-blur-md transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:border-morocco/60 hover:bg-[rgba(73,17,17,0.55)] hover:shadow-[0_18px_50px_-20px_rgba(163,30,34,0.55),0_0_0_1px_rgba(163,30,34,0.35)]"
+                  >
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-bone/10 bg-ink/60 text-bone transition-colors duration-500 group-hover:border-morocco/60 group-hover:text-ignite">
+                      <Icon className="h-[18px] w-[18px]" strokeWidth={1.5} />
+                    </span>
+                    <span className="flex min-w-0 flex-1 flex-col text-left">
+                      <span className="font-serif text-lg text-bone leading-tight md:text-xl">
+                        {name}
+                      </span>
+                      <span className="truncate font-sans text-[11px] uppercase tracking-widest text-mist/60">
+                        {subtitle}
+                      </span>
+                    </span>
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-bone/10 text-mist/70 transition-all duration-500 group-hover:border-morocco/60 group-hover:text-ignite group-hover:rotate-[8deg]">
+                      <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
+                    </span>
+                  </a>
+                </motion.li>
+              ))}
+            </motion.ul>
+
+            <p className="mt-8 text-center font-serif italic text-mist/60 text-sm md:text-base">
+              A quiet hello, whenever you're ready.
+            </p>
+          </motion.div>
+        </Container>
+      </section>
+    </>
+  );
+}
