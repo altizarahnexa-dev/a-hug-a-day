@@ -3,6 +3,7 @@ import { useLenis } from "@/hooks/useLenis";
 import ScrollToTop from "@/components/system/ScrollToTop";
 import Layout from "@/components/layout/Layout";
 import Home from "@/pages/Home";
+import ComingSoon from "@/pages/ComingSoon";
 import Collection from "@/pages/Collection";
 import Product from "@/pages/Product";
 import NotFound from "@/pages/NotFound";
@@ -40,7 +41,8 @@ export default function App() {
     <ScrollToTop />
     <Routes>
       <Route element={<Layout />}>
-        <Route path="/" element={<Home />} />
+        {/* Homepage temporarily replaced with Coming Soon. Restore by swapping element back to <Home />. */}
+        <Route path="/" element={<ComingSoon />} />
         <Route path="/collection" element={<Collection />} />
         <Route path="/product/:slug?" element={<Product />} />
         <Route path="/search" element={<Search />} />
