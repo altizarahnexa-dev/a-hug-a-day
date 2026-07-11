@@ -101,15 +101,13 @@ export default function ComingSoon() {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 0.95 }}
-              className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:gap-6"
+              className="mt-10 flex justify-center"
             >
-              <Link to="/collection">
-                <MagneticButton variant="primary">Explore Collection</MagneticButton>
-              </Link>
               <Link to="/know_us">
                 <MagneticButton variant="ghost">Know ENKINDLE</MagneticButton>
               </Link>
             </motion.div>
+
 
             <motion.div
               initial={{ opacity: 0 }}
