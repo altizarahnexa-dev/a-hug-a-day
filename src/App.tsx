@@ -20,6 +20,7 @@ import Shipping from "@/pages/Shipping";
 import Returns from "@/pages/Returns";
 import Privacy from "@/pages/Privacy";
 import Terms from "@/pages/Terms";
+import KnowUs from "@/pages/KnowUs";
 import Login from "@/pages/account/Login";
 import Register from "@/pages/account/Register";
 import ForgotPassword from "@/pages/account/ForgotPassword";
@@ -72,6 +73,7 @@ export default function App() {
         <Route path="/returns" element={<Returns />} />
         <Route path="/privacy" element={<Privacy />} />
         <Route path="/terms" element={<Terms />} />
+        <Route path="/know_us" element={<KnowUs />} />
 
         <Route path="*" element={<NotFound />} />
       </Route>
