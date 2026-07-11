@@ -5,7 +5,7 @@ import { Menu, X, Search, User, ShoppingBag, Instagram, Facebook, Mail, ArrowRig
 import { cn } from "@/lib/utils";
 import { Container } from "@/components/ui/Container";
 import { useCart } from "@/context/CartContext";
-import logoAsset from "@/assets/enkindle-logo.png.asset.json";
+import logoUrl from "@/assets/enkindle-logo.png";
 import { useBagFeedback } from "@/components/feedback/BagFeedback";
 
 const links = [
@@ -70,7 +70,7 @@ export default function Nav() {
           aria-label="Enkindle — home"
         >
           <img
-            src={logoAsset.url}
+            src={logoUrl}
             alt="Enkindle"
             fetchPriority="high"
             decoding="async"
@@ -232,7 +232,7 @@ function MobileDrawer({ onClose, count, lastItem, pathname }: DrawerProps) {
           <div className="flex items-center justify-between px-5 pt-5 pb-4">
             <Link to="/" onClick={onClose} aria-label="Enkindle — home" className="inline-flex items-center">
               <img
-                src={logoAsset.url}
+                src={logoUrl}
                 alt="Enkindle"
                 width={200}
                 height={44}

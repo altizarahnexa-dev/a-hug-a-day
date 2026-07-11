@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Helmet } from "react-helmet-async";
 import { ArrowUpRight, Facebook, Instagram, MessageCircle, Globe, Music2 } from "lucide-react";
-import logoAsset from "@/assets/enkindle-logo.png.asset.json";
+import logoUrl from "@/assets/enkindle-logo.png";
 
 type Social = {
   name: string;
@@ -54,7 +54,7 @@ export default function KnowUs() {
             className="flex justify-center"
           >
             <img
-              src={logoAsset.url}
+              src={logoUrl}
               alt="ENKINDLE"
               width={360}
               height={72}
