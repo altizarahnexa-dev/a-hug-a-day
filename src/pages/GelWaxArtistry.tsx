@@ -661,16 +661,6 @@ export default function GelWaxArtistry() {
                 View Details
               </span>
             </button>
-            {/* floating accent */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 1.4, ease: easeLux, delay: 0.3 }}
-              className="pointer-events-none absolute -bottom-10 -left-6 hidden w-40 overflow-hidden rounded-2xl border border-bone/10 shadow-2xl md:block"
-            >
-              <img src={lavenderSingle.url} alt="Lavender candle detail" className="h-full w-full object-cover" loading="lazy" />
-            </motion.div>
           </motion.div>
         </div>
       </section>
