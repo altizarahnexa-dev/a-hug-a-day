@@ -959,6 +959,25 @@ export default function GelWaxArtistry() {
           </motion.div>
         </div>
       </section>
+
+      <AnimatePresence>
+        {activeProduct === "coffee" && (
+          <ProductModal
+            key="coffee-modal"
+            product={COFFEE_PRODUCT}
+            image={coffeeLabelFront.url}
+            onClose={() => setActiveProduct(null)}
+          />
+        )}
+        {activeProduct === "lavender" && (
+          <ProductModal
+            key="lavender-modal"
+            product={LAVENDER_PRODUCT}
+            image={lavenderLabeled.url}
+            onClose={() => setActiveProduct(null)}
+          />
+        )}
+      </AnimatePresence>
     </div>
   );
 }
