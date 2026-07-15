@@ -610,7 +610,7 @@ export default function GelWaxArtistry() {
             >
               <div>
                 <p className="font-mono text-[9px] uppercase tracking-[0.28em] text-ignite">Price</p>
-                <p className="mt-1 font-serif text-3xl text-bone">BDT 1,200</p>
+                <p className="mt-1 font-serif text-[32px] md:text-3xl text-bone">BDT 1,200</p>
               </div>
               <span className="h-8 w-px bg-bone/15" />
               <p className="font-mono text-[9px] uppercase tracking-[0.24em] text-mist/65">
@@ -692,7 +692,7 @@ export default function GelWaxArtistry() {
             >
               <div>
                 <p className="font-mono text-[9px] uppercase tracking-[0.28em] text-ignite">Price</p>
-                <p className="mt-1 font-serif text-3xl text-bone">BDT 1,200</p>
+                <p className="mt-1 font-serif text-[32px] md:text-3xl text-bone">BDT 1,200</p>
               </div>
               <span className="h-8 w-px bg-bone/15" />
               <p className="font-mono text-[9px] uppercase tracking-[0.24em] text-mist/65">
