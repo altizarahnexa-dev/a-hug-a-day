@@ -459,7 +459,7 @@ export default function GelWaxArtistry() {
             transition={{ duration: 1, delay: 0.15, ease: easeLux }}
             className="mt-8"
           >
-            <SectionEyebrow>Hand-Poured Luxury</SectionEyebrow>
+            <span className="font-mono text-[10px] uppercase tracking-[0.32em] text-bone">Hand-Poured Luxury</span>
           </motion.div>
 
           <motion.h1
