@@ -66,10 +66,9 @@ function NoteCard({
   );
 }
 
-const WHATSAPP_NUMBER = "8801300444976";
-const openWhatsApp = (message: string) => {
-  const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-  window.open(url, "_blank", "noopener,noreferrer");
+const WHATSAPP_URL = "https://wa.me/8801300444976";
+const openWhatsApp = () => {
+  window.open(WHATSAPP_URL, "_blank", "noopener,noreferrer");
 };
 
 type Product = {
@@ -241,7 +240,7 @@ function ProductModal({
               <div className="mt-5 flex justify-center pb-2">
                 <MagneticButton
                   variant="primary"
-                  onClick={() => openWhatsApp(product.whatsappMessage)}
+                  onClick={() => openWhatsApp()}
                 >
                   Experience Luxury Fragrance
                 </MagneticButton>
@@ -611,7 +610,7 @@ export default function GelWaxArtistry() {
             >
               <div>
                 <p className="font-mono text-[9px] uppercase tracking-[0.28em] text-ignite">Price</p>
-                <p className="mt-1 font-serif text-3xl text-bone">BDT 1,200</p>
+                <p className="mt-1 font-serif text-[32px] md:text-3xl text-bone">BDT 1,200</p>
               </div>
               <span className="h-8 w-px bg-bone/15" />
               <p className="font-mono text-[9px] uppercase tracking-[0.24em] text-mist/65">
@@ -631,7 +630,7 @@ export default function GelWaxArtistry() {
             >
               <MagneticButton
                 variant="primary"
-                onClick={() => openWhatsApp(COFFEE_PRODUCT.whatsappMessage)}
+                onClick={() => openWhatsApp()}
               >
                 Experience Luxury Fragrance
               </MagneticButton>
@@ -693,7 +692,7 @@ export default function GelWaxArtistry() {
             >
               <div>
                 <p className="font-mono text-[9px] uppercase tracking-[0.28em] text-ignite">Price</p>
-                <p className="mt-1 font-serif text-3xl text-bone">BDT 1,200</p>
+                <p className="mt-1 font-serif text-[32px] md:text-3xl text-bone">BDT 1,200</p>
               </div>
               <span className="h-8 w-px bg-bone/15" />
               <p className="font-mono text-[9px] uppercase tracking-[0.24em] text-mist/65">
@@ -713,7 +712,7 @@ export default function GelWaxArtistry() {
             >
               <MagneticButton
                 variant="primary"
-                onClick={() => openWhatsApp(LAVENDER_PRODUCT.whatsappMessage)}
+                onClick={() => openWhatsApp()}
               >
                 Experience Luxury Fragrance
               </MagneticButton>
