@@ -10,7 +10,7 @@ import lavenderCloseUp from "@/assets/gel-wax/587c71fd.json";
 import lavenderTop from "@/assets/gel-wax/5a7871f5.json";
 
 import lavenderLabeled from "@/assets/gel-wax/75f8720b.json";
-import coffeeLabelTop from "@/assets/gel-wax/772071fd.json";
+
 import coffeeLabelFront from "@/assets/gel-wax/da3c720b.json";
 import lavenderPile from "@/assets/gel-wax/f8c871f8.json";
 import coffeeTrio from "@/assets/gel-wax/1d58720b.json";
