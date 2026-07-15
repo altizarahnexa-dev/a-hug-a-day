@@ -22,6 +22,7 @@ import Returns from "@/pages/Returns";
 import Privacy from "@/pages/Privacy";
 import Terms from "@/pages/Terms";
 import KnowUs from "@/pages/KnowUs";
+import GelWaxArtistry from "@/pages/GelWaxArtistry";
 import Login from "@/pages/account/Login";
 import Register from "@/pages/account/Register";
 import ForgotPassword from "@/pages/account/ForgotPassword";
