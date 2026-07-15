@@ -643,31 +643,6 @@ export default function GelWaxArtistry() {
       </section>
 
 
-      {/* 6. FULL-WIDTH EDITORIAL BANNER */}
-      <section ref={bannerRef} className="relative z-10 my-16 h-[80vh] min-h-[500px] w-full overflow-hidden">
-        <motion.div style={{ y: banY, scale: 1.12 }} className="absolute inset-0">
-          <img
-            src={coffeeLabelTop.url}
-            alt="Coffee Latte editorial"
-            className="h-full w-full object-cover"
-            loading="lazy"
-          />
-        </motion.div>
-        <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/20 to-[#070707]/85" />
-        <div className="relative z-10 flex h-full items-end px-6 pb-16 sm:pb-24">
-          <motion.p
-            variants={reveal}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            className="mx-auto max-w-3xl text-center font-serif italic text-mist/85 [font-size:clamp(1.1rem,2.2vw,1.6rem)]"
-          >
-            Crafted for those who appreciate the luxury of slow moments and the timeless
-            comfort of freshly brewed coffee.
-          </motion.p>
-        </div>
-      </section>
-
       {/* 7. LAVENDER LATTE — reverse */}
       <section className="relative z-10 px-6 py-28 sm:py-40">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-20">
