@@ -44,6 +44,7 @@ export default function App() {
       {/* Homepage temporarily replaced with standalone Coming Soon (no header/footer). Restore by moving "/" back inside <Layout /> with <Home /> element. */}
       <Route path="/" element={<ComingSoon />} />
       <Route path="/know_us" element={<KnowUs />} />
+      <Route path="/gel-wax-artistry" element={<GelWaxArtistry />} />
       <Route element={<Layout />}>
         <Route path="/h" element={<Home />} />
         <Route path="/collection" element={<Collection />} />
