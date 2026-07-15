@@ -1,8 +1,8 @@
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
 import { Helmet } from "react-helmet-async";
-import { useRef } from "react";
+import { useRef, useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { Coffee, Feather, Sparkles, Flame, Clock, Droplet, Wind, Hand } from "lucide-react";
+import { Coffee, Feather, Sparkles, Flame, Clock, Droplet, Wind, Hand, X } from "lucide-react";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import logoUrl from "@/assets/enkindle-logo.png";
 
