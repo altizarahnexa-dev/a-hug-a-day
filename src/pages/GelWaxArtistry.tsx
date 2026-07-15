@@ -393,12 +393,7 @@ export default function GelWaxArtistry() {
   });
   const edY = useTransform(edProgress, [0, 1], ["-6%", "10%"]);
 
-  const bannerRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress: banProgress } = useScroll({
-    target: bannerRef,
-    offset: ["start end", "end start"],
-  });
-  const banY = useTransform(banProgress, [0, 1], ["-8%", "14%"]);
+
 
   const galleryImages = [
     { src: coffeeMacro.url, alt: "Coffee Latte macro", ratio: "aspect-[4/3]" },
