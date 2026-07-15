@@ -526,7 +526,7 @@ export default function GelWaxArtistry() {
       </section>
 
       {/* 2. EDITORIAL — COFFEE LATTE */}
-      <section ref={editorialRef} className="relative z-10 px-6 py-28 sm:py-40">
+      <section ref={editorialRef} className="relative z-10 px-6 py-14 sm:py-40">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-20">
           <motion.div
             style={{ y: edY }}
@@ -639,7 +639,7 @@ export default function GelWaxArtistry() {
 
 
       {/* 7. LAVENDER LATTE — reverse */}
-      <section className="relative z-10 px-6 py-28 sm:py-40">
+      <section className="relative z-10 px-6 py-14 sm:py-40">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-20">
           <div className="flex flex-col justify-center lg:col-span-5 lg:order-1 order-2">
             <motion.div variants={reveal} initial="hidden" whileInView="visible" viewport={{ once: true }}>
