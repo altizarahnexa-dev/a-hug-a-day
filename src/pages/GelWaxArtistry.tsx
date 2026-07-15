@@ -227,51 +227,6 @@ function ProductModal({
               {product.craft}
             </p>
 
-            {/* Fragrance Notes */}
-            <div className="mt-8">
-              <SectionEyebrow>Fragrance Notes</SectionEyebrow>
-              <ul className="mt-4 space-y-4">
-                {product.notes.map((n) => (
-                  <li key={n.title} className="border-l border-ignite/60 pl-4">
-                    <p className="font-serif text-lg text-bone">{n.title}</p>
-                    <p className="mt-1 font-sans text-[13px] leading-relaxed text-mist/70">
-                      {n.desc}
-                    </p>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Specifications */}
-            <div className="mt-8">
-              <SectionEyebrow>Specifications</SectionEyebrow>
-              <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-4">
-                {SPECS.map((s) => (
-                  <div key={s.label} className="border-l border-bone/10 pl-3">
-                    <dt className="font-mono text-[9px] uppercase tracking-[0.28em] text-ignite">
-                      {s.label}
-                    </dt>
-                    <dd className="mt-1 font-serif text-[15px] leading-tight text-bone">
-                      {s.value}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-
-            {/* Why You'll Love It */}
-            <div className="mt-8">
-              <SectionEyebrow>Why You'll Love It</SectionEyebrow>
-              <ul className="mt-4 space-y-2.5">
-                {product.reasons.map((r) => (
-                  <li key={r} className="flex items-start gap-3 font-serif text-[15px] text-bone/90">
-                    <span className="mt-2 inline-block h-[5px] w-[5px] flex-shrink-0 rounded-full bg-ignite" />
-                    {r}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
             {/* Price + CTA (sticky on mobile) */}
             <div className="sticky bottom-0 -mx-6 mt-10 border-t border-bone/10 bg-gradient-to-t from-ink/95 via-ink/85 to-transparent px-6 pb-2 pt-6 backdrop-blur sm:-mx-9 sm:px-9 md:static md:mx-0 md:border-0 md:bg-transparent md:p-0 md:pt-8 md:backdrop-blur-0">
               <div className="flex items-baseline justify-between gap-4">
