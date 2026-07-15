@@ -231,7 +231,7 @@ function ProductModal({
               <div className="flex items-baseline justify-between gap-4">
                 <div>
                   <p className="font-mono text-[9px] uppercase tracking-[0.28em] text-ignite">Price</p>
-                  <p className="mt-1 font-serif text-2xl text-bone">BDT 1,200</p>
+                  <p className="mt-1 font-serif text-2xl leading-none whitespace-nowrap text-bone">BDT&nbsp;1,200</p>
                 </div>
                 <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-mist/60">
                   120 ml • Hand-Poured • 60+ Hours Burn
@@ -606,17 +606,15 @@ export default function GelWaxArtistry() {
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true }}
-              className="mt-8 flex items-baseline gap-5"
+              className="mt-8 flex flex-col sm:flex-row sm:items-baseline gap-3 sm:gap-5"
             >
               <div>
                 <p className="font-mono text-[9px] uppercase tracking-[0.28em] text-ignite">Price</p>
-                <p className="mt-1 font-serif text-[32px] md:text-3xl text-bone">BDT 1,200</p>
+                <p className="mt-1 font-serif text-[34px] md:text-3xl leading-none whitespace-nowrap text-bone">BDT&nbsp;1,200</p>
               </div>
-              <span className="h-8 w-px bg-bone/15" />
-              <p className="font-mono text-[9px] uppercase tracking-[0.24em] text-mist/65">
-                120 ml • Hand-Poured
-                <br />
-                60+ Hours Burn
+              <span className="hidden sm:block h-8 w-px bg-bone/15" />
+              <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-mist/65 leading-relaxed">
+                120 ml • Hand-Poured • 60+ Hours Burn
               </p>
             </motion.div>
 
@@ -688,17 +686,15 @@ export default function GelWaxArtistry() {
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true }}
-              className="mt-8 flex items-baseline gap-5"
+              className="mt-8 flex flex-col sm:flex-row sm:items-baseline gap-3 sm:gap-5"
             >
               <div>
                 <p className="font-mono text-[9px] uppercase tracking-[0.28em] text-ignite">Price</p>
-                <p className="mt-1 font-serif text-[32px] md:text-3xl text-bone">BDT 1,200</p>
+                <p className="mt-1 font-serif text-[34px] md:text-3xl leading-none whitespace-nowrap text-bone">BDT&nbsp;1,200</p>
               </div>
-              <span className="h-8 w-px bg-bone/15" />
-              <p className="font-mono text-[9px] uppercase tracking-[0.24em] text-mist/65">
-                120 ml • Hand-Poured
-                <br />
-                60+ Hours Burn
+              <span className="hidden sm:block h-8 w-px bg-bone/15" />
+              <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-mist/65 leading-relaxed">
+                120 ml • Hand-Poured • 60+ Hours Burn
               </p>
             </motion.div>
 
