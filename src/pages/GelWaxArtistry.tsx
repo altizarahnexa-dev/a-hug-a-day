@@ -66,10 +66,9 @@ function NoteCard({
   );
 }
 
-const WHATSAPP_NUMBER = "8801300444976";
-const openWhatsApp = (message: string) => {
-  const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-  window.open(url, "_blank", "noopener,noreferrer");
+const WHATSAPP_URL = "https://wa.me/8801300444976";
+const openWhatsApp = () => {
+  window.open(WHATSAPP_URL, "_blank", "noopener,noreferrer");
 };
 
 type Product = {
