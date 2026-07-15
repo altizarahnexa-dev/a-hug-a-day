@@ -90,9 +90,9 @@ const COFFEE_PRODUCT: Product = {
   tagline: "The Comfort of a Freshly Brewed Latte, Captured in a Candle.",
   image: "",
   description:
-    "A rich blend inspired by the warmth of your favorite coffeehouse. Coffee Latte combines the bold aroma of freshly roasted coffee, the smooth elegance of fine leather, and the indulgent sweetness of dark chocolate. Hand-poured with artistic precision, this luxurious candle transforms every corner into a warm, sophisticated retreat.",
+    "A rich blend of roasted coffee, refined leather, and dark chocolate, hand-poured into an elegant candle that fills your space with warmth, comfort, and quiet luxury.",
   craft:
-    "Crafted with premium Bees Wax and Crystal Gel Wax, it delivers a clean, long-lasting burn while showcasing Enkindle's signature gel wax artistry.",
+    "Crafted with premium Bees Wax and Crystal Gel Wax for a clean, long-lasting burn and Enkindle's signature artistic finish.",
   notes: [
     { title: "Roasted Coffee", desc: "Bold, freshly brewed coffee with deep roasted warmth." },
     { title: "Leather", desc: "A refined, velvety leather accord that adds richness and elegance." },
