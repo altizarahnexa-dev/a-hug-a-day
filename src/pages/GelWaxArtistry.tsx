@@ -2,7 +2,7 @@ import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion"
 import { Helmet } from "react-helmet-async";
 import { useRef, useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { Coffee, Feather, Sparkles, Flame, Clock, Droplet, Wind, Hand, X } from "lucide-react";
+import { Coffee, Feather, Sparkles, Flame, Clock, Droplet, Wind, Hand, X, ChevronLeft, ChevronRight } from "lucide-react";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import logoUrl from "@/assets/enkindle-logo.png";
 
@@ -10,7 +10,7 @@ import lavenderCloseUp from "@/assets/gel-wax/587c71fd.json";
 import lavenderTop from "@/assets/gel-wax/5a7871f5.json";
 
 import lavenderLabeled from "@/assets/gel-wax/75f8720b.json";
-import coffeeLabelTop from "@/assets/gel-wax/772071fd.json";
+
 import coffeeLabelFront from "@/assets/gel-wax/da3c720b.json";
 import lavenderPile from "@/assets/gel-wax/f8c871f8.json";
 import coffeeTrio from "@/assets/gel-wax/1d58720b.json";
@@ -254,6 +254,127 @@ function ProductModal({
   );
 }
 
+const HERO_SLIDES = [
+  { src: lavenderCloseUp.url, alt: "Lavender Latte candles close-up" },
+  { src: coffeeLabelFront.url, alt: "Coffee Latte candle" },
+  { src: lavenderLabeled.url, alt: "Lavender Latte labeled" },
+  { src: coffeeMacro.url, alt: "Coffee Latte macro" },
+];
+
+function HeroSlider() {
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const touchStartX = useRef<number | null>(null);
+  const resumeTimer = useRef<number | null>(null);
+
+  const total = HERO_SLIDES.length;
+
+  const go = (dir: 1 | -1) => setIndex((i) => (i + dir + total) % total);
+  const goTo = (i: number) => setIndex(((i % total) + total) % total);
+
+  const pauseThenResume = () => {
+    setPaused(true);
+    if (resumeTimer.current) window.clearTimeout(resumeTimer.current);
+    resumeTimer.current = window.setTimeout(() => setPaused(false), 6000);
+  };
+
+  useEffect(() => {
+    if (paused) return;
+    const id = window.setInterval(() => {
+      setIndex((i) => (i + 1) % total);
+    }, 4000);
+    return () => window.clearInterval(id);
+  }, [paused, total]);
+
+  useEffect(() => () => {
+    if (resumeTimer.current) window.clearTimeout(resumeTimer.current);
+  }, []);
+
+  const onTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0].clientX;
+    pauseThenResume();
+  };
+  const onTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX.current == null) return;
+    const dx = e.changedTouches[0].clientX - touchStartX.current;
+    if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
+    touchStartX.current = null;
+  };
+
+  return (
+    <div
+      className="absolute inset-0"
+      onTouchStart={onTouchStart}
+      onTouchEnd={onTouchEnd}
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+    >
+      {/* Layered fade slides */}
+      {HERO_SLIDES.map((slide, i) => (
+        <motion.img
+          key={slide.src}
+          src={slide.src}
+          alt={slide.alt}
+          loading={i === 0 ? "eager" : "lazy"}
+          fetchPriority={i === 0 ? "high" : "low"}
+          decoding={i === 0 ? "sync" : "async"}
+          initial={false}
+          animate={{ opacity: i === index ? 1 : 0 }}
+          transition={{ duration: 1.2, ease: easeLux }}
+          className="absolute inset-0 h-full w-full object-cover object-center"
+          draggable={false}
+        />
+      ))}
+
+      {/* Arrows */}
+      <button
+        type="button"
+        aria-label="Previous slide"
+        onClick={(e) => {
+          e.stopPropagation();
+          go(-1);
+          pauseThenResume();
+        }}
+        className="absolute left-3 top-1/2 z-20 hidden -translate-y-1/2 items-center justify-center rounded-full border border-bone/20 bg-ink/40 p-3 text-bone/80 backdrop-blur transition hover:border-ignite hover:text-ignite sm:flex sm:left-6"
+      >
+        <ChevronLeft className="h-5 w-5" strokeWidth={1.5} />
+      </button>
+      <button
+        type="button"
+        aria-label="Next slide"
+        onClick={(e) => {
+          e.stopPropagation();
+          go(1);
+          pauseThenResume();
+        }}
+        className="absolute right-3 top-1/2 z-20 hidden -translate-y-1/2 items-center justify-center rounded-full border border-bone/20 bg-ink/40 p-3 text-bone/80 backdrop-blur transition hover:border-ignite hover:text-ignite sm:flex sm:right-6"
+      >
+        <ChevronRight className="h-5 w-5" strokeWidth={1.5} />
+      </button>
+
+      {/* Dots */}
+      <div className="absolute bottom-24 left-1/2 z-20 flex -translate-x-1/2 items-center gap-3">
+        {HERO_SLIDES.map((_, i) => (
+          <button
+            key={i}
+            type="button"
+            aria-label={`Go to slide ${i + 1}`}
+            aria-current={i === index}
+            onClick={(e) => {
+              e.stopPropagation();
+              goTo(i);
+              pauseThenResume();
+            }}
+            className={`h-[6px] rounded-full transition-all duration-500 ${
+              i === index ? "w-8 bg-ignite" : "w-2 bg-bone/40 hover:bg-bone/70"
+            }`}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function GelWaxArtistry() {
   const [activeProduct, setActiveProduct] = useState<null | "coffee" | "lavender">(null);
   const heroRef = useRef<HTMLDivElement>(null);
@@ -272,12 +393,7 @@ export default function GelWaxArtistry() {
   });
   const edY = useTransform(edProgress, [0, 1], ["-6%", "10%"]);
 
-  const bannerRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress: banProgress } = useScroll({
-    target: bannerRef,
-    offset: ["start end", "end start"],
-  });
-  const banY = useTransform(banProgress, [0, 1], ["-8%", "14%"]);
+
 
   const galleryImages = [
     { src: coffeeMacro.url, alt: "Coffee Latte macro", ratio: "aspect-[4/3]" },
@@ -318,15 +434,11 @@ export default function GelWaxArtistry() {
           style={{ y: heroY, scale: heroScale }}
           className="absolute inset-0"
         >
-          <img
-            src={lavenderCloseUp.url}
-            alt="Lavender Latte candles"
-            className="h-full w-full object-cover object-center"
-            loading="eager"
-          />
+          <HeroSlider />
         </motion.div>
-        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-[#0b0304]/50 to-[#070707]" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_60%,rgba(229,56,52,0.18),transparent_70%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/70 via-[#0b0304]/55 to-[#070707]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_60%,rgba(229,56,52,0.18),transparent_70%)]" />
+
 
         <motion.div
           style={{ opacity: heroFade }}
@@ -530,31 +642,6 @@ export default function GelWaxArtistry() {
         </div>
       </section>
 
-
-      {/* 6. FULL-WIDTH EDITORIAL BANNER */}
-      <section ref={bannerRef} className="relative z-10 my-16 h-[80vh] min-h-[500px] w-full overflow-hidden">
-        <motion.div style={{ y: banY, scale: 1.12 }} className="absolute inset-0">
-          <img
-            src={coffeeLabelTop.url}
-            alt="Coffee Latte editorial"
-            className="h-full w-full object-cover"
-            loading="lazy"
-          />
-        </motion.div>
-        <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/20 to-[#070707]/85" />
-        <div className="relative z-10 flex h-full items-end px-6 pb-16 sm:pb-24">
-          <motion.p
-            variants={reveal}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            className="mx-auto max-w-3xl text-center font-serif italic text-mist/85 [font-size:clamp(1.1rem,2.2vw,1.6rem)]"
-          >
-            Crafted for those who appreciate the luxury of slow moments and the timeless
-            comfort of freshly brewed coffee.
-          </motion.p>
-        </div>
-      </section>
 
       {/* 7. LAVENDER LATTE — reverse */}
       <section className="relative z-10 px-6 py-28 sm:py-40">
