@@ -240,7 +240,7 @@ function ProductModal({
               <div className="mt-5 flex justify-center pb-2">
                 <MagneticButton
                   variant="primary"
-                  onClick={() => openWhatsApp(product.whatsappMessage)}
+                  onClick={() => openWhatsApp()}
                 >
                   Experience Luxury Fragrance
                 </MagneticButton>
@@ -630,7 +630,7 @@ export default function GelWaxArtistry() {
             >
               <MagneticButton
                 variant="primary"
-                onClick={() => openWhatsApp(COFFEE_PRODUCT.whatsappMessage)}
+                onClick={() => openWhatsApp()}
               >
                 Experience Luxury Fragrance
               </MagneticButton>
@@ -712,7 +712,7 @@ export default function GelWaxArtistry() {
             >
               <MagneticButton
                 variant="primary"
-                onClick={() => openWhatsApp(LAVENDER_PRODUCT.whatsappMessage)}
+                onClick={() => openWhatsApp()}
               >
                 Experience Luxury Fragrance
               </MagneticButton>
