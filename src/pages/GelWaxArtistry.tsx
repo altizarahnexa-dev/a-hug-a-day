@@ -478,19 +478,11 @@ export default function GelWaxArtistry() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.4, ease: easeLux }}
-            className="mt-6 font-serif italic text-mist/80 [font-size:clamp(1rem,2.4vw,1.4rem)]"
+            className="mt-6 font-serif italic text-mist/85 [font-size:clamp(1.35rem,3.4vw,2rem)]"
           >
             Home to the Finest Gel Wax Artistry
           </motion.p>
 
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.55, ease: easeLux }}
-            className="mt-4 max-w-xl font-sans text-sm leading-relaxed text-mist/60"
-          >
-            Where hand-poured perfume becomes timeless luxury.
-          </motion.p>
 
           <motion.div
             initial={{ opacity: 0, y: 16 }}
