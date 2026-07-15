@@ -1,8 +1,8 @@
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
 import { Helmet } from "react-helmet-async";
-import { useRef } from "react";
+import { useRef, useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { Coffee, Feather, Sparkles, Flame, Clock, Droplet, Wind, Hand } from "lucide-react";
+import { Coffee, Feather, Sparkles, Flame, Clock, Droplet, Wind, Hand, X } from "lucide-react";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import logoUrl from "@/assets/enkindle-logo.png";
 
@@ -66,7 +66,241 @@ function NoteCard({
   );
 }
 
+const WHATSAPP_NUMBER = "8801300444976";
+const openWhatsApp = (message: string) => {
+  const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+  window.open(url, "_blank", "noopener,noreferrer");
+};
+
+type Product = {
+  id: "coffee" | "lavender";
+  name: string;
+  tagline: string;
+  image: string;
+  description: string;
+  craft: string;
+  notes: { title: string; desc: string }[];
+  reasons: string[];
+  whatsappMessage: string;
+};
+
+const COFFEE_PRODUCT: Product = {
+  id: "coffee",
+  name: "Coffee Latte",
+  tagline: "The Comfort of a Freshly Brewed Latte, Captured in a Candle.",
+  image: "",
+  description:
+    "A rich blend inspired by the warmth of your favorite coffeehouse. Coffee Latte combines the bold aroma of freshly roasted coffee, the smooth elegance of fine leather, and the indulgent sweetness of dark chocolate. Hand-poured with artistic precision, this luxurious candle transforms every corner into a warm, sophisticated retreat.",
+  craft:
+    "Crafted with premium Bees Wax and Crystal Gel Wax, it delivers a clean, long-lasting burn while showcasing Enkindle's signature gel wax artistry.",
+  notes: [
+    { title: "Roasted Coffee", desc: "Bold, freshly brewed coffee with deep roasted warmth." },
+    { title: "Leather", desc: "A refined, velvety leather accord that adds richness and elegance." },
+    { title: "Dark Chocolate", desc: "Smooth cocoa sweetness that creates a comforting, luxurious finish." },
+  ],
+  reasons: [
+    "Premium Hand-Poured Luxury",
+    "Signature Artistic Gel Wax Design",
+    "Clean Smoke-Free Burn",
+    "Long Lasting Fragrance Performance",
+    "Designed to Elevate Every Space",
+  ],
+  whatsappMessage:
+    "Hello Enkindle,\nI'd like to order the Coffee Latte Gel Wax Candle (120 ml).",
+};
+
+const LAVENDER_PRODUCT: Product = {
+  id: "lavender",
+  name: "Lavender Latte",
+  tagline: "A Serene Escape, Crafted in Every Glow.",
+  image: "",
+  description:
+    "Inspired by the elegance of blooming lavender fields, Lavender Latte is a luxurious hand-poured candle that brings tranquility and sophistication into your space. Delicate lavender unfolds with calming floral notes, while elegant jasmine adds a soft, graceful finish. Encased in Enkindle's signature artistic gel wax design, every candle is a masterpiece that transforms everyday moments into timeless rituals.",
+  craft:
+    "Crafted with premium Bees Wax and Crystal Gel Wax, it offers a clean, long-lasting burn while filling your home with a refined floral fragrance.",
+  notes: [
+    { title: "Lavender", desc: "Soft, aromatic lavender that soothes the senses and creates a peaceful atmosphere." },
+    { title: "Jasmine", desc: "A delicate floral bouquet that adds elegance, warmth, and timeless luxury." },
+  ],
+  reasons: [
+    "Premium Hand-Poured Luxury",
+    "Signature Artistic Gel Wax Design",
+    "Clean Smoke-Free Burn",
+    "Long-Lasting Floral Fragrance",
+    "Designed to Create a Calm & Elegant Ambience",
+  ],
+  whatsappMessage:
+    "Hello Enkindle,\nI'd like to order the Lavender Latte Gel Wax Candle (120 ml).",
+};
+
+const SPECS = [
+  { label: "Volume", value: "120 ml" },
+  { label: "Wax", value: "Premium Bees Wax & Crystal Gel Wax" },
+  { label: "Wick", value: "Natural Cotton Wick" },
+  { label: "Smoke", value: "Black Smoke Free" },
+  { label: "Burn Time", value: "60+ Hours" },
+  { label: "Handcrafted", value: "Individually Hand-Poured" },
+];
+
+function ProductModal({
+  product,
+  image,
+  onClose,
+}: {
+  product: Product;
+  image: string;
+  onClose: () => void;
+}) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prev;
+    };
+  }, [onClose]);
+
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.4, ease: easeLux }}
+      className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto overscroll-contain bg-black/70 px-3 py-6 backdrop-blur-xl sm:px-6 sm:py-10"
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-label={product.name}
+    >
+      <motion.div
+        initial={{ opacity: 0, y: 32, scale: 0.97 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        exit={{ opacity: 0, y: 24, scale: 0.98 }}
+        transition={{ duration: 0.55, ease: easeLux }}
+        onClick={(e) => e.stopPropagation()}
+        className="relative my-auto w-full max-w-4xl overflow-hidden rounded-[24px] border border-bone/15 bg-gradient-to-b from-cosmos/70 via-[#1a0708]/80 to-ink/85 shadow-[0_60px_140px_-40px_rgba(0,0,0,0.9)] backdrop-blur-2xl"
+      >
+        {/* ambient glow */}
+        <div className="pointer-events-none absolute inset-0">
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_-10%,rgba(229,56,52,0.22),transparent_60%)]" />
+          <div className="absolute inset-0 noise opacity-30" />
+        </div>
+
+        {/* close */}
+        <button
+          type="button"
+          aria-label="Close"
+          onClick={onClose}
+          className="absolute right-3 top-3 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-bone/15 bg-ink/60 text-bone/80 backdrop-blur transition hover:border-ignite hover:text-ignite sm:right-5 sm:top-5"
+        >
+          <X className="h-4 w-4" strokeWidth={1.5} />
+        </button>
+
+        <div className="relative z-10 grid grid-cols-1 md:grid-cols-2">
+          <div className="relative aspect-[4/5] w-full overflow-hidden md:aspect-auto md:min-h-[520px]">
+            <img
+              src={image}
+              alt={product.name}
+              className="h-full w-full object-cover"
+              loading="lazy"
+            />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent" />
+          </div>
+
+          <div className="max-h-[75vh] overflow-y-auto px-6 py-8 sm:px-9 sm:py-10 md:max-h-[85vh]">
+            <SectionEyebrow>Hand-Poured Luxury</SectionEyebrow>
+            <h3 className="mt-4 font-serif leading-[1.05] tracking-tight text-bone [font-size:clamp(1.75rem,3.4vw,2.5rem)]">
+              {product.name}
+            </h3>
+            <p className="mt-3 font-serif italic text-mist/80 [font-size:clamp(0.95rem,1.6vw,1.15rem)]">
+              {product.tagline}
+            </p>
+
+            <p className="mt-6 font-sans text-[14px] leading-[1.8] text-mist/75">
+              {product.description}
+            </p>
+            <p className="mt-4 font-serif italic text-mist/60 text-[14px] leading-relaxed">
+              {product.craft}
+            </p>
+
+            {/* Fragrance Notes */}
+            <div className="mt-8">
+              <SectionEyebrow>Fragrance Notes</SectionEyebrow>
+              <ul className="mt-4 space-y-4">
+                {product.notes.map((n) => (
+                  <li key={n.title} className="border-l border-ignite/60 pl-4">
+                    <p className="font-serif text-lg text-bone">{n.title}</p>
+                    <p className="mt-1 font-sans text-[13px] leading-relaxed text-mist/70">
+                      {n.desc}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Specifications */}
+            <div className="mt-8">
+              <SectionEyebrow>Specifications</SectionEyebrow>
+              <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-4">
+                {SPECS.map((s) => (
+                  <div key={s.label} className="border-l border-bone/10 pl-3">
+                    <dt className="font-mono text-[9px] uppercase tracking-[0.28em] text-ignite">
+                      {s.label}
+                    </dt>
+                    <dd className="mt-1 font-serif text-[15px] leading-tight text-bone">
+                      {s.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+
+            {/* Why You'll Love It */}
+            <div className="mt-8">
+              <SectionEyebrow>Why You'll Love It</SectionEyebrow>
+              <ul className="mt-4 space-y-2.5">
+                {product.reasons.map((r) => (
+                  <li key={r} className="flex items-start gap-3 font-serif text-[15px] text-bone/90">
+                    <span className="mt-2 inline-block h-[5px] w-[5px] flex-shrink-0 rounded-full bg-ignite" />
+                    {r}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Price + CTA (sticky on mobile) */}
+            <div className="sticky bottom-0 -mx-6 mt-10 border-t border-bone/10 bg-gradient-to-t from-ink/95 via-ink/85 to-transparent px-6 pb-2 pt-6 backdrop-blur sm:-mx-9 sm:px-9 md:static md:mx-0 md:border-0 md:bg-transparent md:p-0 md:pt-8 md:backdrop-blur-0">
+              <div className="flex items-baseline justify-between gap-4">
+                <div>
+                  <p className="font-mono text-[9px] uppercase tracking-[0.28em] text-ignite">Price</p>
+                  <p className="mt-1 font-serif text-2xl text-bone">BDT 1,200</p>
+                </div>
+                <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-mist/60">
+                  120 ml • Hand-Poured • 60+ Hours Burn
+                </p>
+              </div>
+              <div className="mt-5 flex justify-center pb-2">
+                <MagneticButton
+                  variant="primary"
+                  onClick={() => openWhatsApp(product.whatsappMessage)}
+                >
+                  Experience Luxury Fragrance
+                </MagneticButton>
+              </div>
+            </div>
+          </div>
+        </div>
+      </motion.div>
+    </motion.div>
+  );
+}
+
 export default function GelWaxArtistry() {
+  const [activeProduct, setActiveProduct] = useState<null | "coffee" | "lavender">(null);
   const heroRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress: heroProgress } = useScroll({
     target: heroRef,
@@ -232,21 +466,27 @@ export default function GelWaxArtistry() {
             style={{ y: edY }}
             className="relative lg:col-span-7"
           >
-            <motion.div
+            <motion.button
+              type="button"
+              onClick={() => setActiveProduct("coffee")}
+              aria-label="View Coffee Latte details"
               variants={reveal}
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-100px" }}
-              className="relative overflow-hidden rounded-[28px] border border-bone/10 shadow-[0_60px_120px_-40px_rgba(0,0,0,0.9)]"
+              className="group relative block w-full overflow-hidden rounded-[28px] border border-bone/10 text-left shadow-[0_60px_120px_-40px_rgba(0,0,0,0.9)] transition-all duration-700 hover:border-morocco/50 hover:shadow-[0_60px_140px_-30px_rgba(163,30,34,0.45)] focus:outline-none focus-visible:border-ignite"
             >
               <img
                 src={coffeeLabelFront.url}
                 alt="Coffee Latte candle"
-                className="h-full w-full object-cover"
+                className="h-full w-full object-cover transition-transform duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
                 loading="lazy"
               />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
-            </motion.div>
+              <span className="pointer-events-none absolute bottom-5 left-5 rounded-full border border-bone/25 bg-ink/50 px-4 py-2 font-mono text-[9px] uppercase tracking-[0.32em] text-bone/85 backdrop-blur transition-opacity duration-500 group-hover:border-ignite/70 group-hover:text-ignite">
+                View Details
+              </span>
+            </motion.button>
           </motion.div>
 
           <div className="flex flex-col justify-center lg:col-span-5">
@@ -264,7 +504,8 @@ export default function GelWaxArtistry() {
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true }}
-              className="mt-5 font-serif leading-[1.05] tracking-tight text-bone [font-size:clamp(2rem,4.5vw,3.5rem)]"
+              onClick={() => setActiveProduct("coffee")}
+              className="mt-5 cursor-pointer font-serif leading-[1.05] tracking-tight text-bone transition-colors duration-500 hover:text-bone/80 [font-size:clamp(2rem,4.5vw,3.5rem)]"
             >
               The Comfort of a Freshly Brewed Latte,{" "}
               <span className="italic text-bone/90">Captured in a Candle.</span>
@@ -294,6 +535,42 @@ export default function GelWaxArtistry() {
               Crafted with premium Bees Wax and Crystal Gel Wax, it delivers a clean,
               long-lasting burn while showcasing Enkindle's signature gel wax artistry.
             </motion.p>
+
+            <motion.div
+              variants={reveal}
+              custom={4}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              className="mt-8 flex items-baseline gap-5"
+            >
+              <div>
+                <p className="font-mono text-[9px] uppercase tracking-[0.28em] text-ignite">Price</p>
+                <p className="mt-1 font-serif text-3xl text-bone">BDT 1,200</p>
+              </div>
+              <span className="h-8 w-px bg-bone/15" />
+              <p className="font-mono text-[9px] uppercase tracking-[0.24em] text-mist/65">
+                120 ml • Hand-Poured
+                <br />
+                60+ Hours Burn
+              </p>
+            </motion.div>
+
+            <motion.div
+              variants={reveal}
+              custom={5}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              className="mt-8"
+            >
+              <MagneticButton
+                variant="primary"
+                onClick={() => openWhatsApp(COFFEE_PRODUCT.whatsappMessage)}
+              >
+                Experience Luxury Fragrance
+              </MagneticButton>
+            </motion.div>
           </div>
         </div>
       </section>
@@ -453,7 +730,8 @@ export default function GelWaxArtistry() {
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true }}
-              className="mt-5 font-serif leading-[1.05] tracking-tight text-bone [font-size:clamp(2rem,4.5vw,3.5rem)]"
+              onClick={() => setActiveProduct("lavender")}
+              className="mt-5 cursor-pointer font-serif leading-[1.05] tracking-tight text-bone transition-colors duration-500 hover:text-bone/80 [font-size:clamp(2rem,4.5vw,3.5rem)]"
             >
               A Serene Escape,{" "}
               <span className="italic text-bone/90">Crafted in Every Glow.</span>
@@ -482,6 +760,42 @@ export default function GelWaxArtistry() {
               Crafted with premium Bees Wax and Crystal Gel Wax, it offers a clean long-lasting
               burn while filling your home with a refined floral fragrance.
             </motion.p>
+
+            <motion.div
+              variants={reveal}
+              custom={4}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              className="mt-8 flex items-baseline gap-5"
+            >
+              <div>
+                <p className="font-mono text-[9px] uppercase tracking-[0.28em] text-ignite">Price</p>
+                <p className="mt-1 font-serif text-3xl text-bone">BDT 1,200</p>
+              </div>
+              <span className="h-8 w-px bg-bone/15" />
+              <p className="font-mono text-[9px] uppercase tracking-[0.24em] text-mist/65">
+                120 ml • Hand-Poured
+                <br />
+                60+ Hours Burn
+              </p>
+            </motion.div>
+
+            <motion.div
+              variants={reveal}
+              custom={5}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              className="mt-8"
+            >
+              <MagneticButton
+                variant="primary"
+                onClick={() => openWhatsApp(LAVENDER_PRODUCT.whatsappMessage)}
+              >
+                Experience Luxury Fragrance
+              </MagneticButton>
+            </motion.div>
           </div>
 
           <motion.div
@@ -491,22 +805,30 @@ export default function GelWaxArtistry() {
             viewport={{ once: true, margin: "-100px" }}
             className="relative lg:col-span-7 lg:order-2 order-1"
           >
-            <div className="relative overflow-hidden rounded-[28px] border border-bone/10 shadow-[0_60px_120px_-40px_rgba(0,0,0,0.9)]">
+            <button
+              type="button"
+              onClick={() => setActiveProduct("lavender")}
+              aria-label="View Lavender Latte details"
+              className="group relative block w-full overflow-hidden rounded-[28px] border border-bone/10 text-left shadow-[0_60px_120px_-40px_rgba(0,0,0,0.9)] transition-all duration-700 hover:border-morocco/50 hover:shadow-[0_60px_140px_-30px_rgba(163,30,34,0.45)] focus:outline-none focus-visible:border-ignite"
+            >
               <img
                 src={lavenderLabeled.url}
                 alt="Lavender Latte candle"
-                className="h-full w-full object-cover"
+                className="h-full w-full object-cover transition-transform duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
                 loading="lazy"
               />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
-            </div>
+              <span className="pointer-events-none absolute bottom-5 left-5 rounded-full border border-bone/25 bg-ink/50 px-4 py-2 font-mono text-[9px] uppercase tracking-[0.32em] text-bone/85 backdrop-blur transition-opacity duration-500 group-hover:border-ignite/70 group-hover:text-ignite">
+                View Details
+              </span>
+            </button>
             {/* floating accent */}
             <motion.div
               initial={{ opacity: 0, scale: 0.9 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 1.4, ease: easeLux, delay: 0.3 }}
-              className="absolute -bottom-10 -left-6 hidden w-40 overflow-hidden rounded-2xl border border-bone/10 shadow-2xl md:block"
+              className="pointer-events-none absolute -bottom-10 -left-6 hidden w-40 overflow-hidden rounded-2xl border border-bone/10 shadow-2xl md:block"
             >
               <img src={lavenderSingle.url} alt="Lavender candle detail" className="h-full w-full object-cover" loading="lazy" />
             </motion.div>
@@ -637,6 +959,25 @@ export default function GelWaxArtistry() {
           </motion.div>
         </div>
       </section>
+
+      <AnimatePresence>
+        {activeProduct === "coffee" && (
+          <ProductModal
+            key="coffee-modal"
+            product={COFFEE_PRODUCT}
+            image={coffeeLabelFront.url}
+            onClose={() => setActiveProduct(null)}
+          />
+        )}
+        {activeProduct === "lavender" && (
+          <ProductModal
+            key="lavender-modal"
+            product={LAVENDER_PRODUCT}
+            image={lavenderLabeled.url}
+            onClose={() => setActiveProduct(null)}
+          />
+        )}
+      </AnimatePresence>
     </div>
   );
 }
