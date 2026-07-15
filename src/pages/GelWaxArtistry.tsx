@@ -810,7 +810,7 @@ export default function GelWaxArtistry() {
             className="mt-12 flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-6"
           >
             <Link to="/collection">
-              <MagneticButton className="gap-2" variant="primary">Shop Collection</MagneticButton>
+              <MagneticButton variant="primary">Shop Collection</MagneticButton>
             </Link>
             <Link to="/know_us">
               <MagneticButton variant="ghost">Know ENKINDLE</MagneticButton>
