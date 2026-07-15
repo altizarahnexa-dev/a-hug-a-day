@@ -231,7 +231,7 @@ function ProductModal({
               <div className="flex items-baseline justify-between gap-4">
                 <div>
                   <p className="font-mono text-[9px] uppercase tracking-[0.28em] text-ignite">Price</p>
-                  <p className="mt-1 font-serif text-2xl text-bone">BDT 1,200</p>
+                  <p className="mt-1 font-serif text-2xl leading-none whitespace-nowrap text-bone">BDT&nbsp;1,200</p>
                 </div>
                 <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-mist/60">
                   120 ml • Hand-Poured • 60+ Hours Burn
