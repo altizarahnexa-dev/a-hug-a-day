@@ -434,15 +434,11 @@ export default function GelWaxArtistry() {
           style={{ y: heroY, scale: heroScale }}
           className="absolute inset-0"
         >
-          <img
-            src={lavenderCloseUp.url}
-            alt="Lavender Latte candles"
-            className="h-full w-full object-cover object-center"
-            loading="eager"
-          />
+          <HeroSlider />
         </motion.div>
-        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-[#0b0304]/50 to-[#070707]" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_60%,rgba(229,56,52,0.18),transparent_70%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/70 via-[#0b0304]/55 to-[#070707]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_60%,rgba(229,56,52,0.18),transparent_70%)]" />
+
 
         <motion.div
           style={{ opacity: heroFade }}
