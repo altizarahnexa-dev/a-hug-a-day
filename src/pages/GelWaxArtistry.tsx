@@ -115,9 +115,9 @@ const LAVENDER_PRODUCT: Product = {
   tagline: "A Serene Escape, Crafted in Every Glow.",
   image: "",
   description:
-    "Inspired by the elegance of blooming lavender fields, Lavender Latte is a luxurious hand-poured candle that brings tranquility and sophistication into your space. Delicate lavender unfolds with calming floral notes, while elegant jasmine adds a soft, graceful finish. Encased in Enkindle's signature artistic gel wax design, every candle is a masterpiece that transforms everyday moments into timeless rituals.",
+    "Inspired by blooming lavender fields, Lavender Latte blends calming lavender with delicate jasmine to create a peaceful, sophisticated atmosphere.",
   craft:
-    "Crafted with premium Bees Wax and Crystal Gel Wax, it offers a clean, long-lasting burn while filling your home with a refined floral fragrance.",
+    "Crafted with premium Bees Wax and Crystal Gel Wax for a clean, long-lasting burn and Enkindle's signature artistic finish.",
   notes: [
     { title: "Lavender", desc: "Soft, aromatic lavender that soothes the senses and creates a peaceful atmosphere." },
     { title: "Jasmine", desc: "A delicate floral bouquet that adds elegance, warmth, and timeless luxury." },
