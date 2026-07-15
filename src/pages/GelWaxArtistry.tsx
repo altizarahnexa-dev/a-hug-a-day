@@ -466,21 +466,27 @@ export default function GelWaxArtistry() {
             style={{ y: edY }}
             className="relative lg:col-span-7"
           >
-            <motion.div
+            <motion.button
+              type="button"
+              onClick={() => setActiveProduct("coffee")}
+              aria-label="View Coffee Latte details"
               variants={reveal}
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-100px" }}
-              className="relative overflow-hidden rounded-[28px] border border-bone/10 shadow-[0_60px_120px_-40px_rgba(0,0,0,0.9)]"
+              className="group relative block w-full overflow-hidden rounded-[28px] border border-bone/10 text-left shadow-[0_60px_120px_-40px_rgba(0,0,0,0.9)] transition-all duration-700 hover:border-morocco/50 hover:shadow-[0_60px_140px_-30px_rgba(163,30,34,0.45)] focus:outline-none focus-visible:border-ignite"
             >
               <img
                 src={coffeeLabelFront.url}
                 alt="Coffee Latte candle"
-                className="h-full w-full object-cover"
+                className="h-full w-full object-cover transition-transform duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
                 loading="lazy"
               />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
-            </motion.div>
+              <span className="pointer-events-none absolute bottom-5 left-5 rounded-full border border-bone/25 bg-ink/50 px-4 py-2 font-mono text-[9px] uppercase tracking-[0.32em] text-bone/85 backdrop-blur transition-opacity duration-500 group-hover:border-ignite/70 group-hover:text-ignite">
+                View Details
+              </span>
+            </motion.button>
           </motion.div>
 
           <div className="flex flex-col justify-center lg:col-span-5">
@@ -498,7 +504,8 @@ export default function GelWaxArtistry() {
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true }}
-              className="mt-5 font-serif leading-[1.05] tracking-tight text-bone [font-size:clamp(2rem,4.5vw,3.5rem)]"
+              onClick={() => setActiveProduct("coffee")}
+              className="mt-5 cursor-pointer font-serif leading-[1.05] tracking-tight text-bone transition-colors duration-500 hover:text-bone/80 [font-size:clamp(2rem,4.5vw,3.5rem)]"
             >
               The Comfort of a Freshly Brewed Latte,{" "}
               <span className="italic text-bone/90">Captured in a Candle.</span>
@@ -528,6 +535,42 @@ export default function GelWaxArtistry() {
               Crafted with premium Bees Wax and Crystal Gel Wax, it delivers a clean,
               long-lasting burn while showcasing Enkindle's signature gel wax artistry.
             </motion.p>
+
+            <motion.div
+              variants={reveal}
+              custom={4}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              className="mt-8 flex items-baseline gap-5"
+            >
+              <div>
+                <p className="font-mono text-[9px] uppercase tracking-[0.28em] text-ignite">Price</p>
+                <p className="mt-1 font-serif text-3xl text-bone">BDT 1,200</p>
+              </div>
+              <span className="h-8 w-px bg-bone/15" />
+              <p className="font-mono text-[9px] uppercase tracking-[0.24em] text-mist/65">
+                120 ml • Hand-Poured
+                <br />
+                60+ Hours Burn
+              </p>
+            </motion.div>
+
+            <motion.div
+              variants={reveal}
+              custom={5}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              className="mt-8"
+            >
+              <MagneticButton
+                variant="primary"
+                onClick={() => openWhatsApp(COFFEE_PRODUCT.whatsappMessage)}
+              >
+                Experience Luxury Fragrance
+              </MagneticButton>
+            </motion.div>
           </div>
         </div>
       </section>
