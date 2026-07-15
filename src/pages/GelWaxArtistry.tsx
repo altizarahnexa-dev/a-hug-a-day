@@ -250,7 +250,7 @@ function ProductModal({
                 <MagneticButton
                   variant="primary"
                   onClick={() => openWhatsApp()}
-                ><WhatsAppIcon /> Experience Luxury Fragrance</MagneticButton>
+                ><WhatsAppIcon /><span>Experience Luxury Fragrance</span></MagneticButton>
               </div>
             </div>
           </div>
@@ -616,7 +616,7 @@ export default function GelWaxArtistry() {
               <MagneticButton
                 variant="primary"
                 onClick={() => openWhatsApp()}
-              ><WhatsAppIcon /> Experience Luxury Fragrance</MagneticButton>
+              ><WhatsAppIcon /><span>Experience Luxury Fragrance</span></MagneticButton>
             </motion.div>
           </div>
         </div>
@@ -694,7 +694,7 @@ export default function GelWaxArtistry() {
               <MagneticButton
                 variant="primary"
                 onClick={() => openWhatsApp()}
-              ><WhatsAppIcon /> Experience Luxury Fragrance</MagneticButton>
+              ><WhatsAppIcon /><span>Experience Luxury Fragrance</span></MagneticButton>
             </motion.div>
           </div>
 
