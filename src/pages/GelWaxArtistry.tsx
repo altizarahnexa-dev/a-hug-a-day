@@ -66,7 +66,8 @@ function NoteCard({
   );
 }
 
-const WHATSAPP_URL = "https://wa.me/8801300444976";
+const WHATSAPP_URL =
+  "https://api.whatsapp.com/send/?phone=8801300444976&text&type=phone_number&app_absent=0";
 const openWhatsApp = () => {
   window.open(WHATSAPP_URL, "_blank", "noopener,noreferrer");
 };
