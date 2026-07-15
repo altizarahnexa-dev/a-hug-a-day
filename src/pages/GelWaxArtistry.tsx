@@ -8,7 +8,7 @@ import logoUrl from "@/assets/enkindle-logo.png";
 
 import lavenderCloseUp from "@/assets/gel-wax/587c71fd.json";
 import lavenderTop from "@/assets/gel-wax/5a7871f5.json";
-import lavenderSingle from "@/assets/gel-wax/26c071f5.json";
+
 import lavenderLabeled from "@/assets/gel-wax/75f8720b.json";
 import coffeeLabelTop from "@/assets/gel-wax/772071fd.json";
 import coffeeLabelFront from "@/assets/gel-wax/da3c720b.json";
