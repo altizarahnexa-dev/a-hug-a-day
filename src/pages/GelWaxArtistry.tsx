@@ -254,6 +254,127 @@ function ProductModal({
   );
 }
 
+const HERO_SLIDES = [
+  { src: lavenderCloseUp.url, alt: "Lavender Latte candles close-up" },
+  { src: coffeeLabelFront.url, alt: "Coffee Latte candle" },
+  { src: lavenderLabeled.url, alt: "Lavender Latte labeled" },
+  { src: coffeeMacro.url, alt: "Coffee Latte macro" },
+];
+
+function HeroSlider() {
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const touchStartX = useRef<number | null>(null);
+  const resumeTimer = useRef<number | null>(null);
+
+  const total = HERO_SLIDES.length;
+
+  const go = (dir: 1 | -1) => setIndex((i) => (i + dir + total) % total);
+  const goTo = (i: number) => setIndex(((i % total) + total) % total);
+
+  const pauseThenResume = () => {
+    setPaused(true);
+    if (resumeTimer.current) window.clearTimeout(resumeTimer.current);
+    resumeTimer.current = window.setTimeout(() => setPaused(false), 6000);
+  };
+
+  useEffect(() => {
+    if (paused) return;
+    const id = window.setInterval(() => {
+      setIndex((i) => (i + 1) % total);
+    }, 4000);
+    return () => window.clearInterval(id);
+  }, [paused, total]);
+
+  useEffect(() => () => {
+    if (resumeTimer.current) window.clearTimeout(resumeTimer.current);
+  }, []);
+
+  const onTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0].clientX;
+    pauseThenResume();
+  };
+  const onTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX.current == null) return;
+    const dx = e.changedTouches[0].clientX - touchStartX.current;
+    if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
+    touchStartX.current = null;
+  };
+
+  return (
+    <div
+      className="absolute inset-0"
+      onTouchStart={onTouchStart}
+      onTouchEnd={onTouchEnd}
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+    >
+      {/* Layered fade slides */}
+      {HERO_SLIDES.map((slide, i) => (
+        <motion.img
+          key={slide.src}
+          src={slide.src}
+          alt={slide.alt}
+          loading={i === 0 ? "eager" : "lazy"}
+          fetchPriority={i === 0 ? "high" : "low"}
+          decoding={i === 0 ? "sync" : "async"}
+          initial={false}
+          animate={{ opacity: i === index ? 1 : 0 }}
+          transition={{ duration: 1.2, ease: easeLux }}
+          className="absolute inset-0 h-full w-full object-cover object-center"
+          draggable={false}
+        />
+      ))}
+
+      {/* Arrows */}
+      <button
+        type="button"
+        aria-label="Previous slide"
+        onClick={(e) => {
+          e.stopPropagation();
+          go(-1);
+          pauseThenResume();
+        }}
+        className="absolute left-3 top-1/2 z-20 hidden -translate-y-1/2 items-center justify-center rounded-full border border-bone/20 bg-ink/40 p-3 text-bone/80 backdrop-blur transition hover:border-ignite hover:text-ignite sm:flex sm:left-6"
+      >
+        <ChevronLeft className="h-5 w-5" strokeWidth={1.5} />
+      </button>
+      <button
+        type="button"
+        aria-label="Next slide"
+        onClick={(e) => {
+          e.stopPropagation();
+          go(1);
+          pauseThenResume();
+        }}
+        className="absolute right-3 top-1/2 z-20 hidden -translate-y-1/2 items-center justify-center rounded-full border border-bone/20 bg-ink/40 p-3 text-bone/80 backdrop-blur transition hover:border-ignite hover:text-ignite sm:flex sm:right-6"
+      >
+        <ChevronRight className="h-5 w-5" strokeWidth={1.5} />
+      </button>
+
+      {/* Dots */}
+      <div className="absolute bottom-24 left-1/2 z-20 flex -translate-x-1/2 items-center gap-3">
+        {HERO_SLIDES.map((_, i) => (
+          <button
+            key={i}
+            type="button"
+            aria-label={`Go to slide ${i + 1}`}
+            aria-current={i === index}
+            onClick={(e) => {
+              e.stopPropagation();
+              goTo(i);
+              pauseThenResume();
+            }}
+            className={`h-[6px] rounded-full transition-all duration-500 ${
+              i === index ? "w-8 bg-ignite" : "w-2 bg-bone/40 hover:bg-bone/70"
+            }`}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function GelWaxArtistry() {
   const [activeProduct, setActiveProduct] = useState<null | "coffee" | "lavender">(null);
   const heroRef = useRef<HTMLDivElement>(null);
