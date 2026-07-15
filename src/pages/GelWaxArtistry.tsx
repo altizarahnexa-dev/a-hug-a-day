@@ -90,9 +90,9 @@ const COFFEE_PRODUCT: Product = {
   tagline: "The Comfort of a Freshly Brewed Latte, Captured in a Candle.",
   image: "",
   description:
-    "A rich blend inspired by the warmth of your favorite coffeehouse. Coffee Latte combines the bold aroma of freshly roasted coffee, the smooth elegance of fine leather, and the indulgent sweetness of dark chocolate. Hand-poured with artistic precision, this luxurious candle transforms every corner into a warm, sophisticated retreat.",
+    "A rich blend of roasted coffee, refined leather, and dark chocolate, hand-poured into an elegant candle that fills your space with warmth, comfort, and quiet luxury.",
   craft:
-    "Crafted with premium Bees Wax and Crystal Gel Wax, it delivers a clean, long-lasting burn while showcasing Enkindle's signature gel wax artistry.",
+    "Crafted with premium Bees Wax and Crystal Gel Wax for a clean, long-lasting burn and Enkindle's signature artistic finish.",
   notes: [
     { title: "Roasted Coffee", desc: "Bold, freshly brewed coffee with deep roasted warmth." },
     { title: "Leather", desc: "A refined, velvety leather accord that adds richness and elegance." },
@@ -115,9 +115,9 @@ const LAVENDER_PRODUCT: Product = {
   tagline: "A Serene Escape, Crafted in Every Glow.",
   image: "",
   description:
-    "Inspired by the elegance of blooming lavender fields, Lavender Latte is a luxurious hand-poured candle that brings tranquility and sophistication into your space. Delicate lavender unfolds with calming floral notes, while elegant jasmine adds a soft, graceful finish. Encased in Enkindle's signature artistic gel wax design, every candle is a masterpiece that transforms everyday moments into timeless rituals.",
+    "Inspired by blooming lavender fields, Lavender Latte blends calming lavender with delicate jasmine to create a peaceful, sophisticated atmosphere.",
   craft:
-    "Crafted with premium Bees Wax and Crystal Gel Wax, it offers a clean, long-lasting burn while filling your home with a refined floral fragrance.",
+    "Crafted with premium Bees Wax and Crystal Gel Wax for a clean, long-lasting burn and Enkindle's signature artistic finish.",
   notes: [
     { title: "Lavender", desc: "Soft, aromatic lavender that soothes the senses and creates a peaceful atmosphere." },
     { title: "Jasmine", desc: "A delicate floral bouquet that adds elegance, warmth, and timeless luxury." },
@@ -585,11 +585,9 @@ export default function GelWaxArtistry() {
               viewport={{ once: true }}
               className="mt-8 font-sans text-[15px] leading-[1.85] text-mist/75"
             >
-              A rich blend inspired by the warmth of your favorite coffeehouse. Coffee Latte
-              combines the bold aroma of freshly roasted coffee, the smooth elegance of fine
-              leather, and the indulgent sweetness of dark chocolate. Hand-poured with artistic
-              precision, this luxurious candle transforms every corner into a warm, sophisticated
-              retreat.
+              A rich blend of roasted coffee, refined leather, and dark chocolate,
+              hand-poured into an elegant candle that fills your space with warmth,
+              comfort, and quiet luxury.
             </motion.p>
             <motion.p
               variants={reveal}
@@ -599,8 +597,8 @@ export default function GelWaxArtistry() {
               viewport={{ once: true }}
               className="mt-5 font-serif italic text-mist/60"
             >
-              Crafted with premium Bees Wax and Crystal Gel Wax, it delivers a clean,
-              long-lasting burn while showcasing Enkindle's signature gel wax artistry.
+              Crafted with premium Bees Wax and Crystal Gel Wax for a clean, long-lasting
+              burn and Enkindle's signature artistic finish.
             </motion.p>
 
             <motion.div
@@ -670,10 +668,8 @@ export default function GelWaxArtistry() {
               viewport={{ once: true }}
               className="mt-8 font-sans text-[15px] leading-[1.85] text-mist/75"
             >
-              Inspired by the elegance of blooming lavender fields, Lavender Latte is a
-              luxurious hand-poured candle that brings tranquility and sophistication into your
-              space. Delicate lavender unfolds with calming floral notes, while elegant jasmine
-              adds a soft, graceful finish.
+              Inspired by blooming lavender fields, Lavender Latte blends calming lavender
+              with delicate jasmine to create a peaceful, sophisticated atmosphere.
             </motion.p>
             <motion.p
               variants={reveal}
@@ -683,8 +679,8 @@ export default function GelWaxArtistry() {
               viewport={{ once: true }}
               className="mt-5 font-serif italic text-mist/60"
             >
-              Crafted with premium Bees Wax and Crystal Gel Wax, it offers a clean long-lasting
-              burn while filling your home with a refined floral fragrance.
+              Crafted with premium Bees Wax and Crystal Gel Wax for a clean, long-lasting
+              burn and Enkindle's signature artistic finish.
             </motion.p>
 
             <motion.div
