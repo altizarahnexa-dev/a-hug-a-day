@@ -668,10 +668,8 @@ export default function GelWaxArtistry() {
               viewport={{ once: true }}
               className="mt-8 font-sans text-[15px] leading-[1.85] text-mist/75"
             >
-              Inspired by the elegance of blooming lavender fields, Lavender Latte is a
-              luxurious hand-poured candle that brings tranquility and sophistication into your
-              space. Delicate lavender unfolds with calming floral notes, while elegant jasmine
-              adds a soft, graceful finish.
+              Inspired by blooming lavender fields, Lavender Latte blends calming lavender
+              with delicate jasmine to create a peaceful, sophisticated atmosphere.
             </motion.p>
             <motion.p
               variants={reveal}
@@ -681,8 +679,8 @@ export default function GelWaxArtistry() {
               viewport={{ once: true }}
               className="mt-5 font-serif italic text-mist/60"
             >
-              Crafted with premium Bees Wax and Crystal Gel Wax, it offers a clean long-lasting
-              burn while filling your home with a refined floral fragrance.
+              Crafted with premium Bees Wax and Crystal Gel Wax for a clean, long-lasting
+              burn and Enkindle's signature artistic finish.
             </motion.p>
 
             <motion.div
