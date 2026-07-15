@@ -6,16 +6,16 @@ import { Coffee, Feather, Sparkles, Flame, Clock, Droplet, Wind, Hand, X, Chevro
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import logoUrl from "@/assets/enkindle-logo.png";
 
-import lavenderCloseUp from "@/assets/gel-wax/587c71fd.json";
-import lavenderTop from "@/assets/gel-wax/5a7871f5.json";
+import lavenderCloseUp from "@/assets/gel-wax/587c71fd.png";
+import lavenderTop from "@/assets/gel-wax/5a7871f5.png";
 
-import lavenderLabeled from "@/assets/gel-wax/75f8720b.json";
+import lavenderLabeled from "@/assets/gel-wax/75f8720b.png";
 
-import coffeeLabelFront from "@/assets/gel-wax/da3c720b.json";
-import lavenderPile from "@/assets/gel-wax/f8c871f8.json";
-import coffeeTrio from "@/assets/gel-wax/1d58720b.json";
-import coffeeFour from "@/assets/gel-wax/875c71f8.json";
-import coffeeMacro from "@/assets/gel-wax/655471fd.json";
+import coffeeLabelFront from "@/assets/gel-wax/da3c720b.png";
+import lavenderPile from "@/assets/gel-wax/f8c871f8.png";
+import coffeeTrio from "@/assets/gel-wax/1d58720b.png";
+import coffeeFour from "@/assets/gel-wax/875c71f8.png";
+import coffeeMacro from "@/assets/gel-wax/655471fd.png";
 
 const easeLux: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
@@ -261,10 +261,10 @@ function ProductModal({
 }
 
 const HERO_SLIDES = [
-  { src: lavenderCloseUp.url, alt: "Lavender Latte candles close-up" },
-  { src: coffeeLabelFront.url, alt: "Coffee Latte candle" },
-  { src: lavenderLabeled.url, alt: "Lavender Latte labeled" },
-  { src: coffeeMacro.url, alt: "Coffee Latte macro" },
+  { src: lavenderCloseUp, alt: "Lavender Latte candles close-up" },
+  { src: coffeeLabelFront, alt: "Coffee Latte candle" },
+  { src: lavenderLabeled, alt: "Lavender Latte labeled" },
+  { src: coffeeMacro, alt: "Coffee Latte macro" },
 ];
 
 function HeroSlider() {
@@ -402,12 +402,12 @@ export default function GelWaxArtistry() {
 
 
   const galleryImages = [
-    { src: coffeeMacro.url, alt: "Coffee Latte macro", ratio: "aspect-[4/3]" },
-    { src: lavenderTop.url, alt: "Lavender Latte trio", ratio: "aspect-[4/5]" },
-    { src: coffeeFour.url, alt: "Coffee Latte quartet", ratio: "aspect-square" },
-    { src: lavenderPile.url, alt: "Lavender candles on lavender", ratio: "aspect-[3/4]" },
-    { src: coffeeTrio.url, alt: "Coffee Latte trio", ratio: "aspect-[4/3]" },
-    { src: lavenderCloseUp.url, alt: "Lavender candle close-up", ratio: "aspect-square" },
+    { src: coffeeMacro, alt: "Coffee Latte macro", ratio: "aspect-[4/3]" },
+    { src: lavenderTop, alt: "Lavender Latte trio", ratio: "aspect-[4/5]" },
+    { src: coffeeFour, alt: "Coffee Latte quartet", ratio: "aspect-square" },
+    { src: lavenderPile, alt: "Lavender candles on lavender", ratio: "aspect-[3/4]" },
+    { src: coffeeTrio, alt: "Coffee Latte trio", ratio: "aspect-[4/3]" },
+    { src: lavenderCloseUp, alt: "Lavender candle close-up", ratio: "aspect-square" },
   ];
 
   return (
@@ -530,7 +530,7 @@ export default function GelWaxArtistry() {
               className="group relative block w-full overflow-hidden rounded-[28px] border border-bone/10 text-left shadow-[0_60px_120px_-40px_rgba(0,0,0,0.9)] transition-all duration-700 hover:border-morocco/50 hover:shadow-[0_60px_140px_-30px_rgba(163,30,34,0.45)] focus:outline-none focus-visible:border-ignite"
             >
               <img
-                src={coffeeLabelFront.url}
+                src={coffeeLabelFront}
                 alt="Coffee Latte candle"
                 className="h-full w-full object-cover transition-transform duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
                 loading="lazy"
@@ -712,7 +712,7 @@ export default function GelWaxArtistry() {
               className="group relative block w-full overflow-hidden rounded-[28px] border border-bone/10 text-left shadow-[0_60px_120px_-40px_rgba(0,0,0,0.9)] transition-all duration-700 hover:border-morocco/50 hover:shadow-[0_60px_140px_-30px_rgba(163,30,34,0.45)] focus:outline-none focus-visible:border-ignite"
             >
               <img
-                src={lavenderLabeled.url}
+                src={lavenderLabeled}
                 alt="Lavender Latte candle"
                 className="h-full w-full object-cover transition-transform duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
                 loading="lazy"
@@ -824,7 +824,7 @@ export default function GelWaxArtistry() {
           <ProductModal
             key="coffee-modal"
             product={COFFEE_PRODUCT}
-            image={coffeeLabelFront.url}
+            image={coffeeLabelFront}
             onClose={() => setActiveProduct(null)}
           />
         )}
@@ -832,7 +832,7 @@ export default function GelWaxArtistry() {
           <ProductModal
             key="lavender-modal"
             product={LAVENDER_PRODUCT}
-            image={lavenderLabeled.url}
+            image={lavenderLabeled}
             onClose={() => setActiveProduct(null)}
           />
         )}
