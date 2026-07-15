@@ -675,37 +675,6 @@ export default function GelWaxArtistry() {
         </div>
       </section>
 
-      {/* 8. LAVENDER NOTES */}
-      <section className="relative z-10 px-6 py-24">
-        <div className="mx-auto max-w-5xl">
-          <motion.div
-            variants={reveal}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            className="mb-14 text-center"
-          >
-            <SectionEyebrow>Lavender Notes</SectionEyebrow>
-            <h2 className="mt-4 font-serif text-bone [font-size:clamp(1.75rem,3.5vw,2.75rem)]">
-              Softly floral, quietly infinite.
-            </h2>
-          </motion.div>
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            <NoteCard
-              Icon={Droplet}
-              title="Lavender"
-              desc="Soft aromatic lavender that soothes the senses."
-              i={0}
-            />
-            <NoteCard
-              Icon={Feather}
-              title="Jasmine"
-              desc="Elegant floral bouquet with timeless luxury."
-              i={1}
-            />
-          </div>
-        </div>
-      </section>
 
       {/* 9. GALLERY — masonry */}
       <section className="relative z-10 px-6 py-28">
