@@ -1,13 +1,20 @@
 import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
 import { Helmet } from "react-helmet-async";
 import { useRef, useState, useEffect } from "react";
-import { Coffee, X, ChevronLeft, ChevronRight } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Coffee, Feather, Sparkles, Flame, Clock, Droplet, Wind, Hand, X, ChevronLeft, ChevronRight } from "lucide-react";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import logoUrl from "@/assets/enkindle-logo.png";
 
 import lavenderCloseUp from "@/assets/gel-wax/587c71fd.json";
+import lavenderTop from "@/assets/gel-wax/5a7871f5.json";
+
 import lavenderLabeled from "@/assets/gel-wax/75f8720b.json";
+
 import coffeeLabelFront from "@/assets/gel-wax/da3c720b.json";
+import lavenderPile from "@/assets/gel-wax/f8c871f8.json";
+import coffeeTrio from "@/assets/gel-wax/1d58720b.json";
+import coffeeFour from "@/assets/gel-wax/875c71f8.json";
 import coffeeMacro from "@/assets/gel-wax/655471fd.json";
 
 const easeLux: [number, number, number, number] = [0.16, 1, 0.3, 1];
@@ -34,6 +41,36 @@ function WhatsAppIcon({ className = "h-[18px] w-[18px] shrink-0" }: { className?
     <svg viewBox="0 0 32 32" className={className} fill="currentColor" aria-hidden="true">
       <path d="M16.003 3C9.374 3 4 8.373 4 15c0 2.383.694 4.607 1.895 6.482L4 29l7.72-1.86A11.94 11.94 0 0 0 16.003 27C22.632 27 28 21.627 28 15S22.632 3 16.003 3zm0 21.6a9.55 9.55 0 0 1-4.87-1.33l-.35-.208-4.582 1.105 1.126-4.462-.228-.365A9.564 9.564 0 0 1 6.4 15c0-5.293 4.31-9.6 9.603-9.6 5.294 0 9.597 4.307 9.597 9.6 0 5.294-4.303 9.6-9.597 9.6zm5.52-7.13c-.303-.152-1.79-.883-2.067-.984-.277-.101-.478-.152-.68.152-.202.303-.78.984-.955 1.187-.176.202-.352.228-.655.076-.303-.151-1.28-.472-2.44-1.506-.902-.804-1.512-1.797-1.688-2.1-.176-.303-.019-.467.133-.618.137-.136.303-.352.455-.529.152-.176.202-.303.303-.505.101-.202.05-.379-.025-.53-.076-.152-.68-1.64-.932-2.244-.246-.591-.497-.51-.68-.52l-.579-.01c-.202 0-.53.076-.807.379-.278.303-1.06 1.035-1.06 2.523 0 1.488 1.085 2.926 1.236 3.128.151.202 2.14 3.27 5.184 4.586.725.313 1.29.5 1.73.64.727.231 1.39.199 1.913.121.583-.087 1.79-.732 2.043-1.44.252-.708.252-1.316.176-1.44-.076-.126-.278-.202-.581-.354z" />
     </svg>
+  );
+}
+
+function NoteCard({
+  Icon,
+  title,
+  desc,
+  i,
+}: {
+  Icon: typeof Coffee;
+  title: string;
+  desc: string;
+  i: number;
+}) {
+  return (
+    <motion.div
+      variants={reveal}
+      custom={i}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, margin: "-80px" }}
+      className="group relative overflow-hidden rounded-2xl border border-bone/10 bg-gradient-to-b from-cosmos/40 via-ink/50 to-ink/30 p-8 backdrop-blur-xl transition-all duration-700 hover:-translate-y-1 hover:border-morocco/50 hover:shadow-[0_30px_80px_-30px_rgba(163,30,34,0.45)]"
+    >
+      <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(229,56,52,0.18),transparent_70%)] opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
+      <span className="flex h-12 w-12 items-center justify-center rounded-full border border-bone/15 bg-ink/60 text-ignite transition-transform duration-700 group-hover:rotate-6">
+        <Icon className="h-5 w-5" strokeWidth={1.4} />
+      </span>
+      <h3 className="mt-6 font-serif text-2xl text-bone">{title}</h3>
+      <p className="mt-3 font-sans text-sm leading-relaxed text-mist/70">{desc}</p>
+    </motion.div>
   );
 }
 
@@ -104,6 +141,15 @@ const LAVENDER_PRODUCT: Product = {
     "Hello Enkindle,\nI'd like to order the Lavender Latte Gel Wax Candle (120 ml).",
 };
 
+const SPECS = [
+  { label: "Volume", value: "120 ml" },
+  { label: "Wax", value: "Premium Bees Wax & Crystal Gel Wax" },
+  { label: "Wick", value: "Natural Cotton Wick" },
+  { label: "Smoke", value: "Black Smoke Free" },
+  { label: "Burn Time", value: "60+ Hours" },
+  { label: "Handcrafted", value: "Individually Hand-Poured" },
+];
+
 function ProductModal({
   product,
   image,
@@ -146,11 +192,13 @@ function ProductModal({
         onClick={(e) => e.stopPropagation()}
         className="relative my-auto w-full max-w-4xl overflow-hidden rounded-[24px] border border-bone/15 bg-gradient-to-b from-cosmos/70 via-[#1a0708]/80 to-ink/85 shadow-[0_60px_140px_-40px_rgba(0,0,0,0.9)] backdrop-blur-2xl"
       >
+        {/* ambient glow */}
         <div className="pointer-events-none absolute inset-0">
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_-10%,rgba(229,56,52,0.22),transparent_60%)]" />
           <div className="absolute inset-0 noise opacity-30" />
         </div>
 
+        {/* close */}
         <button
           type="button"
           aria-label="Close"
@@ -187,6 +235,7 @@ function ProductModal({
               {product.craft}
             </p>
 
+            {/* Price + CTA (sticky on mobile) */}
             <div className="sticky bottom-0 -mx-6 mt-10 border-t border-bone/10 bg-gradient-to-t from-ink/95 via-ink/85 to-transparent px-6 pb-2 pt-6 backdrop-blur sm:-mx-9 sm:px-9 md:static md:mx-0 md:border-0 md:bg-transparent md:p-0 md:pt-8 md:backdrop-blur-0">
               <div className="flex items-baseline justify-between gap-4">
                 <div>
@@ -266,6 +315,7 @@ function HeroSlider() {
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
+      {/* Layered fade slides */}
       {HERO_SLIDES.map((slide, i) => (
         <motion.img
           key={slide.src}
@@ -282,6 +332,7 @@ function HeroSlider() {
         />
       ))}
 
+      {/* Arrows */}
       <button
         type="button"
         aria-label="Previous slide"
@@ -307,6 +358,7 @@ function HeroSlider() {
         <ChevronRight className="h-5 w-5" strokeWidth={1.5} />
       </button>
 
+      {/* Dots */}
       <div className="absolute bottom-24 left-1/2 z-20 flex -translate-x-1/2 items-center gap-3">
         {HERO_SLIDES.map((_, i) => (
           <button
@@ -347,19 +399,30 @@ export default function KnowUs() {
   });
   const edY = useTransform(edProgress, [0, 1], ["-6%", "10%"]);
 
+
+
+  const galleryImages = [
+    { src: coffeeMacro.url, alt: "Coffee Latte macro", ratio: "aspect-[4/3]" },
+    { src: lavenderTop.url, alt: "Lavender Latte trio", ratio: "aspect-[4/5]" },
+    { src: coffeeFour.url, alt: "Coffee Latte quartet", ratio: "aspect-square" },
+    { src: lavenderPile.url, alt: "Lavender candles on lavender", ratio: "aspect-[3/4]" },
+    { src: coffeeTrio.url, alt: "Coffee Latte trio", ratio: "aspect-[4/3]" },
+    { src: lavenderCloseUp.url, alt: "Lavender candle close-up", ratio: "aspect-square" },
+  ];
+
   return (
     <div className="relative min-h-screen w-full overflow-x-hidden bg-[#070707] text-bone">
       <Helmet>
-        <title>Know Us | ENKINDLE</title>
+        <title>Hand-Poured Luxury, Crafted to Perfection | ENKINDLE</title>
         <meta
           name="description"
-          content="Enkindle was created for people who believe fragrance is more than a scent—it is a memory, a ritual, and a return to yourself."
+          content="Home to the finest gel wax artistry. Explore ENKINDLE's hand-poured luxury candles — Coffee Latte and Lavender Latte — crafted with premium bees wax and crystal gel wax."
         />
-        <link rel="canonical" href="https://myenkindlecandle.com/know_us" />
-        <meta property="og:title" content="Know Us | ENKINDLE" />
+        <link rel="canonical" href="https://myenkindlecandle.com/gel-wax-artistry" />
+        <meta property="og:title" content="Hand-Poured Luxury, Crafted to Perfection | ENKINDLE" />
         <meta
           property="og:description"
-          content="Where every candle begins with a feeling. Discover the story behind ENKINDLE's hand-poured luxury."
+          content="Where hand-poured perfume becomes timeless luxury. Discover ENKINDLE's signature gel wax artistry."
         />
         <meta property="og:type" content="website" />
       </Helmet>
@@ -382,6 +445,7 @@ export default function KnowUs() {
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/70 via-[#0b0304]/55 to-[#070707]" />
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_60%,rgba(229,56,52,0.18),transparent_70%)]" />
 
+
         <motion.div
           style={{ opacity: heroFade }}
           className="relative z-10 flex h-full w-full flex-col items-center justify-center px-6 text-center"
@@ -402,26 +466,27 @@ export default function KnowUs() {
             transition={{ duration: 1, delay: 0.15, ease: easeLux }}
             className="mt-8"
           >
-            <span className="font-mono text-[10px] uppercase tracking-[0.32em] text-bone">Our Story</span>
+            <span className="font-mono text-[10px] uppercase tracking-[0.32em] text-bone">Hand-Poured Luxury</span>
           </motion.div>
 
           <motion.h1
             initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1.2, delay: 0.25, ease: easeLux }}
-            className="mt-6 max-w-5xl font-serif leading-[1.05] tracking-tight text-bone [font-size:clamp(2.25rem,6vw,5rem)]"
+            className="mt-6 max-w-5xl font-serif leading-[1.02] tracking-tight text-bone [font-size:clamp(2.5rem,7vw,5.75rem)]"
           >
-            Where Every Candle Begins with a{" "}
-            <span className="italic text-bone/95">Feeling.</span>
+            Hand-Poured Luxury,
+            <br />
+            <span className="italic text-bone/95">Crafted to Perfection.</span>
           </motion.h1>
 
           <motion.p
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.4, ease: easeLux }}
-            className="mt-6 max-w-2xl font-serif italic text-mist/85 [font-size:clamp(1rem,2vw,1.25rem)] leading-relaxed"
+            className="mt-6 font-serif italic text-mist/85 [font-size:clamp(1.35rem,3.4vw,2rem)]"
           >
-            Enkindle was created for people who believe fragrance is more than a scent—it is a memory, a ritual, and a return to yourself. Every candle is individually hand-poured with patience, artistry, and intention, transforming everyday moments into timeless experiences.
+            Home to the Finest Gel Wax Artistry
           </motion.p>
         </motion.div>
 
@@ -447,27 +512,8 @@ export default function KnowUs() {
         </motion.div>
       </section>
 
-      {/* Collection intro */}
-      <section className="relative z-10 px-6 pt-24 sm:pt-32">
-        <motion.div
-          variants={reveal}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="mx-auto max-w-3xl text-center"
-        >
-          <SectionEyebrow>The Collection</SectionEyebrow>
-          <h2 className="mt-5 font-serif leading-[1.05] tracking-tight text-bone [font-size:clamp(2rem,4.5vw,3.25rem)]">
-            Our Signature <span className="italic">Gel Wax Collection</span>
-          </h2>
-          <p className="mt-5 font-serif italic text-mist/70 [font-size:clamp(1rem,2vw,1.15rem)]">
-            Hand-poured artistry inspired by everyday rituals.
-          </p>
-        </motion.div>
-      </section>
-
-      {/* COFFEE LATTE */}
-      <section ref={editorialRef} className="relative z-10 px-6 py-14 sm:py-24">
+      {/* 2. EDITORIAL — COFFEE LATTE */}
+      <section ref={editorialRef} className="relative z-10 px-6 py-14 sm:py-40">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-20">
           <motion.div
             style={{ y: edY }}
@@ -476,7 +522,7 @@ export default function KnowUs() {
             <motion.button
               type="button"
               onClick={() => setActiveProduct("coffee")}
-              aria-label="Discover the Coffee Latte ritual"
+              aria-label="View Coffee Latte details"
               variants={reveal}
               initial="hidden"
               whileInView="visible"
@@ -491,7 +537,7 @@ export default function KnowUs() {
               />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
               <span className="pointer-events-none absolute bottom-5 left-5 rounded-full border border-bone/25 bg-ink/50 px-4 py-2 font-mono text-[9px] uppercase tracking-[0.32em] text-bone/85 backdrop-blur transition-opacity duration-500 group-hover:border-ignite/70 group-hover:text-ignite">
-                Discover the Ritual
+                View Details
               </span>
             </motion.button>
           </motion.div>
@@ -576,8 +622,9 @@ export default function KnowUs() {
         </div>
       </section>
 
-      {/* LAVENDER LATTE — reverse */}
-      <section className="relative z-10 px-6 py-14 sm:py-24">
+
+      {/* 7. LAVENDER LATTE — reverse */}
+      <section className="relative z-10 px-6 py-14 sm:py-40">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-20">
           <div className="flex flex-col justify-center lg:col-span-5 lg:order-1 order-2">
             <motion.div variants={reveal} initial="hidden" whileInView="visible" viewport={{ once: true }}>
@@ -661,7 +708,7 @@ export default function KnowUs() {
             <button
               type="button"
               onClick={() => setActiveProduct("lavender")}
-              aria-label="Discover the Lavender Latte ritual"
+              aria-label="View Lavender Latte details"
               className="group relative block w-full overflow-hidden rounded-[28px] border border-bone/10 text-left shadow-[0_60px_120px_-40px_rgba(0,0,0,0.9)] transition-all duration-700 hover:border-morocco/50 hover:shadow-[0_60px_140px_-30px_rgba(163,30,34,0.45)] focus:outline-none focus-visible:border-ignite"
             >
               <img
@@ -672,22 +719,66 @@ export default function KnowUs() {
               />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
               <span className="pointer-events-none absolute bottom-5 left-5 rounded-full border border-bone/25 bg-ink/50 px-4 py-2 font-mono text-[9px] uppercase tracking-[0.32em] text-bone/85 backdrop-blur transition-opacity duration-500 group-hover:border-ignite/70 group-hover:text-ignite">
-                Discover the Ritual
+                View Details
               </span>
             </button>
           </motion.div>
         </div>
       </section>
 
-      {/* PHILOSOPHY */}
-      <section className="relative z-10 overflow-hidden px-6 py-28 sm:py-36">
+
+      {/* 9. GALLERY — masonry */}
+      <section className="relative z-10 px-6 py-28">
+        <div className="mx-auto max-w-7xl">
+          <motion.div
+            variants={reveal}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            className="mb-14 text-center"
+          >
+            <SectionEyebrow>The Atelier</SectionEyebrow>
+            <h2 className="mt-4 font-serif text-bone [font-size:clamp(1.75rem,3.5vw,2.75rem)]">
+              A gallery of hand-poured moments.
+            </h2>
+          </motion.div>
+          <div className="columns-1 gap-5 sm:columns-2 lg:columns-3">
+            {galleryImages.map((img, i) => (
+              <motion.figure
+                key={img.src}
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 1.1, ease: easeLux, delay: (i % 3) * 0.08 }}
+                className={`group relative mb-5 break-inside-avoid overflow-hidden rounded-2xl border border-bone/10 ${img.ratio}`}
+              >
+                <img
+                  src={img.src}
+                  alt={img.alt}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
+                />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
+              </motion.figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 10. LUXURY CTA */}
+      <section className="relative z-10 overflow-hidden px-6 py-32">
         <div className="pointer-events-none absolute inset-0">
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-cosmos/30 to-transparent" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_50%,rgba(229,56,52,0.14),transparent_65%)]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-cosmos/30 to-[#070707]" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_50%,rgba(229,56,52,0.16),transparent_65%)]" />
         </div>
         <div className="relative mx-auto max-w-4xl text-center">
-          <motion.div variants={reveal} initial="hidden" whileInView="visible" viewport={{ once: true }}>
-            <SectionEyebrow>Our Philosophy</SectionEyebrow>
+          <motion.div
+            variants={reveal}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+          >
+            <SectionEyebrow>Bring Luxury Home</SectionEyebrow>
           </motion.div>
           <motion.h2
             variants={reveal}
@@ -695,11 +786,9 @@ export default function KnowUs() {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
-            className="mt-6 font-serif leading-[1.05] tracking-tight text-bone [font-size:clamp(2.25rem,5.5vw,4rem)]"
+            className="mt-6 font-serif leading-[1.02] tracking-tight text-bone [font-size:clamp(2.25rem,6vw,4.5rem)]"
           >
-            Luxury isn't louder.
-            <br />
-            <span className="italic">It's more intentional.</span>
+            Bring Luxury <span className="italic">Home.</span>
           </motion.h2>
           <motion.p
             variants={reveal}
@@ -707,31 +796,27 @@ export default function KnowUs() {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
-            className="mx-auto mt-8 max-w-2xl font-sans text-[15px] leading-[1.9] text-mist/75"
+            className="mx-auto mt-6 max-w-xl font-serif italic text-mist/70 [font-size:clamp(1rem,2vw,1.2rem)]"
           >
-            We believe true luxury is found in quiet rituals, thoughtful craftsmanship, and fragrances that become part of your story. Every Enkindle candle is designed to slow time, soften spaces, and create moments worth returning to.
+            Every ENKINDLE candle is individually hand-poured to transform everyday spaces
+            into unforgettable rituals.
           </motion.p>
+          <motion.div
+            variants={reveal}
+            custom={3}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            className="mt-12 flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-6"
+          >
+            <Link to="/collection">
+              <MagneticButton variant="primary">Shop Collection</MagneticButton>
+            </Link>
+            <Link to="/know_us">
+              <MagneticButton variant="ghost">Know ENKINDLE</MagneticButton>
+            </Link>
+          </motion.div>
         </div>
-      </section>
-
-      {/* SIGNATURE */}
-      <section className="relative z-10 px-6 pb-32 pt-8">
-        <motion.div
-          variants={reveal}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="mx-auto flex max-w-3xl flex-col items-center gap-5 text-center"
-        >
-          <span className="h-px w-16 bg-bone/20" />
-          <h3 className="font-serif tracking-[0.32em] text-bone [font-size:clamp(1.75rem,3.5vw,2.5rem)]">
-            ENKINDLE
-          </h3>
-          <p className="font-serif italic text-mist/70 [font-size:clamp(1rem,2vw,1.2rem)]">
-            A Daily Return to Yourself.
-          </p>
-          <span className="mt-2 h-px w-16 bg-bone/20" />
-        </motion.div>
       </section>
 
       <AnimatePresence>
