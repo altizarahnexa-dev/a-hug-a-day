@@ -585,11 +585,9 @@ export default function GelWaxArtistry() {
               viewport={{ once: true }}
               className="mt-8 font-sans text-[15px] leading-[1.85] text-mist/75"
             >
-              A rich blend inspired by the warmth of your favorite coffeehouse. Coffee Latte
-              combines the bold aroma of freshly roasted coffee, the smooth elegance of fine
-              leather, and the indulgent sweetness of dark chocolate. Hand-poured with artistic
-              precision, this luxurious candle transforms every corner into a warm, sophisticated
-              retreat.
+              A rich blend of roasted coffee, refined leather, and dark chocolate,
+              hand-poured into an elegant candle that fills your space with warmth,
+              comfort, and quiet luxury.
             </motion.p>
             <motion.p
               variants={reveal}
@@ -599,8 +597,8 @@ export default function GelWaxArtistry() {
               viewport={{ once: true }}
               className="mt-5 font-serif italic text-mist/60"
             >
-              Crafted with premium Bees Wax and Crystal Gel Wax, it delivers a clean,
-              long-lasting burn while showcasing Enkindle's signature gel wax artistry.
+              Crafted with premium Bees Wax and Crystal Gel Wax for a clean, long-lasting
+              burn and Enkindle's signature artistic finish.
             </motion.p>
 
             <motion.div
