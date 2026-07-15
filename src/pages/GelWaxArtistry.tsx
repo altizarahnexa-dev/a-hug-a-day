@@ -247,7 +247,7 @@ function ProductModal({
                 </p>
               </div>
               <div className="mt-5 flex justify-center pb-2">
-                <MagneticButton
+                <MagneticButton className="gap-2"
                   variant="primary"
                   onClick={() => openWhatsApp()}
                 ><WhatsAppIcon /><span>Experience Luxury Fragrance</span></MagneticButton>
@@ -613,7 +613,7 @@ export default function GelWaxArtistry() {
               viewport={{ once: true }}
               className="mt-8"
             >
-              <MagneticButton
+              <MagneticButton className="gap-2"
                 variant="primary"
                 onClick={() => openWhatsApp()}
               ><WhatsAppIcon /><span>Experience Luxury Fragrance</span></MagneticButton>
@@ -691,7 +691,7 @@ export default function GelWaxArtistry() {
               viewport={{ once: true }}
               className="mt-8"
             >
-              <MagneticButton
+              <MagneticButton className="gap-2"
                 variant="primary"
                 onClick={() => openWhatsApp()}
               ><WhatsAppIcon /><span>Experience Luxury Fragrance</span></MagneticButton>
@@ -810,7 +810,7 @@ export default function GelWaxArtistry() {
             className="mt-12 flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-6"
           >
             <Link to="/collection">
-              <MagneticButton variant="primary">Shop Collection</MagneticButton>
+              <MagneticButton className="gap-2" variant="primary">Shop Collection</MagneticButton>
             </Link>
             <Link to="/know_us">
               <MagneticButton variant="ghost">Know ENKINDLE</MagneticButton>
