@@ -300,6 +300,7 @@ function ProductModal({
 }
 
 export default function GelWaxArtistry() {
+  const [activeProduct, setActiveProduct] = useState<null | "coffee" | "lavender">(null);
   const heroRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress: heroProgress } = useScroll({
     target: heroRef,
