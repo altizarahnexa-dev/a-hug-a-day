@@ -330,6 +330,15 @@ export default function Product() {
                 {productDescription}
               </p>
 
+              {detail?.descriptionExtra?.map((para) => (
+                <p
+                  key={para.slice(0, 24)}
+                  className="mt-5 max-w-[38ch] font-sans text-mist/80 leading-[1.75] text-[16px] md:max-w-[560px] md:text-[17px] md:leading-[1.8]"
+                >
+                  {para}
+                </p>
+              ))}
+
               {/* Scent Journey */}
               <div className="mt-12">
                 <p className="font-sans text-[10px] uppercase tracking-sanctuary text-ignite">
