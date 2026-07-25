@@ -493,7 +493,7 @@ export const productDetails: Record<string, ProductDetail> = {
       "Whether you're unwinding after a long day, entertaining guests, or embracing a quiet evening alone, this candle turns ordinary moments into unforgettable rituals.",
       "Because true luxury isn't loud—it's deeply felt.",
     ],
-    images: [imperialVelvetAsset.url],
+    images: [imperialVelvetImage],
     features: [
       { top: "220 ML", label: "Luxury Vessel" },
       { top: "Perfume", label: "Fragrance Blend" },
