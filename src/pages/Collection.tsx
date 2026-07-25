@@ -28,6 +28,7 @@ import lavenderLatteCandle from "@/assets/lavender-latte-candle.png";
 import coffeeLatteCandle from "@/assets/coffee-latte-candle.png";
 import fishbowlCandle from "@/assets/fishbowl-candle.png";
 import roseRoundCandle from "@/assets/rose-round-candle.jpg";
+import matchaLatteCandle from "@/assets/matcha-latte-candle.png";
 
 const sortTabs = ["Newest", "Most Loved", "Morning", "Evening", "Limited Edition"] as const;
 
@@ -51,6 +52,15 @@ type Ritual = {
 };
 
 const rituals: Ritual[] = [
+  {
+    id: "matcha-latte-candle",
+    name: "Matcha Latte Candle",
+    tagline: "Artisan Dessert Candle",
+    image: matchaLatteCandle,
+    calm: 5,
+    focus: 4,
+    warmth: 3,
+  },
   {
     id: "rose-round-candle",
     name: "Rose Round Candle",

@@ -4,6 +4,7 @@ import lavenderLatteImage from "@/assets/lavender-latte-candle.png";
 import coffeeLatteImage from "@/assets/coffee-latte-candle.png";
 import fishbowlImage from "@/assets/fishbowl-candle.png";
 import roseRoundImage from "@/assets/rose-round-candle.jpg";
+import matchaLatteImage from "@/assets/matcha-latte-candle.png";
 
 export type ProductDetail = {
   slug: string;
@@ -411,5 +412,70 @@ export const productDetails: Record<string, ProductDetail> = {
       "Experience the elegance of the Enkindle Rose Round Candle, a handcrafted 220 ML luxury floral candle featuring a sculpted rose design, premium fragrance, and timeless décor for romantic evenings and meaningful gifting.",
     seoKeywords:
       "Rose Round Candle, Rose Candle Bangladesh, Luxury Floral Candle, Handcrafted Candle Bangladesh, Decorative Rose Candle, Premium Scented Candle, Romantic Candle Gift, Luxury Home Décor Candle, Glass Candle Bangladesh, Floral Artisan Candle, Enkindle Rose Round Candle, Luxury Gift Bangladesh, Romantic Home Fragrance, Premium Floral Candle",
+  },
+  "matcha-latte-candle": {
+    slug: "matcha-latte-candle",
+    name: "Enkindle Matcha Latte Candle",
+    tagline: "Artisan Dessert Candle | 220 ML",
+    category: "Artisan Dessert Collection",
+    priceBDT: 750,
+    fragrance: "Matcha Green Tea · Steamed Milk · Creamy Vanilla",
+    description: "Peace often begins with the simplest rituals.",
+    descriptionExtra: [
+      "A warm cup in your hands. A quiet corner. A moment that belongs only to you.",
+      "Inspired by the calming essence of a freshly prepared matcha latte, the Enkindle Matcha Latte Candle transforms everyday spaces into peaceful sanctuaries. Handcrafted with premium wax and artistic detailing, it blends modern elegance with soothing ambience, creating an experience that feels both refreshing and comforting.",
+      "Whether you're reading, journaling, working, or simply slowing down after a long day, Matcha Latte fills your surroundings with quiet warmth and mindful comfort.",
+      "Because the most beautiful rituals are the ones that help you return to yourself.",
+    ],
+    images: [matchaLatteImage],
+    features: [
+      { top: "220 ML", label: "Glass Vessel" },
+      { top: "Handcrafted", label: "Dessert Candle" },
+      { top: "Artisan", label: "Dessert Collection" },
+      { top: "Hand-Poured", label: "in Bangladesh" },
+    ],
+    scentJourney: [
+      { label: "Top Note", notes: "Fresh Matcha, Green Tea Leaf" },
+      { label: "Heart Note", notes: "Steamed Milk, Soft Jasmine" },
+      { label: "Base Note", notes: "Creamy Vanilla, Light Sugar" },
+      { label: "Emotion", notes: "Calm, Clarity, Comfort" },
+      { label: "Memory", notes: "A slow morning cup, quiet daylight" },
+    ],
+    highlights: [
+      "Premium 220 ML artisan candle",
+      "Inspired by the calming essence of matcha latte",
+      "Handcrafted dessert-style design",
+      "Elegant glass vessel with artistic detailing",
+      "Creates a fresh, peaceful atmosphere",
+      "Long, clean burn",
+      "Perfect for modern home décor",
+      "A thoughtful luxury gift for every occasion",
+    ],
+    fragranceMood:
+      "A fresh, creamy, and soothing atmosphere inspired by the quiet comfort of a perfectly crafted matcha latte.",
+    specs: [
+      { label: "Brand", value: "Enkindle" },
+      { label: "Product", value: "Matcha Latte Candle" },
+      { label: "Capacity", value: "220 ML" },
+      { label: "Collection", value: "Artisan Dessert Collection" },
+      { label: "Container", value: "Premium Glass Vessel" },
+      { label: "Handcrafted", value: "Yes" },
+      { label: "Price", value: "৳750" },
+    ],
+    perfectFor: [
+      "Morning rituals",
+      "Reading corners",
+      "Workspaces",
+      "Coffee & tea lovers",
+      "Bedroom décor",
+      "Living room styling",
+      "Housewarming gifts",
+      "Everyday self-care rituals",
+    ],
+    seoTitle: "Enkindle Matcha Latte Candle | Handcrafted Artisan Candle | 220 ML",
+    seoDescription:
+      "Experience the calming elegance of the Enkindle Matcha Latte Candle. A handcrafted 220 ML artisan candle inspired by the soothing comfort of matcha, designed for mindful rituals, premium home décor, and thoughtful gifting.",
+    seoKeywords:
+      "Matcha Latte Candle, Matcha Candle Bangladesh, Matcha Scented Candle, Dessert Candle Bangladesh, Handmade Candle Bangladesh, Artisan Candle, Luxury Candle Bangladesh, Green Tea Candle, Premium Home Fragrance, Enkindle Matcha Latte Candle, Decorative Candle, Glass Candle, Self Care Candle, Luxury Gift Candle",
   },
 };

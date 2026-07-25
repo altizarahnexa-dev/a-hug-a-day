@@ -13,8 +13,15 @@ import lavenderLatteCandle from "@/assets/lavender-latte-candle.png";
 import coffeeLatteCandle from "@/assets/coffee-latte-candle.png";
 import fishbowlCandle from "@/assets/fishbowl-candle.png";
 import roseRoundCandle from "@/assets/rose-round-candle.jpg";
+import matchaLatteCandle from "@/assets/matcha-latte-candle.png";
 
 const catalog = [
+  {
+    id: "matcha-latte-candle",
+    name: "Enkindle Matcha Latte Candle",
+    tag: "Matcha · Steamed Milk · Dessert Candle",
+    image: matchaLatteCandle,
+  },
   {
     id: "rose-round-candle",
     name: "Enkindle Rose Round Candle",
