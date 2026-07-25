@@ -49,7 +49,6 @@ type Ritual = {
 
 const rituals: Ritual[] = [
   {
-  {
     id: "lavender-latte-candle",
     name: "Lavender Latte",
     tagline: "Handcrafted Dessert Candle",
