@@ -326,7 +326,65 @@ export default function Product() {
 
               <p className="mt-12 font-serif font-medium text-bone leading-none text-[34px] md:mt-6 md:font-normal md:text-[1.75rem]">{priceLabel}</p>
 
-              <p className="mt-6 max-w-[38ch] font-sans text-mist leading-[1.75] text-[17px] md:mt-5 md:max-w-[560px] md:text-[18px] md:leading-[1.8]">
+              {/* Add to Ritual */}
+              <div className="mt-10 md:mt-8">
+                <p className="font-sans text-[10px] uppercase tracking-sanctuary text-mist/70">
+                  Add to Ritual
+                </p>
+                <div className="mt-5 flex w-full min-w-0 max-w-full flex-row items-stretch gap-2.5 md:mt-4 md:gap-3">
+                  <div className="flex h-12 w-[112px] shrink-0 items-center justify-between rounded-full border border-bone/15 bg-ink/40 px-1 backdrop-blur-md md:h-auto md:min-h-[52px] md:w-auto md:gap-6 md:px-5 md:py-3">
+                    <button
+                      aria-label="Decrease quantity"
+                      onClick={() => setQty((q) => Math.max(1, q - 1))}
+                      className="flex h-10 w-10 items-center justify-center rounded-full text-mist/80 transition-colors hover:text-ignite md:h-8 md:w-8"
+                    >
+                      <Minus className="h-4 w-4" />
+                    </button>
+                    <span className="font-serif text-lg text-bone tabular-nums">{qty}</span>
+                    <button
+                      aria-label="Increase quantity"
+                      onClick={() => setQty((q) => q + 1)}
+                      className="flex h-10 w-10 items-center justify-center rounded-full text-mist/80 transition-colors hover:text-ignite md:h-8 md:w-8"
+                    >
+                      <Plus className="h-4 w-4" />
+                    </button>
+                  </div>
+                  <button
+                    onClick={() => addToBag(false)}
+                    disabled={addState !== "idle"}
+                    aria-live="polite"
+                    className="group/add relative inline-flex h-[52px] min-w-0 flex-1 items-center justify-center gap-2 overflow-hidden whitespace-nowrap rounded-full bg-morocco px-4 font-sans text-[13px] uppercase tracking-wider text-bone transition-all duration-500 hover:bg-ignite hover:shadow-[0_0_32px_rgba(229,56,52,0.55)] disabled:cursor-default disabled:hover:bg-morocco disabled:hover:shadow-none md:h-auto md:min-h-[52px] md:gap-3 md:px-8 md:text-[13px]"
+                  >
+                    <AnimatePresence mode="wait" initial={false}>
+                      {addState === "adding" ? (
+                        <motion.span key="a" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.25 }} className="inline-flex items-center gap-2">
+                          <Loader2 className="h-4 w-4 animate-spin" strokeWidth={1.8} /> Adding…
+                        </motion.span>
+                      ) : addState === "added" ? (
+                        <motion.span key="d" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.25 }} className="inline-flex items-center gap-2">
+                          <Check className="h-4 w-4" strokeWidth={2.2} /> Added
+                        </motion.span>
+                      ) : (
+                        <motion.span key="i" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.25 }} className="inline-flex items-center gap-2">
+                          Add to Ritual
+                          <ArrowRight className="h-4 w-4 shrink-0 transition-transform duration-500 group-hover/add:translate-x-1" />
+                        </motion.span>
+                      )}
+                    </AnimatePresence>
+                  </button>
+                </div>
+                <div className="mt-6 text-center md:mt-4 md:text-left">
+                  <Link
+                    to="/collection"
+                    className="inline-flex min-h-[44px] items-center justify-center font-sans text-[12px] uppercase tracking-wider text-mist/70 underline-offset-4 hover:text-ignite hover:underline md:text-[11px]"
+                  >
+                    Explore other moods
+                  </Link>
+                </div>
+              </div>
+
+              {/* Product Description */}
+              <p className="mt-12 max-w-[38ch] font-sans text-mist leading-[1.75] text-[17px] md:mt-10 md:max-w-[560px] md:text-[18px] md:leading-[1.8]">
                 {productDescription}
               </p>
 
@@ -338,6 +396,7 @@ export default function Product() {
                   {para}
                 </p>
               ))}
+
 
               {/* Scent Journey */}
               <div className="mt-12">
@@ -404,62 +463,6 @@ export default function Product() {
               </div>
 
 
-              {/* Add to Ritual */}
-              <div className="mt-14 md:mt-12">
-                <p className="font-sans text-[10px] uppercase tracking-sanctuary text-mist/70">
-                  Add to Ritual
-                </p>
-                <div className="mt-5 flex w-full min-w-0 max-w-full flex-row items-stretch gap-2.5 md:mt-4 md:gap-3">
-                  <div className="flex h-12 w-[112px] shrink-0 items-center justify-between rounded-full border border-bone/15 bg-ink/40 px-1 backdrop-blur-md md:h-auto md:min-h-[52px] md:w-auto md:gap-6 md:px-5 md:py-3">
-                    <button
-                      aria-label="Decrease quantity"
-                      onClick={() => setQty((q) => Math.max(1, q - 1))}
-                      className="flex h-10 w-10 items-center justify-center rounded-full text-mist/80 transition-colors hover:text-ignite md:h-8 md:w-8"
-                    >
-                      <Minus className="h-4 w-4" />
-                    </button>
-                    <span className="font-serif text-lg text-bone tabular-nums">{qty}</span>
-                    <button
-                      aria-label="Increase quantity"
-                      onClick={() => setQty((q) => q + 1)}
-                      className="flex h-10 w-10 items-center justify-center rounded-full text-mist/80 transition-colors hover:text-ignite md:h-8 md:w-8"
-                    >
-                      <Plus className="h-4 w-4" />
-                    </button>
-                  </div>
-                  <button
-                    onClick={() => addToBag(false)}
-                    disabled={addState !== "idle"}
-                    aria-live="polite"
-                    className="group/add relative inline-flex h-[52px] min-w-0 flex-1 items-center justify-center gap-2 overflow-hidden whitespace-nowrap rounded-full bg-morocco px-4 font-sans text-[13px] uppercase tracking-wider text-bone transition-all duration-500 hover:bg-ignite hover:shadow-[0_0_32px_rgba(229,56,52,0.55)] disabled:cursor-default disabled:hover:bg-morocco disabled:hover:shadow-none md:h-auto md:min-h-[52px] md:gap-3 md:px-8 md:text-[13px]"
-                  >
-                    <AnimatePresence mode="wait" initial={false}>
-                      {addState === "adding" ? (
-                        <motion.span key="a" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.25 }} className="inline-flex items-center gap-2">
-                          <Loader2 className="h-4 w-4 animate-spin" strokeWidth={1.8} /> Adding…
-                        </motion.span>
-                      ) : addState === "added" ? (
-                        <motion.span key="d" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.25 }} className="inline-flex items-center gap-2">
-                          <Check className="h-4 w-4" strokeWidth={2.2} /> Added
-                        </motion.span>
-                      ) : (
-                        <motion.span key="i" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.25 }} className="inline-flex items-center gap-2">
-                          Add to Ritual
-                          <ArrowRight className="h-4 w-4 shrink-0 transition-transform duration-500 group-hover/add:translate-x-1" />
-                        </motion.span>
-                      )}
-                    </AnimatePresence>
-                  </button>
-                </div>
-                <div className="mt-6 text-center md:mt-4 md:text-left">
-                  <Link
-                    to="/collection"
-                    className="inline-flex min-h-[44px] items-center justify-center font-sans text-[12px] uppercase tracking-wider text-mist/70 underline-offset-4 hover:text-ignite hover:underline md:text-[11px]"
-                  >
-                    Explore other moods
-                  </Link>
-                </div>
-              </div>
             </div>
           </div>
         </Container>
