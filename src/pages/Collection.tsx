@@ -29,6 +29,7 @@ import coffeeLatteCandle from "@/assets/coffee-latte-candle.png";
 import fishbowlCandle from "@/assets/fishbowl-candle.png";
 import roseRoundCandle from "@/assets/rose-round-candle.jpg";
 import matchaLatteCandle from "@/assets/matcha-latte-candle.png";
+import imperialVelvetCandle from "@/assets/imperial-velvet-candle.png";
 
 const sortTabs = ["Newest", "Most Loved", "Morning", "Evening", "Limited Edition"] as const;
 
@@ -52,6 +53,15 @@ type Ritual = {
 };
 
 const rituals: Ritual[] = [
+  {
+    id: "imperial-velvet-candle",
+    name: "Imperial Velvet Candle",
+    tagline: "Luxury Perfume Candle",
+    image: imperialVelvetCandle,
+    calm: 4,
+    focus: 4,
+    warmth: 5,
+  },
   {
     id: "matcha-latte-candle",
     name: "Matcha Latte Candle",

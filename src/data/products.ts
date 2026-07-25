@@ -5,6 +5,7 @@ import coffeeLatteImage from "@/assets/coffee-latte-candle.png";
 import fishbowlImage from "@/assets/fishbowl-candle.png";
 import roseRoundImage from "@/assets/rose-round-candle.jpg";
 import matchaLatteImage from "@/assets/matcha-latte-candle.png";
+import imperialVelvetImage from "@/assets/imperial-velvet-candle.png";
 
 export type ProductDetail = {
   slug: string;
@@ -477,5 +478,70 @@ export const productDetails: Record<string, ProductDetail> = {
       "Experience the calming elegance of the Enkindle Matcha Latte Candle. A handcrafted 220 ML artisan candle inspired by the soothing comfort of matcha, designed for mindful rituals, premium home décor, and thoughtful gifting.",
     seoKeywords:
       "Matcha Latte Candle, Matcha Candle Bangladesh, Matcha Scented Candle, Dessert Candle Bangladesh, Handmade Candle Bangladesh, Artisan Candle, Luxury Candle Bangladesh, Green Tea Candle, Premium Home Fragrance, Enkindle Matcha Latte Candle, Decorative Candle, Glass Candle, Self Care Candle, Luxury Gift Candle",
+  },
+  "imperial-velvet-candle": {
+    slug: "imperial-velvet-candle",
+    name: "Enkindle Imperial Velvet Candle",
+    tagline: "Luxury Perfume Candle | 220 ML",
+    category: "Signature Luxury Collection",
+    priceBDT: 2000,
+    fragrance: "Velvet Musk · Warm Amber · Soft Spice",
+    description: "Luxury is often felt before it's seen.",
+    descriptionExtra: [
+      "The Enkindle Imperial Velvet Candle is crafted for evenings that deserve elegance, warmth, and quiet indulgence. Inspired by the richness of velvet and the timeless beauty of refined interiors, this handcrafted candle transforms your space into a sanctuary of sophistication.",
+      "Housed in a premium glass vessel and infused with an exquisite perfume blend, Imperial Velvet fills your room with a rich, lingering fragrance while its gentle flame creates an atmosphere of comfort and stillness.",
+      "Whether you're unwinding after a long day, entertaining guests, or embracing a quiet evening alone, this candle turns ordinary moments into unforgettable rituals.",
+      "Because true luxury isn't loud—it's deeply felt.",
+    ],
+    images: [imperialVelvetImage],
+    features: [
+      { top: "220 ML", label: "Luxury Vessel" },
+      { top: "Perfume", label: "Fragrance Blend" },
+      { top: "Premium", label: "Glass Vessel" },
+      { top: "Hand-Poured", label: "in Bangladesh" },
+    ],
+    scentJourney: [
+      { label: "Top Note", notes: "Soft Spice, Bergamot" },
+      { label: "Heart Note", notes: "Velvet Musk, Warm Amber" },
+      { label: "Base Note", notes: "Sandalwood, Vanilla Resin" },
+      { label: "Emotion", notes: "Elegance, Comfort, Sophistication" },
+      { label: "Memory", notes: "Velvet drapes, candlelit evenings, quiet luxury" },
+    ],
+    highlights: [
+      "Premium 220 ML luxury perfume candle",
+      "Rich, long-lasting signature fragrance",
+      "Elegant handcrafted design",
+      "Creates a warm, sophisticated atmosphere",
+      "Premium glass vessel with timeless aesthetics",
+      "Clean, even burn",
+      "Perfect for luxury home décor",
+      "An exceptional gift for every special occasion",
+    ],
+    fragranceMood:
+      "A rich, velvety fragrance that wraps your surroundings in warmth, elegance, and timeless sophistication.",
+    specs: [
+      { label: "Brand", value: "Enkindle" },
+      { label: "Product", value: "Imperial Velvet Candle" },
+      { label: "Capacity", value: "220 ML" },
+      { label: "Collection", value: "Signature Luxury Collection" },
+      { label: "Container", value: "Premium Glass Vessel" },
+      { label: "Handcrafted", value: "Yes" },
+      { label: "Price", value: "৳2,000" },
+    ],
+    perfectFor: [
+      "Evening rituals",
+      "Luxury living spaces",
+      "Bedroom ambience",
+      "Fine dining settings",
+      "Hotel-inspired interiors",
+      "Housewarming gifts",
+      "Anniversary gifts",
+      "Premium self-care moments",
+    ],
+    seoTitle: "Enkindle Imperial Velvet Candle | Luxury Perfume Candle | 220 ML",
+    seoDescription:
+      "Experience timeless elegance with the Enkindle Imperial Velvet Candle. A handcrafted 220 ML luxury perfume candle designed to create a rich, sophisticated atmosphere with long-lasting fragrance and premium craftsmanship.",
+    seoKeywords:
+      "Imperial Velvet Candle, Luxury Perfume Candle Bangladesh, Premium Scented Candle, Luxury Candle Bangladesh, Handcrafted Candle Bangladesh, Home Fragrance Candle, Decorative Candle, Premium Glass Candle, Luxury Home Décor Candle, Enkindle Imperial Velvet, Signature Candle, Long Lasting Fragrance Candle, Luxury Gift Candle, Premium Artisan Candle",
   },
 };

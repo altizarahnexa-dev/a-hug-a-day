@@ -14,8 +14,15 @@ import coffeeLatteCandle from "@/assets/coffee-latte-candle.png";
 import fishbowlCandle from "@/assets/fishbowl-candle.png";
 import roseRoundCandle from "@/assets/rose-round-candle.jpg";
 import matchaLatteCandle from "@/assets/matcha-latte-candle.png";
+import imperialVelvetCandle from "@/assets/imperial-velvet-candle.png";
 
 const catalog = [
+  {
+    id: "imperial-velvet-candle",
+    name: "Enkindle Imperial Velvet Candle",
+    tag: "Velvet Musk · Luxury · 220 ML",
+    image: imperialVelvetCandle,
+  },
   {
     id: "matcha-latte-candle",
     name: "Enkindle Matcha Latte Candle",
