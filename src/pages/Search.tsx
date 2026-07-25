@@ -10,8 +10,15 @@ import candleSleep from "@/assets/candle-sleep.jpg";
 import mosquitoCandle from "@/assets/mosquito-candle.png";
 import sleepBlissCandle from "@/assets/sleep-bliss-candle.png";
 import lavenderLatteCandle from "@/assets/lavender-latte-candle.png";
+import coffeeLatteCandle from "@/assets/coffee-latte-candle.png";
 
 const catalog = [
+  {
+    id: "coffee-latte-candle",
+    name: "Enkindle Coffee Latte",
+    tag: "Espresso · Steamed Milk · Dessert Candle",
+    image: coffeeLatteCandle,
+  },
   {
     id: "lavender-latte-candle",
     name: "Enkindle Lavender Latte",
