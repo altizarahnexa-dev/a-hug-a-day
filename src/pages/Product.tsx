@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Helmet } from "react-helmet-async";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useCart } from "@/context/CartContext";
@@ -153,6 +154,19 @@ export default function Product() {
 
   return (
     <>
+      {detail && (
+        <Helmet>
+          <title>{detail.seoTitle ?? `${detail.name} | Enkindle`}</title>
+          {detail.seoDescription && <meta name="description" content={detail.seoDescription} />}
+          {detail.seoKeywords && <meta name="keywords" content={detail.seoKeywords} />}
+          <meta property="og:title" content={detail.seoTitle ?? detail.name} />
+          {detail.seoDescription && <meta property="og:description" content={detail.seoDescription} />}
+          <meta property="og:type" content="product" />
+          <meta name="twitter:card" content="summary_large_image" />
+          <link rel="canonical" href={`/product/${detail.slug}`} />
+        </Helmet>
+      )}
+
       {/* HERO / PRODUCT SECTION */}
       <section className="relative max-w-full overflow-x-hidden bg-ink pt-28 md:pt-32">
         <Container className="!px-0 md:!px-10 lg:!px-16">
@@ -471,8 +485,19 @@ export default function Product() {
               {para}
             </p>
           ))}
+          {detail?.fragranceMood && (
+            <div className="mt-8">
+              <p className="font-sans text-[10px] uppercase tracking-sanctuary text-ignite">
+                Fragrance Mood
+              </p>
+              <p className="mt-3 font-sans text-mist/80 leading-[1.75] text-[16px] md:text-[17px] md:leading-[1.8]">
+                {detail.fragranceMood}
+              </p>
+            </div>
+          )}
         </Container>
       </section>
+
 
 
       {/* WHY YOU'LL LOVE IT / SPECIFICATIONS / PERFECT FOR */}
