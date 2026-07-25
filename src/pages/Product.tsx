@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { useCart } from "@/context/CartContext";
 import { useBagFeedback } from "@/components/feedback/BagFeedback";
 import { Check, Loader2 } from "lucide-react";
@@ -26,6 +26,7 @@ import {
   HeartHandshake,
 } from "lucide-react";
 import { Container } from "@/components/ui/Container";
+import { productDetails } from "@/data/products";
 import candleHero from "@/assets/hero-match.jpg";
 import candleJournal from "@/assets/journal-candle.jpg";
 import candleTestimonial from "@/assets/testimonial-candle.jpg";
@@ -39,6 +40,8 @@ const features = [
   { icon: Feather, top: "Cotton", label: "Wick" },
   { icon: Hand, top: "Hand-Poured", label: "in Bangladesh" },
 ];
+
+const journeyIcons = [Sparkles, HeartHandshake, Flame, Cloud, BookOpen];
 
 const scentJourney = [
   { icon: Sparkles, label: "Top Note", notes: "Bergamot, Black Pepper, Cardamom" },
