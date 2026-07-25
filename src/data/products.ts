@@ -3,6 +3,7 @@ import sleepBlissImage from "@/assets/sleep-bliss-candle.png";
 import lavenderLatteImage from "@/assets/lavender-latte-candle.png";
 import coffeeLatteImage from "@/assets/coffee-latte-candle.png";
 import fishbowlImage from "@/assets/fishbowl-candle.png";
+import roseRoundImage from "@/assets/rose-round-candle.jpg";
 
 export type ProductDetail = {
   slug: string;
