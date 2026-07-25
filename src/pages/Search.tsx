@@ -7,8 +7,15 @@ import candleHero from "@/assets/hero-match.jpg";
 import candleJournal from "@/assets/journal-candle.jpg";
 import candleTestimonial from "@/assets/testimonial-candle.jpg";
 import candleSleep from "@/assets/candle-sleep.jpg";
+import mosquitoCandle from "@/assets/gel-wax/875c71f8.png";
 
 const catalog = [
+  {
+    id: "mosquito-repellent-perfume-candle",
+    name: "Enkindle Mosquito Repellent Perfume Candle",
+    tag: "Citronella · Lemongrass · Luxury Candles",
+    image: mosquitoCandle,
+  },
   { id: "noir", name: "Noir Cuir", tag: "Leather · Smoke", image: candleHero },
   { id: "oud", name: "Oud Silence", tag: "Oud · Amber", image: candleTestimonial },
   { id: "rose", name: "Rose Noir", tag: "Rose · Vetiver", image: candleJournal },

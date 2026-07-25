@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { useCart } from "@/context/CartContext";
 import { useBagFeedback } from "@/components/feedback/BagFeedback";
 import { Check, Loader2 } from "lucide-react";
@@ -26,6 +26,7 @@ import {
   HeartHandshake,
 } from "lucide-react";
 import { Container } from "@/components/ui/Container";
+import { productDetails } from "@/data/products";
 import candleHero from "@/assets/hero-match.jpg";
 import candleJournal from "@/assets/journal-candle.jpg";
 import candleTestimonial from "@/assets/testimonial-candle.jpg";
@@ -39,6 +40,8 @@ const features = [
   { icon: Feather, top: "Cotton", label: "Wick" },
   { icon: Hand, top: "Hand-Poured", label: "in Bangladesh" },
 ];
+
+const journeyIcons = [Sparkles, HeartHandshake, Flame, Cloud, BookOpen];
 
 const scentJourney = [
   { icon: Sparkles, label: "Top Note", notes: "Bergamot, Black Pepper, Cardamom" },
@@ -99,6 +102,26 @@ function FlameRating({ value }: { value: number }) {
 }
 
 export default function Product() {
+  const { slug } = useParams();
+  const detail = slug ? productDetails[slug] : undefined;
+
+  const productId = detail?.slug ?? "noir";
+  const productName = detail?.name ?? "Noir Cuir";
+  const productTagline = detail?.tagline ?? "For the Bold Return";
+  const productFragrance = detail?.fragrance ?? "Leather · Smoke · Amber";
+  const productPrice = detail?.priceBDT ?? 2800;
+  const productDescription =
+    detail?.description ??
+    "Leather, smoke, and the memory of a library at midnight. Noir Cuir doesn't enter a room — it claims it. For evenings when you need to feel anchored.";
+  const gallery = detail?.images?.length ? detail.images : thumbs;
+  const featureList = detail?.features
+    ? detail.features.map((f, i) => ({ ...f, icon: features[i]?.icon ?? Clock }))
+    : features;
+  const journey = detail?.scentJourney
+    ? detail.scentJourney.map((s, i) => ({ ...s, icon: journeyIcons[i] ?? Sparkles }))
+    : scentJourney;
+  const priceLabel = `BDT ${productPrice.toLocaleString("en-US")}`;
+
   const [activeThumb, setActiveThumb] = useState(0);
   const [qty, setQty] = useState(1);
   const [reviewIdx, setReviewIdx] = useState(0);
@@ -111,14 +134,14 @@ export default function Product() {
     setAddState("adding");
     window.setTimeout(() => {
       add({
-        id: "noir",
-        name: "Noir Cuir",
-        fragrance: "Leather · Smoke · Amber",
-        priceBDT: 2800,
-        image: candleHero,
+        id: productId,
+        name: productName,
+        fragrance: productFragrance,
+        priceBDT: productPrice,
+        image: gallery[0],
         qty,
       });
-      notify({ productName: "Noir Cuir" });
+      notify({ productName });
       setAddState("added");
       if (goToBag) {
         window.setTimeout(() => nav("/bag"), 500);
@@ -147,7 +170,7 @@ export default function Product() {
               <div className="w-full min-w-0 max-w-full md:flex md:items-start md:gap-4">
                 {/* Vertical thumbnail rail — desktop only */}
                 <div className="hidden md:flex flex-col gap-3 shrink-0">
-                  {thumbs.map((src, i) => (
+                  {gallery.map((src, i) => (
                     <button
                       key={i}
                       onClick={() => setActiveThumb(i)}
@@ -176,8 +199,8 @@ export default function Product() {
                       initial={{ opacity: 0, scale: 1.02 }}
                       animate={{ opacity: 1, scale: 1 }}
                       transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-                      src={thumbs[activeThumb]}
-                      alt="Noir Cuir candle"
+                      src={gallery[activeThumb] ?? gallery[0]}
+                      alt={`${productName} candle`}
                       className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1500ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
                     />
                     <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_35%,rgba(229,56,52,0.18),transparent_60%)]" />
@@ -205,7 +228,7 @@ export default function Product() {
 
               {/* Mobile horizontal thumbnails */}
               <div className="mt-5 flex w-full min-w-0 max-w-full gap-3 overflow-x-auto px-6 pb-1 scrollbar-none md:hidden">
-                {thumbs.map((src, i) => (
+                {gallery.map((src, i) => (
                   <button
                     key={i}
                     onClick={() => setActiveThumb(i)}
@@ -226,7 +249,7 @@ export default function Product() {
               <div className="mt-6 hidden md:block">
                 <div className="rounded-2xl border border-bone/10 bg-cosmos/30 p-6">
                   <div className="grid grid-cols-4 gap-4">
-                    {features.map(({ icon: Icon, top, label }) => (
+                    {featureList.map(({ icon: Icon, top, label }) => (
                       <div key={label} className="flex flex-col items-center text-center">
                         <span className="flex h-12 w-12 items-center justify-center rounded-full border border-ignite/40 bg-ink/60">
                           <Icon className="h-5 w-5 text-ignite" strokeWidth={1.4} />
@@ -256,7 +279,7 @@ export default function Product() {
                   <Crumb className="h-3 w-3 text-mist/40" />
                   <Link to="/collection" className="hover:text-bone transition-colors">Collection</Link>
                   <Crumb className="h-3 w-3 text-mist/40" />
-                  <span className="text-bone">Noir Cuir</span>
+                  <span className="text-bone">{productName}</span>
                 </nav>
                 <button
                   aria-label="Save to wishlist"
@@ -268,19 +291,19 @@ export default function Product() {
 
               {/* Title */}
               <h1 className="mt-6 font-serif text-bone leading-[1.05] text-balance [font-size:clamp(2.125rem,9vw,4.5rem)] md:leading-[1.02]">
-                Noir Cuir
+                {productName}
               </h1>
 
               <div className="mt-4 flex flex-wrap items-center gap-3">
                 <span className="inline-flex items-center rounded-full bg-morocco/90 px-4 py-2 font-sans text-[11px] uppercase tracking-wider text-bone">
-                  For the Bold Return
+                  {productTagline}
                 </span>
               </div>
 
               {/* Features — mobile: horizontal snap strip. Desktop uses top bar. */}
               <div className="mt-10 w-full min-w-0 max-w-full md:hidden">
                 <div className="grid w-full min-w-0 max-w-full grid-cols-2 gap-3">
-                  {features.map(({ icon: Icon, top, label }) => (
+                  {featureList.map(({ icon: Icon, top, label }) => (
                     <div
                       key={label}
                       className="flex h-[96px] min-w-0 max-w-full flex-col items-center justify-center gap-2 rounded-2xl border border-bone/10 bg-ink/50 px-3 text-center backdrop-blur-md"
@@ -301,10 +324,10 @@ export default function Product() {
                 </div>
               </div>
 
-              <p className="mt-12 font-serif font-medium text-bone leading-none text-[34px] md:mt-6 md:font-normal md:text-[1.75rem]">BDT 2,800</p>
+              <p className="mt-12 font-serif font-medium text-bone leading-none text-[34px] md:mt-6 md:font-normal md:text-[1.75rem]">{priceLabel}</p>
 
               <p className="mt-6 max-w-[38ch] font-sans text-mist leading-[1.75] text-[17px] md:mt-5 md:max-w-[560px] md:text-[18px] md:leading-[1.8]">
-                Leather, smoke, and the memory of a library at midnight. Noir Cuir doesn't enter a room — it claims it. For evenings when you need to feel anchored.
+                {productDescription}
               </p>
 
               {/* Scent Journey */}
@@ -316,7 +339,7 @@ export default function Product() {
                 {/* Mobile — vertical */}
                 <ul className="relative mt-7 space-y-7 md:hidden">
                   <span className="absolute left-[22px] top-3 bottom-3 w-px bg-gradient-to-b from-ignite/60 via-ignite/25 to-transparent" />
-                  {scentJourney.map(({ icon: Icon, label, notes }, i) => (
+                  {journey.map(({ icon: Icon, label, notes }, i) => (
                     <motion.li
                       key={label}
                       initial={{ opacity: 0, x: -8 }}
@@ -351,7 +374,7 @@ export default function Product() {
                   </div>
 
                   <ul className="relative grid grid-cols-5 gap-4">
-                    {scentJourney.map(({ icon: Icon, label, notes }, i) => (
+                    {journey.map(({ icon: Icon, label, notes }, i) => (
                       <motion.li
                         key={label}
                         initial={{ opacity: 0, y: 10 }}
@@ -587,8 +610,8 @@ export default function Product() {
       <div className="fixed inset-x-0 bottom-0 z-40 w-full max-w-full overflow-hidden border-t border-bone/10 bg-ink/95 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur-md md:hidden">
         <div className="flex w-full min-w-0 max-w-full items-center gap-3">
           <div className="flex min-w-0 flex-col leading-tight">
-            <span className="font-sans text-[10px] uppercase tracking-wider text-mist/60">Noir Cuir</span>
-            <span className="mt-0.5 font-serif text-[22px] font-medium text-bone leading-none">BDT 2,800</span>
+            <span className="font-sans text-[10px] uppercase tracking-wider text-mist/60">{productName}</span>
+            <span className="mt-0.5 font-serif text-[22px] font-medium text-bone leading-none">{priceLabel}</span>
           </div>
           <button
             onClick={() => addToBag(true)}
