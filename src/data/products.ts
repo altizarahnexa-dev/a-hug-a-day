@@ -1,5 +1,6 @@
 import mosquitoImage from "@/assets/mosquito-candle.png";
 import sleepBlissImage from "@/assets/sleep-bliss-candle.png";
+import lavenderLatteImage from "@/assets/lavender-latte-candle.png";
 
 export type ProductDetail = {
   slug: string;
