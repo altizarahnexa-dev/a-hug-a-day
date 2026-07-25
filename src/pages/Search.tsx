@@ -11,8 +11,15 @@ import mosquitoCandle from "@/assets/mosquito-candle.png";
 import sleepBlissCandle from "@/assets/sleep-bliss-candle.png";
 import lavenderLatteCandle from "@/assets/lavender-latte-candle.png";
 import coffeeLatteCandle from "@/assets/coffee-latte-candle.png";
+import fishbowlCandle from "@/assets/fishbowl-candle.png";
 
 const catalog = [
+  {
+    id: "fishbowl-candle",
+    name: "Enkindle Fishbowl Candle",
+    tag: "Floral · Artisan · 220 ML",
+    image: fishbowlCandle,
+  },
   {
     id: "coffee-latte-candle",
     name: "Enkindle Coffee Latte",
