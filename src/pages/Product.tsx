@@ -290,7 +290,7 @@ export default function Product() {
               </div>
 
               {/* Title */}
-              <h1 className="mt-6 font-serif text-bone leading-[1.15] text-justify [text-wrap:balance] [font-size:clamp(1.625rem,6vw,3rem)] md:leading-[1.1]">
+              <h1 className="mt-6 max-w-[22ch] font-serif text-bone tracking-[-0.01em] leading-[1.12] text-left text-pretty [text-wrap:balance] [font-size:clamp(1.75rem,5.2vw,2.75rem)] md:leading-[1.08]">
                 {productName}
               </h1>
 
