@@ -51,6 +51,15 @@ type Ritual = {
 
 const rituals: Ritual[] = [
   {
+    id: "fishbowl-candle",
+    name: "Fishbowl Candle",
+    tagline: "Luxury Floral Artisan Candle",
+    image: fishbowlCandle,
+    calm: 5,
+    focus: 3,
+    warmth: 4,
+  },
+  {
     id: "coffee-latte-candle",
     name: "Coffee Latte",
     tagline: "Handcrafted Coffee-Inspired Candle",
