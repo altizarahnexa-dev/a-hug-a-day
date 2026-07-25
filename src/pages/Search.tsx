@@ -9,8 +9,15 @@ import candleTestimonial from "@/assets/testimonial-candle.jpg";
 import candleSleep from "@/assets/candle-sleep.jpg";
 import mosquitoCandle from "@/assets/mosquito-candle.png";
 import sleepBlissCandle from "@/assets/sleep-bliss-candle.png";
+import lavenderLatteCandle from "@/assets/lavender-latte-candle.png";
 
 const catalog = [
+  {
+    id: "lavender-latte-candle",
+    name: "Enkindle Lavender Latte",
+    tag: "Lavender · Creamy Vanilla · Dessert Candle",
+    image: lavenderLatteCandle,
+  },
   {
     id: "sleep-bliss-perfume-candle",
     name: "Enkindle Sleep Bliss Perfume Candle",
