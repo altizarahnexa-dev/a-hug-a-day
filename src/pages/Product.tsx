@@ -465,6 +465,85 @@ export default function Product() {
         </Container>
       </section>
 
+      {/* WHY YOU'LL LOVE IT / SPECIFICATIONS / PERFECT FOR */}
+      {(detail?.highlights || detail?.specs || detail?.perfectFor) && (
+        <section className="bg-ink pt-4 pb-4 md:pt-10">
+          <Container>
+            <div className="grid gap-5 md:grid-cols-2">
+              {detail?.highlights && (
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-80px" }}
+                  transition={{ duration: 0.7 }}
+                  className="rounded-2xl border border-bone/10 bg-gradient-to-b from-cosmos/30 to-ink/60 p-7"
+                >
+                  <p className="font-sans text-[10px] uppercase tracking-sanctuary text-ignite">
+                    Why You'll Love It
+                  </p>
+                  <ul className="mt-6 space-y-4">
+                    {detail.highlights.map((h) => (
+                      <li key={h} className="flex items-start gap-3">
+                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-ignite" strokeWidth={2} />
+                        <span className="font-sans text-[15px] text-mist/85 leading-[1.6]">{h}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </motion.div>
+              )}
+
+              {detail?.specs && (
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-80px" }}
+                  transition={{ duration: 0.7, delay: 0.1 }}
+                  className="rounded-2xl border border-bone/10 bg-gradient-to-b from-cosmos/30 to-ink/60 p-7"
+                >
+                  <p className="font-sans text-[10px] uppercase tracking-sanctuary text-ignite">
+                    Product Specifications
+                  </p>
+                  <dl className="mt-6 divide-y divide-bone/10">
+                    {detail.specs.map((s) => (
+                      <div key={s.label} className="flex flex-wrap items-baseline justify-between gap-3 py-3.5">
+                        <dt className="font-sans text-[11px] uppercase tracking-wider text-mist/60">
+                          {s.label}
+                        </dt>
+                        <dd className="min-w-0 font-serif text-[17px] text-bone md:text-right">{s.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </motion.div>
+              )}
+            </div>
+
+            {detail?.perfectFor && (
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-80px" }}
+                transition={{ duration: 0.7, delay: 0.15 }}
+                className="mt-5 rounded-2xl border border-bone/10 bg-gradient-to-b from-cosmos/30 to-ink/60 p-7"
+              >
+                <p className="font-sans text-[10px] uppercase tracking-sanctuary text-ignite">
+                  Perfect For
+                </p>
+                <div className="mt-6 flex flex-wrap gap-2.5">
+                  {detail.perfectFor.map((p) => (
+                    <span
+                      key={p}
+                      className="rounded-full border border-bone/15 bg-ink/40 px-4 py-2 font-sans text-[12px] uppercase tracking-wider text-bone/90 backdrop-blur-md"
+                    >
+                      {p}
+                    </span>
+                  ))}
+                </div>
+              </motion.div>
+            )}
+          </Container>
+        </section>
+      )}
+
       {/* REVIEWS */}
       <section className="bg-ink py-20 md:py-28">
         <Container>
