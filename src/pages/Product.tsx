@@ -457,6 +457,24 @@ export default function Product() {
         </Container>
       </section>
 
+      {/* PRODUCT DESCRIPTION — full width */}
+      <section className="bg-ink pt-12 md:pt-16">
+        <Container>
+          <p className="font-sans text-mist leading-[1.75] text-[17px] md:text-[18px] md:leading-[1.8]">
+            {productDescription}
+          </p>
+          {detail?.descriptionExtra?.map((para) => (
+            <p
+              key={para.slice(0, 24)}
+              className="mt-5 font-sans text-mist/80 leading-[1.75] text-[16px] md:text-[17px] md:leading-[1.8]"
+            >
+              {para}
+            </p>
+          ))}
+        </Container>
+      </section>
+
+
       {/* WHY YOU'LL LOVE IT / SPECIFICATIONS / PERFECT FOR */}
       {(detail?.highlights || detail?.specs || detail?.perfectFor) && (
         <section className="bg-ink pt-4 pb-4 md:pt-10">
