@@ -290,7 +290,7 @@ export default function Product() {
               </div>
 
               {/* Title */}
-              <h1 className="mt-6 font-serif text-bone leading-[1.05] text-balance [font-size:clamp(2.125rem,9vw,4.5rem)] md:leading-[1.02]">
+              <h1 className="mt-6 font-serif text-bone leading-[1.15] text-justify [text-wrap:balance] [font-size:clamp(1.625rem,6vw,3rem)] md:leading-[1.1]">
                 {productName}
               </h1>
 
@@ -324,7 +324,7 @@ export default function Product() {
                 </div>
               </div>
 
-              <p className="mt-12 font-serif font-medium text-bone leading-none text-[34px] md:mt-6 md:font-normal md:text-[1.75rem]">{priceLabel}</p>
+              <p className="mt-12 font-serif font-medium text-bone leading-none text-[42px] md:mt-6 md:text-[2.5rem]">{priceLabel}</p>
 
               {/* Add to Ritual */}
               <div className="mt-10 md:mt-8">
