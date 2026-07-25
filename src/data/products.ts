@@ -1,4 +1,4 @@
-import mosquitoImage from "@/assets/gel-wax/875c71f8.png";
+import mosquitoImage from "@/assets/mosquito-candle.png";
 
 export type ProductDetail = {
   slug: string;
@@ -27,7 +27,6 @@ export const productDetails: Record<string, ProductDetail> = {
     fragrance: "Citronella · Lemongrass · Cedar",
     description:
       "A quiet defence, softly perfumed. Citronella and lemongrass keep the evening yours while cedar and clove settle the room into warmth. Light it on the balcony, by an open window, or anywhere the night drifts in.",
-    // Placeholder photography — swap for the final product image when available.
     images: [mosquitoImage],
     features: [
       { top: "40+", label: "Hrs Burn" },
