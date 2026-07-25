@@ -26,6 +26,7 @@ import mosquitoCandle from "@/assets/mosquito-candle.png";
 import sleepBlissCandle from "@/assets/sleep-bliss-candle.png";
 import lavenderLatteCandle from "@/assets/lavender-latte-candle.png";
 import coffeeLatteCandle from "@/assets/coffee-latte-candle.png";
+import fishbowlCandle from "@/assets/fishbowl-candle.png";
 
 const sortTabs = ["Newest", "Most Loved", "Morning", "Evening", "Limited Edition"] as const;
 
