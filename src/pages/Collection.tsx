@@ -25,6 +25,7 @@ import candleHero from "@/assets/hero-match.jpg";
 import mosquitoCandle from "@/assets/mosquito-candle.png";
 import sleepBlissCandle from "@/assets/sleep-bliss-candle.png";
 import lavenderLatteCandle from "@/assets/lavender-latte-candle.png";
+import coffeeLatteCandle from "@/assets/coffee-latte-candle.png";
 
 const sortTabs = ["Newest", "Most Loved", "Morning", "Evening", "Limited Edition"] as const;
 
@@ -48,6 +49,15 @@ type Ritual = {
 };
 
 const rituals: Ritual[] = [
+  {
+    id: "coffee-latte-candle",
+    name: "Coffee Latte",
+    tagline: "Handcrafted Coffee-Inspired Candle",
+    image: coffeeLatteCandle,
+    calm: 4,
+    focus: 5,
+    warmth: 5,
+  },
   {
     id: "lavender-latte-candle",
     name: "Lavender Latte",

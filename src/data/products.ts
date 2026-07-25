@@ -1,6 +1,7 @@
 import mosquitoImage from "@/assets/mosquito-candle.png";
 import sleepBlissImage from "@/assets/sleep-bliss-candle.png";
 import lavenderLatteImage from "@/assets/lavender-latte-candle.png";
+import coffeeLatteImage from "@/assets/coffee-latte-candle.png";
 
 export type ProductDetail = {
   slug: string;
@@ -214,5 +215,69 @@ export const productDetails: Record<string, ProductDetail> = {
       "Discover the handcrafted Enkindle Lavender Latte Candle, a luxury dessert-inspired candle designed to create a calm, cozy atmosphere with elegant artisan craftsmanship. Perfect for gifting, décor, and everyday rituals.",
     seoKeywords:
       "Lavender Latte Candle, Dessert Candle Bangladesh, Handmade Candle Bangladesh, Decorative Candle, Coffee Candle, Lavender Candle, Artisan Candle, Luxury Candle Bangladesh, Glass Mug Candle, Aesthetic Candle, Enkindle Lavender Latte, Premium Gift Candle, Home Décor Candle, Luxury Home Fragrance",
+  },
+  "coffee-latte-candle": {
+    slug: "coffee-latte-candle",
+    name: "Enkindle Coffee Latte",
+    tagline: "220 ML Handcrafted Coffee-Inspired Perfume Candle",
+    category: "Artisan Dessert Candle",
+    priceBDT: 750,
+    fragrance: "Espresso · Steamed Milk · Vanilla Cream",
+    description: "There's something timeless about the aroma of freshly brewed coffee.",
+    descriptionExtra: [
+      "It slows the pace of the day, softens the atmosphere, and turns ordinary moments into comforting rituals.",
+      "Enkindle Coffee Latte captures that feeling in a handcrafted candle inspired by the warmth of your favorite café. With rich coffee-inspired notes and creamy visual artistry, it creates an inviting ambience perfect for slow mornings, focused afternoons, and peaceful evenings.",
+      "Whether placed on your work desk, coffee corner, or bedside table, Coffee Latte transforms your space into a sanctuary of comfort and quiet luxury.",
+      "Because sometimes, the richest moments begin with a little warmth.",
+    ],
+    images: [coffeeLatteImage],
+    features: [
+      { top: "220 ML", label: "Glass Jar" },
+      { top: "Handcrafted", label: "Artisan Wax" },
+      { top: "Café", label: "Inspired Notes" },
+      { top: "Hand-Poured", label: "in Bangladesh" },
+    ],
+    scentJourney: [
+      { label: "Top Note", notes: "Freshly Ground Espresso" },
+      { label: "Heart Note", notes: "Steamed Milk, Cocoa" },
+      { label: "Base Note", notes: "Vanilla Cream, Soft Caramel" },
+      { label: "Emotion", notes: "Warmth, Focus, Comfort" },
+      { label: "Memory", notes: "A quiet café, first cup of the morning" },
+    ],
+    highlights: [
+      "Handcrafted coffee-inspired candle",
+      "Rich café-inspired fragrance",
+      "Beautiful artisan wax design",
+      "Creates a warm and cozy atmosphere",
+      "Premium fragrance blend",
+      "Perfect for home décor and everyday rituals",
+      "Long, clean burn",
+      "An elegant gift for coffee lovers",
+    ],
+    fragranceMood:
+      "A comforting blend inspired by freshly brewed coffee and creamy latte notes, designed to create a warm, relaxing, café-like atmosphere.",
+    specs: [
+      { label: "Brand", value: "Enkindle" },
+      { label: "Product", value: "Coffee Latte Candle" },
+      { label: "Collection", value: "Artisan Dessert Candle" },
+      { label: "Container", value: "Premium Glass Jar" },
+      { label: "Handcrafted", value: "Yes" },
+      { label: "Price", value: "৳750" },
+    ],
+    perfectFor: [
+      "Coffee lovers",
+      "Reading corners",
+      "Home office desks",
+      "Cozy mornings",
+      "Café-inspired interiors",
+      "Living room décor",
+      "Housewarming gifts",
+      "Everyday self-care rituals",
+    ],
+    seoTitle: "Enkindle Coffee Latte Candle | Luxury Handcrafted Coffee Candle",
+    seoDescription:
+      "Experience the comforting aroma of the Enkindle Coffee Latte Candle. A handcrafted luxury candle inspired by freshly brewed coffee, designed to create a warm, cozy atmosphere for everyday rituals and thoughtful gifting.",
+    seoKeywords:
+      "Coffee Latte Candle, Coffee Candle Bangladesh, Coffee Scented Candle, Handmade Candle Bangladesh, Dessert Candle, Luxury Candle Bangladesh, Artisan Candle, Home Fragrance Candle, Coffee Lover Gift, Decorative Candle, Premium Coffee Candle, Enkindle Coffee Latte, Café Inspired Candle, Luxury Home Décor Candle",
   },
 };
