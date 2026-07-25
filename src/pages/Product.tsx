@@ -324,7 +324,7 @@ export default function Product() {
                 </div>
               </div>
 
-              <p className="mt-12 font-serif font-medium text-bone leading-none text-[34px] md:mt-6 md:font-normal md:text-[1.75rem]">{priceLabel}</p>
+              <p className="mt-12 font-serif font-medium text-bone leading-none text-[42px] md:mt-6 md:text-[2.5rem]">{priceLabel}</p>
 
               {/* Add to Ritual */}
               <div className="mt-10 md:mt-8">
