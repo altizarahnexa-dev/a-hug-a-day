@@ -1,4 +1,5 @@
 import mosquitoImage from "@/assets/mosquito-candle.png";
+import sleepBlissImage from "@/assets/sleep-bliss-candle.png";
 
 export type ProductDetail = {
   slug: string;
@@ -15,6 +16,10 @@ export type ProductDetail = {
   highlights?: string[];
   specs?: { label: string; value: string }[];
   perfectFor?: string[];
+  fragranceMood?: string;
+  seoTitle?: string;
+  seoDescription?: string;
+  seoKeywords?: string;
 };
 
 /**
