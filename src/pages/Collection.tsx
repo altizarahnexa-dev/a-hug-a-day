@@ -22,7 +22,7 @@ import candleSleep from "@/assets/candle-sleep.jpg";
 import candleJournal from "@/assets/journal-candle.jpg";
 import candleTestimonial from "@/assets/testimonial-candle.jpg";
 import candleHero from "@/assets/hero-match.jpg";
-import mosquitoCandle from "@/assets/gel-wax/875c71f8.png";
+import mosquitoCandle from "@/assets/mosquito-candle.png";
 
 const sortTabs = ["Newest", "Most Loved", "Morning", "Evening", "Limited Edition"] as const;
 

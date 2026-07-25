@@ -7,7 +7,7 @@ import candleHero from "@/assets/hero-match.jpg";
 import candleJournal from "@/assets/journal-candle.jpg";
 import candleTestimonial from "@/assets/testimonial-candle.jpg";
 import candleSleep from "@/assets/candle-sleep.jpg";
-import mosquitoCandle from "@/assets/gel-wax/875c71f8.png";
+import mosquitoCandle from "@/assets/mosquito-candle.png";
 
 const catalog = [
   {
