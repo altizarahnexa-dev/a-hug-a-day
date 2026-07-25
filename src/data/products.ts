@@ -151,4 +151,68 @@ export const productDetails: Record<string, ProductDetail> = {
     seoKeywords:
       "Sleep Bliss Candle, Sleep Candle Bangladesh, Relaxation Candle, Wooden Wick Candle Bangladesh, Luxury Perfume Candle, Bedroom Candle, Self Care Candle, Bedtime Candle, Premium Scented Candle Bangladesh, Enkindle Sleep Bliss, Luxury Home Fragrance, Candle for Relaxation, Luxury Gift Candle",
   },
+  "lavender-latte-candle": {
+    slug: "lavender-latte-candle",
+    name: "Enkindle Lavender Latte",
+    tagline: "220 ml Handcrafted Dessert Candle",
+    category: "Artisan Dessert Candle",
+    priceBDT: 750,
+    fragrance: "Lavender · Creamy Vanilla · Warm Milk",
+    description: "Comfort isn't always a place.",
+    descriptionExtra: [
+      "Sometimes, it's a quiet cup. A slow evening. A moment that asks nothing from you.",
+      "Enkindle Lavender Latte is inspired by the gentle comfort of a handcrafted lavender latte—soft florals, creamy warmth, and peaceful stillness captured in candle form. Every detail is designed to transform ordinary evenings into comforting rituals where your space feels calmer, warmer, and entirely your own.",
+      "Handcrafted with premium wax and presented in an elegant glass mug, Lavender Latte brings together fragrance, artistry, and atmosphere in one unforgettable experience.",
+      "Light it when your day deserves a softer ending.",
+    ],
+    images: [lavenderLatteImage],
+    features: [
+      { top: "220 ML", label: "Glass Mug" },
+      { top: "Handcrafted", label: "Dessert Candle" },
+      { top: "Floral", label: "Decorative Finish" },
+      { top: "Hand-Poured", label: "in Bangladesh" },
+    ],
+    scentJourney: [
+      { label: "Top Note", notes: "Lavender, Soft Bergamot" },
+      { label: "Heart Note", notes: "Steamed Milk, Delicate Florals" },
+      { label: "Base Note", notes: "Creamy Vanilla, Soft Sugar" },
+      { label: "Emotion", notes: "Comfort, Calm, Stillness" },
+      { label: "Memory", notes: "A quiet café, a slow afternoon cup" },
+    ],
+    highlights: [
+      "Handcrafted dessert-inspired candle",
+      "Elegant glass mug design",
+      "Creates a calm and comforting atmosphere",
+      "Beautiful decorative floral finish",
+      "Premium fragrance blend",
+      "Perfect for cozy evenings and self-care rituals",
+      "A unique luxury gift",
+      "Crafted for both décor and ambience",
+    ],
+    fragranceMood:
+      "A delicate lavender-inspired atmosphere wrapped in creamy warmth, designed for slow mornings, peaceful afternoons, and quiet evenings.",
+    specs: [
+      { label: "Brand", value: "Enkindle" },
+      { label: "Product", value: "Lavender Latte Candle" },
+      { label: "Collection", value: "Artisan Dessert Candle" },
+      { label: "Container", value: "Premium Glass Mug" },
+      { label: "Handcrafted", value: "Yes" },
+      { label: "Price", value: "৳750" },
+    ],
+    perfectFor: [
+      "Coffee corners",
+      "Reading rituals",
+      "Work desk styling",
+      "Bedroom décor",
+      "Cozy cafés",
+      "Housewarming gifts",
+      "Self-care evenings",
+      "Luxury gifting",
+    ],
+    seoTitle: "Enkindle Lavender Latte Candle | Handcrafted Luxury Dessert Candle",
+    seoDescription:
+      "Discover the handcrafted Enkindle Lavender Latte Candle, a luxury dessert-inspired candle designed to create a calm, cozy atmosphere with elegant artisan craftsmanship. Perfect for gifting, décor, and everyday rituals.",
+    seoKeywords:
+      "Lavender Latte Candle, Dessert Candle Bangladesh, Handmade Candle Bangladesh, Decorative Candle, Coffee Candle, Lavender Candle, Artisan Candle, Luxury Candle Bangladesh, Glass Mug Candle, Aesthetic Candle, Enkindle Lavender Latte, Premium Gift Candle, Home Décor Candle, Luxury Home Fragrance",
+  },
 };
