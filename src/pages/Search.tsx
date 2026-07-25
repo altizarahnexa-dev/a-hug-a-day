@@ -18,6 +18,12 @@ import imperialVelvetCandle from "@/assets/imperial-velvet-candle.png.asset.json
 
 const catalog = [
   {
+    id: "imperial-velvet-candle",
+    name: "Enkindle Imperial Velvet Candle",
+    tag: "Velvet Musk · Luxury · 220 ML",
+    image: imperialVelvetCandle.url,
+  },
+  {
     id: "matcha-latte-candle",
     name: "Enkindle Matcha Latte Candle",
     tag: "Matcha · Steamed Milk · Dessert Candle",
