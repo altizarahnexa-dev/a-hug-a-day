@@ -383,19 +383,8 @@ export default function Product() {
                 </div>
               </div>
 
-              {/* Product Description */}
-              <p className="mt-12 max-w-[38ch] font-sans text-mist leading-[1.75] text-[17px] md:mt-10 md:max-w-[560px] md:text-[18px] md:leading-[1.8]">
-                {productDescription}
-              </p>
 
-              {detail?.descriptionExtra?.map((para) => (
-                <p
-                  key={para.slice(0, 24)}
-                  className="mt-5 max-w-[38ch] font-sans text-mist/80 leading-[1.75] text-[16px] md:max-w-[560px] md:text-[17px] md:leading-[1.8]"
-                >
-                  {para}
-                </p>
-              ))}
+
 
 
               {/* Scent Journey */}
