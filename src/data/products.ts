@@ -5,6 +5,7 @@ import coffeeLatteImage from "@/assets/coffee-latte-candle.png";
 import fishbowlImage from "@/assets/fishbowl-candle.png";
 import roseRoundImage from "@/assets/rose-round-candle.jpg";
 import matchaLatteImage from "@/assets/matcha-latte-candle.png";
+import imperialVelvetAsset from "@/assets/imperial-velvet-candle.png.asset.json";
 
 export type ProductDetail = {
   slug: string;
