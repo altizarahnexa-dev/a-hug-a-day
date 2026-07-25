@@ -485,8 +485,19 @@ export default function Product() {
               {para}
             </p>
           ))}
+          {detail?.fragranceMood && (
+            <div className="mt-8">
+              <p className="font-sans text-[10px] uppercase tracking-sanctuary text-ignite">
+                Fragrance Mood
+              </p>
+              <p className="mt-3 font-sans text-mist/80 leading-[1.75] text-[16px] md:text-[17px] md:leading-[1.8]">
+                {detail.fragranceMood}
+              </p>
+            </div>
+          )}
         </Container>
       </section>
+
 
 
       {/* WHY YOU'LL LOVE IT / SPECIFICATIONS / PERFECT FOR */}
