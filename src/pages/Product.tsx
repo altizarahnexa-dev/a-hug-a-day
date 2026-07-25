@@ -102,6 +102,26 @@ function FlameRating({ value }: { value: number }) {
 }
 
 export default function Product() {
+  const { slug } = useParams();
+  const detail = slug ? productDetails[slug] : undefined;
+
+  const productId = detail?.slug ?? "noir";
+  const productName = detail?.name ?? "Noir Cuir";
+  const productTagline = detail?.tagline ?? "For the Bold Return";
+  const productFragrance = detail?.fragrance ?? "Leather · Smoke · Amber";
+  const productPrice = detail?.priceBDT ?? 2800;
+  const productDescription =
+    detail?.description ??
+    "Leather, smoke, and the memory of a library at midnight. Noir Cuir doesn't enter a room — it claims it. For evenings when you need to feel anchored.";
+  const gallery = detail?.images?.length ? detail.images : thumbs;
+  const featureList = detail?.features
+    ? detail.features.map((f, i) => ({ ...f, icon: features[i]?.icon ?? Clock }))
+    : features;
+  const journey = detail?.scentJourney
+    ? detail.scentJourney.map((s, i) => ({ ...s, icon: journeyIcons[i] ?? Sparkles }))
+    : scentJourney;
+  const priceLabel = `BDT ${productPrice.toLocaleString("en-US")}`;
+
   const [activeThumb, setActiveThumb] = useState(0);
   const [qty, setQty] = useState(1);
   const [reviewIdx, setReviewIdx] = useState(0);
@@ -114,14 +134,14 @@ export default function Product() {
     setAddState("adding");
     window.setTimeout(() => {
       add({
-        id: "noir",
-        name: "Noir Cuir",
-        fragrance: "Leather · Smoke · Amber",
-        priceBDT: 2800,
-        image: candleHero,
+        id: productId,
+        name: productName,
+        fragrance: productFragrance,
+        priceBDT: productPrice,
+        image: gallery[0],
         qty,
       });
-      notify({ productName: "Noir Cuir" });
+      notify({ productName });
       setAddState("added");
       if (goToBag) {
         window.setTimeout(() => nav("/bag"), 500);
