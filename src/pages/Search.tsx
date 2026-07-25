@@ -12,8 +12,15 @@ import sleepBlissCandle from "@/assets/sleep-bliss-candle.png";
 import lavenderLatteCandle from "@/assets/lavender-latte-candle.png";
 import coffeeLatteCandle from "@/assets/coffee-latte-candle.png";
 import fishbowlCandle from "@/assets/fishbowl-candle.png";
+import roseRoundCandle from "@/assets/rose-round-candle.jpg";
 
 const catalog = [
+  {
+    id: "rose-round-candle",
+    name: "Enkindle Rose Round Candle",
+    tag: "Rose · Artisan · 220 ML",
+    image: roseRoundCandle,
+  },
   {
     id: "fishbowl-candle",
     name: "Enkindle Fishbowl Candle",
