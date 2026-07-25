@@ -23,6 +23,7 @@ import candleJournal from "@/assets/journal-candle.jpg";
 import candleTestimonial from "@/assets/testimonial-candle.jpg";
 import candleHero from "@/assets/hero-match.jpg";
 import mosquitoCandle from "@/assets/mosquito-candle.png";
+import sleepBlissCandle from "@/assets/sleep-bliss-candle.png";
 
 const sortTabs = ["Newest", "Most Loved", "Morning", "Evening", "Limited Edition"] as const;
 
@@ -46,6 +47,15 @@ type Ritual = {
 };
 
 const rituals: Ritual[] = [
+  {
+    id: "sleep-bliss-perfume-candle",
+    name: "Sleep Bliss Perfume Candle",
+    tagline: "For the Quiet Return",
+    image: sleepBlissCandle,
+    calm: 5,
+    focus: 2,
+    warmth: 4,
+  },
   {
     id: "mosquito-repellent-perfume-candle",
     name: "Mosquito Repellent Perfume Candle",

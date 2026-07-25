@@ -8,8 +8,15 @@ import candleJournal from "@/assets/journal-candle.jpg";
 import candleTestimonial from "@/assets/testimonial-candle.jpg";
 import candleSleep from "@/assets/candle-sleep.jpg";
 import mosquitoCandle from "@/assets/mosquito-candle.png";
+import sleepBlissCandle from "@/assets/sleep-bliss-candle.png";
 
 const catalog = [
+  {
+    id: "sleep-bliss-perfume-candle",
+    name: "Enkindle Sleep Bliss Perfume Candle",
+    tag: "Lavender · Soft Musk · Luxury Candles",
+    image: sleepBlissCandle,
+  },
   {
     id: "mosquito-repellent-perfume-candle",
     name: "Enkindle Mosquito Repellent Perfume Candle",
