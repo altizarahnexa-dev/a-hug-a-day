@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import { Container } from "@/components/ui/Container";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 
@@ -25,7 +26,9 @@ export default function FinalCTA() {
           transition={{ duration: 0.8, delay: 0.2 }}
           className="mt-6 flex justify-center"
         >
-          <MagneticButton variant="primary">Enter the Sanctuary</MagneticButton>
+          <Link to="/collection">
+            <MagneticButton variant="primary">Enter Your Sanctuary</MagneticButton>
+          </Link>
         </motion.div>
       </Container>
     </section>
