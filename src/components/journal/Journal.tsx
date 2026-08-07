@@ -1,6 +1,8 @@
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 import { Container } from "@/components/ui/Container";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 import journalImg from "@/assets/journal-candle.jpg";
 import thumbImg from "@/assets/testimonial-candle.jpg";
 
@@ -38,12 +40,20 @@ export default function Journal() {
           {/* Right: heading + row of 3 cards */}
           <div className="flex flex-col justify-between gap-5">
             <div>
-              <p className="font-serif text-xl md:text-2xl uppercase tracking-wide text-bone">
-                From the Journal
+              <Eyebrow>From the Journal</Eyebrow>
+              <p className="mt-4 font-serif text-xl md:text-2xl text-bone">
+                Stories for slower living.
               </p>
               <p className="mt-2 text-sm text-mist/70 max-w-md">
-                Read stories from our world of rituals, notes, and quiet thoughts.
+                Thoughts on fragrance, rituals, craftsmanship, and intentional living.
               </p>
+              <Link
+                to="/journal"
+                className="mt-4 inline-flex items-center gap-2 font-sans text-[10px] uppercase tracking-sanctuary text-ignite"
+              >
+                Read Journal
+                <ArrowRight className="h-3 w-3" />
+              </Link>
             </div>
 
             <ul className="grid gap-3 grid-cols-3">
