@@ -64,8 +64,11 @@ export default function Newsletter() {
               transition={{ duration: 0.9 }}
               className="text-center font-serif text-2xl md:text-3xl uppercase tracking-wide text-bone"
             >
-              Receive Quiet Once a Week.
+              Receive quiet once a week.
             </motion.h2>
+            <p className="mx-auto mt-3 max-w-md text-center text-sm text-mist/70">
+              Join our newsletter for rituals, stories, and new collections.
+            </p>
 
             <form
               onSubmit={onSubmit}
@@ -89,7 +92,7 @@ export default function Newsletter() {
                 className="shrink-0 rounded-full bg-morocco px-6 py-2.5 font-sans text-[10px] uppercase tracking-sanctuary text-bone hover:bg-ignite transition-colors"
                 style={{ minWidth: 180 }}
               >
-                {sent ? "Silence sent" : "Send Me Silence"}
+                {sent ? "Silence sent" : "Sign Me Up"}
               </button>
             </form>
           </div>

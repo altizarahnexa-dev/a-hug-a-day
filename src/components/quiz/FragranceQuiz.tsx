@@ -12,15 +12,15 @@ type Option = {
 };
 
 const options: Option[] = [
-  { id: "calm", label: "Calm & Stillness", icon: Flower2, candle: { name: "Sleep Bliss", blurb: "A soft blend for deep rest and quiet dreams." } },
-  { id: "focus", label: "Deep Focus", icon: Sun, candle: { name: "Clear Mind", blurb: "Cedarwood and vetiver for a room that listens." } },
-  { id: "romance", label: "Romantic Intimacy", icon: Heart, candle: { name: "Slow Ember", blurb: "Rose, oud and low light — evenings undone." } },
-  { id: "sleep", label: "Deep Sleep", icon: Moon, candle: { name: "Hush", blurb: "Lavender and chamomile for the last hour of the day." } },
-  { id: "morning", label: "Slow Morning", icon: Sunrise, candle: { name: "First Light", blurb: "Bergamot and cotton for a softer opening." } },
+  { id: "sleep-bliss", label: "Sleep Bliss", icon: Moon, candle: { name: "Sleep Bliss", blurb: "A soft lavender blend created for deep, uninterrupted rest." } },
+  { id: "focus", label: "Deep Focus", icon: Sun, candle: { name: "Deep Focus", blurb: "Clear your thoughts and stay present with every task." } },
+  { id: "romance", label: "Romantic Serenity", icon: Heart, candle: { name: "Romantic Serenity", blurb: "Create an atmosphere of warmth and intimacy." } },
+  { id: "good-mood", label: "Good Mood", icon: Flower2, candle: { name: "Good Mood", blurb: "Bright citrus and florals for lighter everyday moments." } },
+  { id: "morning", label: "Slow Morning", icon: Sunrise, candle: { name: "Slow Morning", blurb: "Begin the day gently with calm energy." } },
 ];
 
 export default function FragranceQuiz() {
-  const [selected, setSelected] = useState<string>("calm");
+  const [selected, setSelected] = useState<string>("sleep-bliss");
   const active = options.find((o) => o.id === selected) ?? options[0];
 
   return (
