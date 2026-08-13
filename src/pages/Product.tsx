@@ -525,7 +525,7 @@ export default function Product() {
               </div>
             </div>
 
-            <div className="grid gap-x-12 gap-y-8 md:grid-cols-2">
+            <div className="grid gap-x-12 gap-y-12 md:grid-cols-2">
               {flavorList.map((flavor, index) => (
                 <motion.div
                   key={flavor.id}
