@@ -336,6 +336,7 @@ export default function AdminProductEdit() {
                   ))}
                 </select>
               </Field>
+            </div>
           </div>
 
           <div className="rounded-2xl border border-bone/10 bg-cosmos/20 p-6">
