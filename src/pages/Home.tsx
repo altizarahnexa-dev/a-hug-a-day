@@ -30,16 +30,20 @@ export default function Home() {
       {/* 06 — Featured Collection */}
       <FeaturedCollection />
 
-      {/* Journey + Founder */}
+      {/* Journey */}
       <section className="relative bg-ink py-6 border-t border-bone/10">
         <Container>
-          <div className="grid gap-4 md:grid-cols-2">
-            <div className="rounded-sm border border-bone/10 bg-cosmos/40">
-              <ScentJourney />
-            </div>
-            <div className="rounded-sm border border-bone/10 bg-cosmos/40 overflow-hidden">
-              <FounderStory />
-            </div>
+          <div className="rounded-sm border border-bone/10 bg-cosmos/40">
+            <ScentJourney />
+          </div>
+        </Container>
+      </section>
+
+      {/* Founder Note - Text Only Full Width */}
+      <section className="relative bg-ink py-12 border-t border-bone/10">
+        <Container>
+          <div className="rounded-sm border border-bone/10 bg-cosmos/40 overflow-hidden">
+            <FounderStory />
           </div>
         </Container>
       </section>
