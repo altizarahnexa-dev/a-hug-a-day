@@ -593,9 +593,6 @@ export default function Product() {
                   </div>
                 )}
               </div>
-              </div>
-
-
             </div>
           </div>
         </Container>
@@ -609,20 +606,25 @@ export default function Product() {
               <p className="font-sans text-mist leading-[1.75] text-[17px] md:text-[18px] md:leading-[1.8]">
                 {productDescription}
               </p>
-              {detail?.why_you_love_it && (
+              {detail.show_why_love_it && highlights.length > 0 && (
                 <div className="rounded-3xl border border-bone/10 bg-cosmos/30 p-8">
                   <p className="font-sans text-[10px] uppercase tracking-sanctuary text-ignite mb-4">
                     Why You'll Love It
                   </p>
-                  <p className="font-sans text-mist/80 leading-[1.75] text-[16px]">
-                    {detail.why_you_love_it}
-                  </p>
+                  <ul className="space-y-4">
+                    {highlights.map((h: any) => (
+                      <li key={h.id} className="flex items-start gap-3">
+                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-ignite" strokeWidth={2} />
+                        <span className="font-sans text-[15px] text-mist/85 leading-[1.6]">{h.content}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               )}
             </div>
             
             <div className="space-y-8">
-              {detail?.care_instructions && (
+              {detail.care_instructions && (
                 <div className="rounded-2xl border border-bone/5 bg-ink/40 p-6">
                   <p className="font-sans text-[10px] uppercase tracking-sanctuary text-mist/40 mb-4">
                     Care Instructions
@@ -632,13 +634,13 @@ export default function Product() {
                   </p>
                 </div>
               )}
-              {detail?.usage_instructions && (
+              {detail.ritual_instructions && (
                 <div className="rounded-2xl border border-bone/5 bg-ink/40 p-6">
                   <p className="font-sans text-[10px] uppercase tracking-sanctuary text-mist/40 mb-4">
                     Ritual Guide
                   </p>
                   <p className="font-sans text-[13px] text-mist/60 leading-relaxed">
-                    {detail.usage_instructions}
+                    {detail.ritual_instructions}
                   </p>
                 </div>
               )}
@@ -646,143 +648,116 @@ export default function Product() {
           </div>
         </Container>
       </section>
-      {detail?.fragranceMood && (
-        <section className="bg-ink pb-12">
+
+      {detail.show_editorial_story && detail.editorial_story && (
+        <section className="bg-ink py-16">
           <Container>
-            <div className="mt-8">
-              <p className="font-sans text-[10px] uppercase tracking-sanctuary text-ignite">
-                Fragrance Mood
-              </p>
-              <p className="mt-3 font-sans text-mist/80 leading-[1.75] text-[16px] md:text-[17px] md:leading-[1.8]">
-                {detail.fragranceMood}
+            <div className="max-w-3xl mx-auto text-center">
+              <p className="font-serif italic text-mist/80 text-xl leading-relaxed">
+                {detail.editorial_story}
               </p>
             </div>
           </Container>
         </section>
       )}
 
-
-
-      {/* FLAVOR LIST SECTION */}
-      <section className="bg-ink pb-12 md:pb-20">
-        <Container>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-            className="rounded-3xl border border-bone/10 bg-gradient-to-b from-cosmos/40 to-ink/60 p-8 md:p-12"
-          >
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 border-b border-bone/10 pb-8">
-              <div>
-                <p className="font-sans text-[11px] uppercase tracking-[0.2em] text-ignite mb-3">
-                  The Olfactory Selection
-                </p>
-                <h2 className="font-serif text-bone text-4xl md:text-5xl lg:text-6xl tracking-tight">
-                  𝑭𝒍𝒂𝒗𝒐𝒓 𝑳𝒊𝒔𝒕
-                </h2>
-              </div>
-              <div className="hidden md:block">
-                <Waves className="h-10 w-10 text-mist/20" strokeWidth={1} />
-              </div>
-            </div>
-
-            <div className="grid gap-x-12 gap-y-12 md:grid-cols-2">
-              {flavorList.map((flavor, index) => (
-                <motion.div
-                  key={flavor.id}
-                  initial={{ opacity: 0, x: -10 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
-                  className="group flex items-start gap-6 py-4 border-b border-bone/5 last:border-0"
-                >
-                  <span className="font-sans text-xs text-ignite/60 mt-1.5 shrink-0">
-                    {String(flavor.id).padStart(2, '0')}
-                  </span>
-                  <div className="flex flex-col gap-2">
-                    <h3 className="font-serif text-2xl text-bone group-hover:text-ignite transition-colors duration-500 flex flex-col gap-1">
-                      <span className="text-[10px] uppercase tracking-[0.2em] text-mist/40 font-sans">Niche</span>
-                      {flavor.name}
-                    </h3>
-                    <p className="font-serif text-lg text-mist/70 leading-relaxed italic">
-                      {flavor.notes}
-                    </p>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </motion.div>
-        </Container>
-      </section>
-
-      {/* WHY YOU'LL LOVE IT / SPECIFICATIONS / PERFECT FOR */}
-      {(detail?.highlights || detail?.specs || detail?.perfectFor) && (
-        <section className="bg-ink pt-4 pb-4 md:pt-10">
+      {detail.show_flavor_list && flavorList.length > 0 && (
+        <section className="bg-ink pb-12 md:pb-20">
           <Container>
-            <div className="grid gap-5 md:grid-cols-2">
-              {detail?.highlights && (
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-80px" }}
-                  transition={{ duration: 0.7 }}
-                  className="rounded-2xl border border-bone/10 bg-gradient-to-b from-cosmos/30 to-ink/60 p-7"
-                >
-                  <p className="font-sans text-[10px] uppercase tracking-sanctuary text-ignite">
-                    Why You'll Love It
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7 }}
+              className="rounded-3xl border border-bone/10 bg-gradient-to-b from-cosmos/40 to-ink/60 p-8 md:p-12"
+            >
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 border-b border-bone/10 pb-8">
+                <div>
+                  <p className="font-sans text-[11px] uppercase tracking-[0.2em] text-ignite mb-3">
+                    The Olfactory Selection
                   </p>
-                  <ul className="mt-6 space-y-4">
-                    {detail.highlights?.map((h: string) => (
-                      <li key={h} className="flex items-start gap-3">
-                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-ignite" strokeWidth={2} />
-                        <span className="font-sans text-[15px] text-mist/85 leading-[1.6]">{h}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </motion.div>
-              )}
+                  <h2 className="font-serif text-bone text-4xl md:text-5xl lg:text-6xl tracking-tight">
+                    𝑭𝒍𝒂𝒗𝒐𝒓 𝑳𝒊𝒔𝒕
+                  </h2>
+                </div>
+                <div className="hidden md:block">
+                  <Waves className="h-10 w-10 text-mist/20" strokeWidth={1} />
+                </div>
+              </div>
 
-              {detail?.specs && (
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-80px" }}
-                  transition={{ duration: 0.7, delay: 0.1 }}
-                  className="rounded-2xl border border-bone/10 bg-gradient-to-b from-cosmos/30 to-ink/60 p-7"
-                >
-                  <p className="font-sans text-[10px] uppercase tracking-sanctuary text-ignite">
-                    Product Specifications
-                  </p>
-                  <dl className="mt-6 divide-y divide-bone/10">
-                    {detail.product_specs?.sort((a: any, b: any) => a.sort_order - b.sort_order).map((s: any) => (
-                      <div key={s.label} className="flex flex-wrap items-baseline justify-between gap-3 py-3.5">
-                        <dt className="font-sans text-[11px] uppercase tracking-wider text-mist/60">
-                          {s.label}
-                        </dt>
-                        <dd className="min-w-0 font-serif text-[17px] text-bone md:text-right">{s.value}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                </motion.div>
-              )}
-            </div>
+              <div className="grid gap-x-12 gap-y-12 md:grid-cols-2">
+                {flavorList.map((flavor: any, index: number) => (
+                  <motion.div
+                    key={flavor.id}
+                    initial={{ opacity: 0, x: -10 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.5, delay: index * 0.1 }}
+                    className="group flex items-start gap-6 py-4 border-b border-bone/5 last:border-0"
+                  >
+                    <span className="font-sans text-xs text-ignite/60 mt-1.5 shrink-0">
+                      {flavor.display_number || String(index + 1).padStart(2, '0')}
+                    </span>
+                    <div className="flex flex-col gap-2">
+                      <h3 className="font-serif text-2xl text-bone group-hover:text-ignite transition-colors duration-500 flex flex-col gap-1">
+                        <span className="text-[10px] uppercase tracking-[0.2em] text-mist/40 font-sans">{flavor.category_label || 'Niche'}</span>
+                        {flavor.name}
+                      </h3>
+                      <p className="font-serif text-lg text-mist/70 leading-relaxed italic">
+                        {flavor.notes}
+                      </p>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+            </motion.div>
+          </Container>
+        </section>
+      )}
 
-            {detail?.perfectFor && (
+      {/* SPECIFICATIONS & PERFECT FOR */}
+      <section className="bg-ink pt-4 pb-4 md:pt-10">
+        <Container>
+          <div className="grid gap-5 md:grid-cols-2">
+            {detail.show_specs && detail.product_specs?.length > 0 && (
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-80px" }}
+                transition={{ duration: 0.7 }}
+                className="rounded-2xl border border-bone/10 bg-gradient-to-b from-cosmos/30 to-ink/60 p-7"
+              >
+                <p className="font-sans text-[10px] uppercase tracking-sanctuary text-ignite">
+                  Product Specifications
+                </p>
+                <dl className="mt-6 divide-y divide-bone/10">
+                  {detail.product_specs.sort((a: any, b: any) => a.sort_order - b.sort_order).map((s: any) => (
+                    <div key={s.id} className="flex flex-wrap items-baseline justify-between gap-3 py-3.5">
+                      <dt className="font-sans text-[11px] uppercase tracking-wider text-mist/60">
+                        {s.label}
+                      </dt>
+                      <dd className="min-w-0 font-serif text-[17px] text-bone md:text-right">{s.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </motion.div>
+            )}
+
+            {detail.show_perfect_for && detail.product_perfect_for?.length > 0 && (
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-80px" }}
                 transition={{ duration: 0.7, delay: 0.15 }}
-                className="mt-5 rounded-2xl border border-bone/10 bg-gradient-to-b from-cosmos/30 to-ink/60 p-7"
+                className="rounded-2xl border border-bone/10 bg-gradient-to-b from-cosmos/30 to-ink/60 p-7"
               >
                 <p className="font-sans text-[10px] uppercase tracking-sanctuary text-ignite">
                   Perfect For
                 </p>
                 <div className="mt-6 flex flex-wrap gap-2.5">
-                  {detail.product_perfect_for?.sort((a: any, b: any) => a.sort_order - b.sort_order).map((p: any) => (
+                  {detail.product_perfect_for.sort((a: any, b: any) => a.sort_order - b.sort_order).map((p: any) => (
                     <span
-                      key={p}
+                      key={p.id}
                       className="rounded-full border border-bone/15 bg-ink/40 px-4 py-2 font-sans text-[12px] uppercase tracking-wider text-bone/90 backdrop-blur-md"
                     >
                       {p.item}
@@ -791,156 +766,145 @@ export default function Product() {
                 </div>
               </motion.div>
             )}
+          </div>
+        </Container>
+      </section>
+
+      {/* REVIEWS */}
+      {detail.show_reviews && reviews.length > 0 && (
+        <section className="bg-ink py-20 md:py-28">
+          <Container>
+            <div className="flex flex-wrap items-center justify-between gap-4 md:gap-6">
+              <h2 className="whitespace-nowrap font-serif text-bone [font-size:clamp(1.5rem,6.5vw,2.5rem)]">
+                Loved by quiet souls
+              </h2>
+              <div className="flex items-center gap-3">
+                <Flame className="h-5 w-5 text-ignite" fill="currentColor" strokeWidth={1.5} />
+                <span className="font-serif text-xl text-ignite">
+                  {(reviews.reduce((acc: number, r: any) => acc + Number(r.rating), 0) / reviews.length).toFixed(1)}
+                </span>
+                <span className="font-sans text-[11px] uppercase tracking-wider text-mist/50">
+                  / 5.0
+                </span>
+              </div>
+            </div>
+
+            <div className="relative mt-10">
+              <div className="grid gap-5 md:grid-cols-3">
+                {reviews.map((r: any, i: number) => (
+                  <motion.article
+                    key={r.id}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: "-80px" }}
+                    transition={{ duration: 0.7, delay: i * 0.1 }}
+                    className={`rounded-2xl border border-bone/10 bg-gradient-to-b from-cosmos/30 to-ink/60 p-7 md:p-7 ${
+                      i !== reviewIdx ? "hidden md:block" : ""
+                    }`}
+                  >
+                    <div className="flex items-center gap-4">
+                      {r.avatar_url ? (
+                        <img src={r.avatar_url} alt="" className="h-12 w-12 rounded-full object-cover md:h-11 md:w-11" />
+                      ) : (
+                        <div className="h-12 w-12 rounded-full bg-morocco/20 flex items-center justify-center text-morocco font-serif">
+                          {r.customer_name[0]}
+                        </div>
+                      )}
+                      <div>
+                        <p className="font-serif text-xl text-bone leading-none md:text-lg">{r.customer_name}</p>
+                        <p className="mt-1.5 font-sans text-[12px] uppercase tracking-wider text-mist/60 md:text-[11px]">
+                          {r.customer_role || 'Verified Customer'}
+                        </p>
+                      </div>
+                    </div>
+                    <p className="mt-6 font-serif italic text-mist/85 leading-[1.7] text-[17px] md:mt-5 md:text-[15px] md:leading-relaxed">
+                      "{r.review_text}"
+                    </p>
+                    <div className="mt-6 border-t border-bone/10 pt-4">
+                      <FlameRating value={Number(r.rating)} />
+                    </div>
+                  </motion.article>
+                ))}
+              </div>
+
+              {/* mobile controls */}
+              {reviews.length > 1 && (
+                <div className="mt-6 flex items-center justify-center gap-4 md:hidden">
+                  <button
+                    aria-label="Previous review"
+                    onClick={() => setReviewIdx((i) => (i === 0 ? reviews.length - 1 : i - 1))}
+                    className="glass flex h-11 w-11 items-center justify-center rounded-full border border-bone/15 text-bone hover:border-ignite/60 hover:text-ignite transition-colors"
+                  >
+                    <ChevronLeft className="h-4 w-4" />
+                  </button>
+                  <span className="font-mono text-[11px] tracking-widest text-mist/50">
+                    {reviewIdx + 1} / {reviews.length}
+                  </span>
+                  <button
+                    aria-label="Next review"
+                    onClick={() => setReviewIdx((i) => (i + 1) % reviews.length)}
+                    className="glass flex h-11 w-11 items-center justify-center rounded-full border border-bone/15 text-bone hover:border-ignite/60 hover:text-ignite transition-colors"
+                  >
+                    <ChevronRight className="h-4 w-4" />
+                  </button>
+                </div>
+              )}
+            </div>
           </Container>
         </section>
       )}
 
-      {/* REVIEWS */}
-      <section className="bg-ink py-20 md:py-28">
-        <Container>
-          <div className="flex flex-wrap items-center justify-between gap-4 md:gap-6">
-            <h2 className="whitespace-nowrap font-serif text-bone [font-size:clamp(1.5rem,6.5vw,2.5rem)]">
-              Loved by quiet souls
-            </h2>
-            <div className="flex items-center gap-3">
-              <Flame className="h-5 w-5 text-ignite" fill="currentColor" strokeWidth={1.5} />
-              <span className="font-serif text-xl text-ignite">4.9</span>
-              <span className="font-sans text-[11px] uppercase tracking-wider text-mist/50">
-                / 5.0
-              </span>
+      {/* CONTINUE THE RITUAL */}
+      {detail.show_related && related.length > 0 && (
+        <section className="bg-ink pb-24 md:pb-32">
+          <Container>
+            <div className="flex items-end justify-between gap-6">
+              <div>
+                <h2 className="font-serif text-bone [font-size:clamp(1.75rem,4vw,2.5rem)]">
+                  Continue the Ritual
+                </h2>
+                <p className="mt-2 font-sans text-[13px] text-mist/60">
+                  Other atmospheres waiting for you.
+                </p>
+              </div>
             </div>
-          </div>
 
-          <div className="relative mt-10">
-            <div className="grid gap-5 md:grid-cols-3">
-              {reviews.map((r, i) => (
-                <motion.article
-                  key={r.name}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-80px" }}
-                  transition={{ duration: 0.7, delay: i * 0.1 }}
-                  className={`rounded-2xl border border-bone/10 bg-gradient-to-b from-cosmos/30 to-ink/60 p-7 md:p-7 ${
-                    i !== reviewIdx ? "hidden md:block" : ""
-                  }`}
+            <div className="mt-8 grid grid-cols-2 gap-5 sm:gap-6 lg:grid-cols-4">
+              {related.map((p: any, i: number) => (
+                <Link
+                  key={p.slug}
+                  to={`/product/${p.slug}`}
+                  className="group relative flex h-full flex-col overflow-hidden rounded-lg border border-bone/10 bg-gradient-to-b from-cosmos/30 to-ink/60 transition-all duration-500 hover:-translate-y-1 hover:border-ignite/40 hover:shadow-[0_20px_60px_-20px_rgba(229,56,52,0.45)]"
                 >
-                  <div className="flex items-center gap-4">
-                    <img src={r.avatar} alt="" className="h-12 w-12 rounded-full object-cover md:h-11 md:w-11" />
-                    <div>
-                      <p className="font-serif text-xl text-bone leading-none md:text-lg">{r.name}</p>
-                      <p className="mt-1.5 font-sans text-[12px] uppercase tracking-wider text-mist/60 md:text-[11px]">
-                        {r.role}
-                      </p>
+                  <div className="relative aspect-[3/4] overflow-hidden sm:aspect-[4/5]">
+                    {p.image && (
+                      <img
+                        src={p.image}
+                        alt={p.name}
+                        className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1200ms] group-hover:scale-105"
+                      />
+                    )}
+                    <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent" />
+                  </div>
+                  <div className="flex flex-1 flex-col p-5 sm:p-5">
+                    <h3 className="font-serif text-bone leading-tight [font-size:clamp(1.35rem,5vw,1.5rem)]">
+                      {p.name}
+                    </h3>
+                    <p className="mt-1.5 font-sans text-[13px] text-mist/70 sm:text-[12px]">{p.tagline}</p>
+                    <div className="mt-3 h-px w-8 bg-ignite" />
+                    <div className="mt-auto pt-5">
+                      <span className="group/rl inline-flex min-h-[44px] items-center gap-2 rounded-full font-sans text-[12px] uppercase tracking-wider text-ignite hover:text-bone transition-colors sm:min-h-0 sm:text-[11px]">
+                        Begin this Ritual
+                        <ArrowRight className="h-3.5 w-3.5 transition-transform duration-500 group-hover/rl:translate-x-1" />
+                      </span>
                     </div>
                   </div>
-                  <p className="mt-6 font-serif italic text-mist/85 leading-[1.7] text-[17px] md:mt-5 md:text-[15px] md:leading-relaxed">
-                    "{r.quote}"
-                  </p>
-                  <div className="mt-6 border-t border-bone/10 pt-4">
-                    <FlameRating value={r.rating} />
-                  </div>
-                </motion.article>
+                </Link>
               ))}
             </div>
-
-            {/* mobile controls */}
-            <div className="mt-6 flex items-center justify-center gap-4 md:hidden">
-              <button
-                aria-label="Previous review"
-                onClick={() => setReviewIdx((i) => (i === 0 ? reviews.length - 1 : i - 1))}
-                className="glass flex h-11 w-11 items-center justify-center rounded-full border border-bone/15 text-bone hover:border-ignite/60 hover:text-ignite transition-colors"
-              >
-                <ChevronLeft className="h-4 w-4" />
-              </button>
-              <span className="font-mono text-[11px] tracking-widest text-mist/50">
-                {reviewIdx + 1} / {reviews.length}
-              </span>
-              <button
-                aria-label="Next review"
-                onClick={() => setReviewIdx((i) => (i + 1) % reviews.length)}
-                className="glass flex h-11 w-11 items-center justify-center rounded-full border border-bone/15 text-bone hover:border-ignite/60 hover:text-ignite transition-colors"
-              >
-                <ChevronRight className="h-4 w-4" />
-              </button>
-            </div>
-          </div>
-
-          <div className="mt-10 text-center md:text-right">
-            <a
-              href="#"
-              className="group/wr inline-flex items-center gap-2 font-sans text-[11px] uppercase tracking-wider text-ignite hover:text-bone transition-colors"
-            >
-              Write Your Ritual
-              <ArrowRight className="h-3.5 w-3.5 transition-transform duration-500 group-hover/wr:translate-x-1" />
-            </a>
-          </div>
-        </Container>
-      </section>
-
-      {/* CONTINUE THE RITUAL */}
-      <section className="bg-ink pb-24 md:pb-32">
-        <Container>
-          <div className="flex items-end justify-between gap-6">
-            <div>
-              <h2 className="font-serif text-bone [font-size:clamp(1.75rem,4vw,2.5rem)]">
-                Continue the Ritual
-              </h2>
-              <p className="mt-2 font-sans text-[13px] text-mist/60">
-                Other atmospheres waiting for you.
-              </p>
-            </div>
-            <div className="hidden md:flex items-center gap-3">
-              <button
-                aria-label="Previous"
-                className="glass flex h-11 w-11 items-center justify-center rounded-full border border-bone/15 text-bone hover:border-ignite/60 hover:text-ignite transition-colors"
-              >
-                <ChevronLeft className="h-4 w-4" />
-              </button>
-              <button
-                aria-label="Next"
-                className="glass flex h-11 w-11 items-center justify-center rounded-full border border-bone/15 text-bone hover:border-ignite/60 hover:text-ignite transition-colors"
-              >
-                <ChevronRight className="h-4 w-4" />
-              </button>
-            </div>
-          </div>
-
-          <div className="mt-8 grid grid-cols-2 gap-5 sm:gap-6 lg:grid-cols-4">
-            {related.map((p, i) => (
-              <motion.article
-                key={p.name}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-80px" }}
-                transition={{ duration: 0.7, delay: (i % 4) * 0.08 }}
-                className="group relative flex h-full flex-col overflow-hidden rounded-lg border border-bone/10 bg-gradient-to-b from-cosmos/30 to-ink/60 transition-all duration-500 hover:-translate-y-1 hover:border-ignite/40 hover:shadow-[0_20px_60px_-20px_rgba(229,56,52,0.45)]"
-              >
-                <div className="relative aspect-[3/4] overflow-hidden sm:aspect-[4/5]">
-                  <img
-                    src={p.image}
-                    alt={p.name}
-                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1200ms] group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent" />
-                </div>
-                <div className="flex flex-1 flex-col p-5 sm:p-5">
-                  <h3 className="font-serif text-bone leading-tight [font-size:clamp(1.35rem,5vw,1.5rem)]">
-                    {p.name}
-                  </h3>
-                  <p className="mt-1.5 font-sans text-[13px] text-mist/70 sm:text-[12px]">{p.tagline}</p>
-                  <div className="mt-3 h-px w-8 bg-ignite" />
-                  <div className="mt-auto pt-5">
-                    <button className="group/rl inline-flex min-h-[44px] items-center gap-2 rounded-full font-sans text-[12px] uppercase tracking-wider text-ignite hover:text-bone transition-colors sm:min-h-0 sm:text-[11px]">
-                      Begin this Ritual
-                      <ArrowRight className="h-3.5 w-3.5 transition-transform duration-500 group-hover/rl:translate-x-1" />
-                    </button>
-                  </div>
-                </div>
-              </motion.article>
-            ))}
-          </div>
-        </Container>
-      </section>
+          </Container>
+        </section>
+      )}
 
       {/* Spacer so sticky bar never overlaps content on mobile */}
       <div aria-hidden className="h-20 md:hidden" />
