@@ -120,27 +120,6 @@ export default function Product() {
           `)
           .eq("slug", slug)
           .single();
-          .select(`
-            *,
-            product_images(*),
-            product_features(*),
-            product_scent_journey(*),
-            product_rituals(*),
-            product_flavors(*),
-            product_highlights(*),
-            product_specs(*),
-            product_perfect_for(*),
-            product_reviews(*),
-            product_related(
-              related:related_id(
-                id, name, slug, tagline, product_images(*)
-              )
-            ),
-            categories(name),
-            collections(name)
-          `)
-          .eq("slug", slug)
-          .single();
 
         if (error) throw error;
         setProduct(data);
