@@ -14,6 +14,21 @@ export type Database = {
   }
   public: {
     Tables: {
+      _test_access: {
+        Row: {
+          id: number
+          val: string | null
+        }
+        Insert: {
+          id?: number
+          val?: string | null
+        }
+        Update: {
+          id?: number
+          val?: string | null
+        }
+        Relationships: []
+      }
       flavor_list: {
         Row: {
           id: string
