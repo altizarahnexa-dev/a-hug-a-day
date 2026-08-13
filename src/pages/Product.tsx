@@ -125,8 +125,7 @@ export default function Product() {
             *,
             product_images(*),
             categories(name),
-            collections(name),
-            product_tag_mappings(product_tags(name))
+            collections(name)
           `)
           .eq("slug", slug)
           .single();
