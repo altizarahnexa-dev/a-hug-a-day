@@ -746,8 +746,9 @@ export default function AdminProductEdit() {
                 <select 
                   value={product.category_id || ""} 
                   onChange={e => setProduct({...product, category_id: e.target.value || null})}
-                  className="w-full rounded-lg border border-bone/10 bg-cosmos/40 p-3 font-sans text-sm text-bone focus:border-ignite focus:outline-none"
+                  className="w-full rounded-lg border border-bone/10 bg-cosmos/40 p-3 font-sans text-sm text-bone focus:border-ignite focus:outline-none appearance-none"
                 >
+
                   <option value="">Select Category</option>
                   {categories.map(cat => (
                     <option key={cat.id} value={cat.id}>{cat.name}</option>
