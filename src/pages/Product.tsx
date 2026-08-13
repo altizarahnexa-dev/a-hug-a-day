@@ -112,11 +112,12 @@ export default function Product() {
             product_specs(*),
             product_perfect_for(*),
             product_reviews(*),
-            product_related(
+            product_related!product_related_product_id_fkey(
               related:related_id(
                 id, name, slug, tagline, product_images(*)
               )
             ),
+
             categories(name),
             collections(name)
           `)
