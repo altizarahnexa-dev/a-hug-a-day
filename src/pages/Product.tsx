@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { Helmet } from "react-helmet-async";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link, useNavigate, useParams } from "react-router-dom";
@@ -212,6 +212,22 @@ export default function Product() {
       }
       window.setTimeout(() => setAddState("idle"), 2000);
     }, 550);
+  };
+
+  const logWhatsAppInquiry = async () => {
+    try {
+      await supabase.from("inquiries").insert({
+        product_name: productName,
+        price_bdt: productPrice,
+        quantity: qty,
+        status: 'New',
+        message: 'WhatsApp Inquiry from Product Detail Page'
+      });
+      const whatsappUrl = `https://wa.me/8801300444976?text=${encodeURIComponent(`Hello Enkindle, I'd like to order ${qty}x ${productName}.`)}`;
+      window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    } catch (err) {
+      console.error("Error logging inquiry:", err);
+    }
   };
 
   return (
@@ -447,6 +463,13 @@ export default function Product() {
                         </motion.span>
                       )}
                     </AnimatePresence>
+                  </button>
+                  <button
+                    onClick={logWhatsAppInquiry}
+                    className="group/wa relative inline-flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full border border-bone/15 bg-ink/40 text-mist/80 transition-all duration-500 hover:border-ignite hover:text-ignite hover:shadow-[0_0_24px_rgba(229,56,52,0.3)] md:h-[52px] md:w-[52px]"
+                    aria-label="Order via WhatsApp"
+                  >
+                    <MessageSquare className="h-5 w-5" />
                   </button>
                 </div>
                 <div className="mt-6 text-center md:mt-4 md:text-left">
