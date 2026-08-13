@@ -111,38 +111,72 @@ export default function Product() {
     fetchProduct();
   }, [slug]);
 
-  const detail = product;
+  if (loading) {
+    return (
+      <div className="flex h-screen items-center justify-center bg-ink">
+        <Loader2 className="h-8 w-8 animate-spin text-ignite" />
+      </div>
+    );
+  }
 
-  const productId = detail?.id ?? "noir";
-  const productName = detail?.name ?? "Noir Cuir";
-  const productTagline = detail?.tagline ?? "For the Bold Return";
-  const productFragrance = detail?.fragrance ?? "Leather · Smoke · Amber";
-  const productPrice = detail?.sale_price_bdt ?? detail?.price_bdt ?? 2800;
-  const regularPrice = detail?.price_bdt ?? 2800;
-  const hasSale = !!detail?.sale_price_bdt;
-  const productDescription =
-    detail?.description ??
-    "Leather, smoke, and the memory of a library at midnight. Noir Cuir doesn't enter a room — it claims it. For evenings when you need to feel anchored.";
+  if (!product) {
+    return (
+      <div className="flex h-screen flex-col items-center justify-center bg-ink text-bone">
+        <h2 className="font-serif text-2xl">Ritual Not Found</h2>
+        <Link to="/collection" className="mt-4 text-ignite hover:underline">Return to Collection</Link>
+      </div>
+    );
+  }
+
+  const detail = product;
+  const productName = detail.name;
+  const productTagline = detail.tagline;
+  const productFragrance = detail.fragrance;
+  const productPrice = detail.sale_price_bdt ?? detail.price_bdt;
+  const regularPrice = detail.price_bdt;
+  const hasSale = !!detail.sale_price_bdt;
+  const productDescription = detail.description;
   
-  const gallery = detail?.product_images?.length 
+  const gallery = detail.product_images?.length 
     ? detail.product_images.sort((a: any, b: any) => a.sort_order - b.sort_order).map((img: any) => img.image_url) 
-    : thumbs;
+    : [];
     
-  const featureList = detail?.product_features?.length
-    ? detail.product_features.sort((a: any, b: any) => a.sort_order - b.sort_order).map((f: any, i: number) => ({ 
+  const featureList = detail.product_features?.length
+    ? detail.product_features.sort((a: any, b: any) => a.sort_order - b.sort_order).map((f: any) => ({ 
         top: f.top_label, 
         label: f.sub_label, 
-        icon: features[i]?.icon ?? Clock 
+        icon: iconMap[f.icon_name || ''] ?? Clock 
       }))
-    : features;
+    : [];
 
-  const journey = detail?.product_scent_journey?.length
-    ? detail.product_scent_journey.sort((a: any, b: any) => a.sort_order - b.sort_order).map((s: any, i: number) => ({ 
+  const journey = detail.product_scent_journey?.length
+    ? detail.product_scent_journey.sort((a: any, b: any) => a.sort_order - b.sort_order).map((s: any) => ({ 
         label: s.label, 
         notes: s.notes, 
-        icon: journeyIcons[i] ?? Sparkles 
+        icon: iconMap[s.icon_name || ''] ?? Sparkles 
       }))
-    : scentJourney;
+    : [];
+
+  const flavorList = detail.product_flavors?.length
+    ? detail.product_flavors.sort((a: any, b: any) => a.sort_order - b.sort_order)
+    : [];
+
+  const highlights = detail.product_highlights?.length
+    ? detail.product_highlights.sort((a: any, b: any) => a.sort_order - b.sort_order)
+    : [];
+
+  const reviews = detail.product_reviews?.length
+    ? detail.product_reviews.sort((a: any, b: any) => a.sort_order - b.sort_order)
+    : [];
+
+  const related = detail.product_related?.length
+    ? detail.product_related.map((r: any) => ({
+        name: r.related.name,
+        slug: r.related.slug,
+        tagline: r.related.tagline,
+        image: r.related.product_images?.[0]?.image_url
+      }))
+    : [];
 
   const priceLabel = `BDT ${productPrice.toLocaleString("en-US")}`;
   const regularPriceLabel = `BDT ${regularPrice.toLocaleString("en-US")}`;
@@ -154,12 +188,13 @@ export default function Product() {
   const { notify } = useBagFeedback();
   const nav = useNavigate();
   const [addState, setAddState] = useState<"idle" | "adding" | "added">("idle");
+
   const addToBag = (goToBag = false) => {
     if (addState !== "idle") return;
     setAddState("adding");
     window.setTimeout(() => {
       add({
-        id: productId,
+        id: detail.id,
         name: productName,
         fragrance: productFragrance,
         priceBDT: productPrice,
@@ -179,13 +214,17 @@ export default function Product() {
   const logWhatsAppInquiry = async () => {
     try {
       await supabase.from("inquiries").insert({
+        product_id: detail.id,
         product_name: productName,
         price_bdt: productPrice,
         quantity: qty,
         status: 'New',
-        message: 'WhatsApp Inquiry from Product Detail Page'
+        message: detail.whatsapp_message || 'WhatsApp Inquiry from Product Detail Page'
       });
-      const whatsappUrl = `https://wa.me/8801300444976?text=${encodeURIComponent(`Hello Enkindle, I'd like to order ${qty}x ${productName}.`)}`;
+      const whatsappUrl = `https://wa.me/8801300444976?text=${encodeURIComponent(
+        detail.whatsapp_message?.replace('{{qty}}', qty.toString()).replace('{{product}}', productName) || 
+        `Hello Enkindle, I'd like to order ${qty}x ${productName}.`
+      )}`;
       window.open(whatsappUrl, "_blank", "noopener,noreferrer");
     } catch (err) {
       console.error("Error logging inquiry:", err);
