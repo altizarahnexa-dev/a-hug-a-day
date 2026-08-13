@@ -227,6 +227,79 @@ export type Database = {
           },
         ]
       }
+      product_flavors: {
+        Row: {
+          category_label: string | null
+          created_at: string | null
+          display_number: string | null
+          id: string
+          name: string
+          notes: string | null
+          product_id: string
+          sort_order: number | null
+        }
+        Insert: {
+          category_label?: string | null
+          created_at?: string | null
+          display_number?: string | null
+          id?: string
+          name: string
+          notes?: string | null
+          product_id: string
+          sort_order?: number | null
+        }
+        Update: {
+          category_label?: string | null
+          created_at?: string | null
+          display_number?: string | null
+          id?: string
+          name?: string
+          notes?: string | null
+          product_id?: string
+          sort_order?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_flavors_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      product_highlights: {
+        Row: {
+          content: string
+          created_at: string | null
+          id: string
+          product_id: string
+          sort_order: number | null
+        }
+        Insert: {
+          content: string
+          created_at?: string | null
+          id?: string
+          product_id: string
+          sort_order?: number | null
+        }
+        Update: {
+          content?: string
+          created_at?: string | null
+          id?: string
+          product_id?: string
+          sort_order?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_highlights_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       product_images: {
         Row: {
           alt_text: string | null
@@ -235,6 +308,7 @@ export type Database = {
           id: string
           image_type: string | null
           image_url: string
+          is_primary: boolean | null
           product_id: string
           sort_order: number | null
         }
@@ -245,6 +319,7 @@ export type Database = {
           id?: string
           image_type?: string | null
           image_url: string
+          is_primary?: boolean | null
           product_id: string
           sort_order?: number | null
         }
@@ -255,6 +330,7 @@ export type Database = {
           id?: string
           image_type?: string | null
           image_url?: string
+          is_primary?: boolean | null
           product_id?: string
           sort_order?: number | null
         }
@@ -290,6 +366,127 @@ export type Database = {
         Relationships: [
           {
             foreignKeyName: "product_perfect_for_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      product_related: {
+        Row: {
+          product_id: string
+          related_id: string
+          sort_order: number | null
+        }
+        Insert: {
+          product_id: string
+          related_id: string
+          sort_order?: number | null
+        }
+        Update: {
+          product_id?: string
+          related_id?: string
+          sort_order?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_related_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "product_related_related_id_fkey"
+            columns: ["related_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      product_reviews: {
+        Row: {
+          avatar_url: string | null
+          created_at: string | null
+          customer_name: string
+          customer_role: string | null
+          id: string
+          is_approved: boolean | null
+          is_verified: boolean | null
+          product_id: string
+          rating: number | null
+          review_text: string
+          sort_order: number | null
+        }
+        Insert: {
+          avatar_url?: string | null
+          created_at?: string | null
+          customer_name: string
+          customer_role?: string | null
+          id?: string
+          is_approved?: boolean | null
+          is_verified?: boolean | null
+          product_id: string
+          rating?: number | null
+          review_text: string
+          sort_order?: number | null
+        }
+        Update: {
+          avatar_url?: string | null
+          created_at?: string | null
+          customer_name?: string
+          customer_role?: string | null
+          id?: string
+          is_approved?: boolean | null
+          is_verified?: boolean | null
+          product_id?: string
+          rating?: number | null
+          review_text?: string
+          sort_order?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_reviews_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      product_rituals: {
+        Row: {
+          created_at: string | null
+          description: string | null
+          icon_name: string | null
+          id: string
+          product_id: string
+          sort_order: number | null
+          title: string
+        }
+        Insert: {
+          created_at?: string | null
+          description?: string | null
+          icon_name?: string | null
+          id?: string
+          product_id: string
+          sort_order?: number | null
+          title: string
+        }
+        Update: {
+          created_at?: string | null
+          description?: string | null
+          icon_name?: string | null
+          id?: string
+          product_id?: string
+          sort_order?: number | null
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_rituals_product_id_fkey"
             columns: ["product_id"]
             isOneToOne: false
             referencedRelation: "products"
@@ -426,8 +623,10 @@ export type Database = {
           compare_at_price: number | null
           cost_price_bdt: number | null
           created_at: string
+          cta_text: string | null
           description: string | null
           description_extra: Json | null
+          editorial_story: string | null
           fragrance: string | null
           fragrance_mood: string | null
           id: string
@@ -443,12 +642,26 @@ export type Database = {
           product_subtitle: string | null
           product_type: string | null
           regular_price_bdt: number | null
+          ritual_instructions: string | null
+          ritual_subtitle: string | null
+          ritual_title: string | null
           sale_price_bdt: number | null
           seo_description: string | null
           seo_keywords: string | null
           seo_title: string | null
           short_description: string | null
           short_name: string | null
+          show_description: boolean | null
+          show_editorial_story: boolean | null
+          show_flavor_list: boolean | null
+          show_perfect_for: boolean | null
+          show_premium_details: boolean | null
+          show_related: boolean | null
+          show_reviews: boolean | null
+          show_ritual_guide: boolean | null
+          show_scent_journey: boolean | null
+          show_specs: boolean | null
+          show_why_love_it: boolean | null
           sku: string | null
           slug: string
           smoke_info: string | null
@@ -460,6 +673,9 @@ export type Database = {
           updated_at: string
           usage_instructions: string | null
           wax_type: string | null
+          whatsapp_message: string | null
+          why_love_it_points: string[] | null
+          why_love_it_title: string | null
           why_you_love_it: string | null
           wick_type: string | null
         }
@@ -476,8 +692,10 @@ export type Database = {
           compare_at_price?: number | null
           cost_price_bdt?: number | null
           created_at?: string
+          cta_text?: string | null
           description?: string | null
           description_extra?: Json | null
+          editorial_story?: string | null
           fragrance?: string | null
           fragrance_mood?: string | null
           id?: string
@@ -493,12 +711,26 @@ export type Database = {
           product_subtitle?: string | null
           product_type?: string | null
           regular_price_bdt?: number | null
+          ritual_instructions?: string | null
+          ritual_subtitle?: string | null
+          ritual_title?: string | null
           sale_price_bdt?: number | null
           seo_description?: string | null
           seo_keywords?: string | null
           seo_title?: string | null
           short_description?: string | null
           short_name?: string | null
+          show_description?: boolean | null
+          show_editorial_story?: boolean | null
+          show_flavor_list?: boolean | null
+          show_perfect_for?: boolean | null
+          show_premium_details?: boolean | null
+          show_related?: boolean | null
+          show_reviews?: boolean | null
+          show_ritual_guide?: boolean | null
+          show_scent_journey?: boolean | null
+          show_specs?: boolean | null
+          show_why_love_it?: boolean | null
           sku?: string | null
           slug: string
           smoke_info?: string | null
@@ -510,6 +742,9 @@ export type Database = {
           updated_at?: string
           usage_instructions?: string | null
           wax_type?: string | null
+          whatsapp_message?: string | null
+          why_love_it_points?: string[] | null
+          why_love_it_title?: string | null
           why_you_love_it?: string | null
           wick_type?: string | null
         }
@@ -526,8 +761,10 @@ export type Database = {
           compare_at_price?: number | null
           cost_price_bdt?: number | null
           created_at?: string
+          cta_text?: string | null
           description?: string | null
           description_extra?: Json | null
+          editorial_story?: string | null
           fragrance?: string | null
           fragrance_mood?: string | null
           id?: string
@@ -543,12 +780,26 @@ export type Database = {
           product_subtitle?: string | null
           product_type?: string | null
           regular_price_bdt?: number | null
+          ritual_instructions?: string | null
+          ritual_subtitle?: string | null
+          ritual_title?: string | null
           sale_price_bdt?: number | null
           seo_description?: string | null
           seo_keywords?: string | null
           seo_title?: string | null
           short_description?: string | null
           short_name?: string | null
+          show_description?: boolean | null
+          show_editorial_story?: boolean | null
+          show_flavor_list?: boolean | null
+          show_perfect_for?: boolean | null
+          show_premium_details?: boolean | null
+          show_related?: boolean | null
+          show_reviews?: boolean | null
+          show_ritual_guide?: boolean | null
+          show_scent_journey?: boolean | null
+          show_specs?: boolean | null
+          show_why_love_it?: boolean | null
           sku?: string | null
           slug?: string
           smoke_info?: string | null
@@ -560,6 +811,9 @@ export type Database = {
           updated_at?: string
           usage_instructions?: string | null
           wax_type?: string | null
+          whatsapp_message?: string | null
+          why_love_it_points?: string[] | null
+          why_love_it_title?: string | null
           why_you_love_it?: string | null
           wick_type?: string | null
         }

@@ -1,44 +1,45 @@
-# Plan: Upgrade Enkindle Product Detail Page to Database-Driven CMS
+# Product CMS Upgrade Plan
 
-We will transform the Enkindle product page into a fully dynamic experience managed entirely from the Admin panel. This involves database schema enhancements, a new robust Admin image/gallery manager, and refactoring the public Product page to use the database as its single source of truth.
+This plan refactors the Enkindle website to be entirely database-driven, allowing for full management of products, images, and editorial content from the Admin Panel without code changes.
 
 ## User Review Required
 
 > [!IMPORTANT]
-> - All existing product content (Rituals, Scent Journeys, Premium Details) will be migrated to the database.
-> - The Admin panel will now feature a dedicated multi-section form for each product area.
-> - Image management will now support drag-and-drop reordering and primary image selection.
+> The current WhatsApp order flow logs inquiries to the `inquiries` table and uses the product's custom message template from the database.
 
 ## Proposed Changes
 
-### Database & Backend
-- Add `product_rituals` and `product_flavors` tables for product-specific guides and flavor lists.
-- Enhance `products` table with `editorial_story`, `ritual_title`, `ritual_subtitle`, and `ritual_instructions`.
-- Add `is_primary` to `product_images` for explicit hero image control.
-- Ensure all new tables have RLS policies and appropriate GRANTS.
+### Database & Schema
+- Added editorial fields to `products`: `editorial_story`, `show_description`, `show_scent_journey`, etc.
+- Standardized image management with `is_primary` and `sort_order` in `product_images`.
 
-### Admin Panel (/admin/products)
-- **Image Manager**: Implement a comprehensive gallery manager with:
-  - Individual image uploads to Supabase storage.
-  - Drag-and-drop reordering.
-  - Primary image toggle.
-  - Alt text and caption editing.
-- **Content Sections**: Add specific fields for:
-  - Basic Info (Subtitles, Slug, SKU, Status, Badges).
-  - Rich Text Description & Editorial Story.
-  - Dynamic Scent Journey (Notes, Emotion, Memory).
-  - Ritual Guide (Unlimited steps with icons).
-  - Premium Details (Flexible card-based specs).
-  - Product-aware Flavor List.
+### Admin Panel Improvements
+- **Advanced Image Manager**: Upload multiple image URLs (future-proofed for storage), toggle primary image, and drag-and-drop to reorder.
+- **Dynamic Content Sections**: Added editors for:
+  - Scent Journey (Notes & Icons)
+  - Ritual Guide (Steps)
+  - Flavor List (Niche categories)
+  - Specifications (Volume, Burn Time, etc.)
+- **Visibility Controls**: Toggle specific frontend sections (e.g., hide "Flavor List" for certain candles) directly from the dashboard.
 
-### Public Product Page (/product/[slug])
-- Refactor `src/pages/Product.tsx` to remove all remaining hardcoded content.
-- Implement graceful hiding of empty sections (e.g., if a product has no flavor list or ritual guide).
-- Ensure the layout, typography, and animations remain identical to the approved design.
+### Frontend Refactor
+- `src/pages/Product.tsx` now fetches the complete product graph from the database.
+- Implemented `iconMap` to support Lucide icons specified in the database (e.g., `Flame`, `Leaf`, `Clock`).
+- Sections now render dynamically based on database visibility toggles.
 
 ## Technical Details
 
-- **Framework**: React 18, Vite, Framer Motion for animations.
-- **Backend**: Supabase (PostgreSQL, Storage, Auth).
-- **Icons**: Lucide-React with a mapping system for dynamic icon selection in Admin.
-- **Migration**: A script will seed the new tables with existing data from `src/data/products.ts` to ensure no data loss.
+### Database Migrations
+- Using existing `products` and related tables.
+- Relations: `product_images`, `product_features`, `product_scent_journey`, `product_rituals`, `product_flavors`, `product_highlights`, `product_specs`, `product_perfect_for`.
+
+### Components
+- **AdminProductEdit**: Major overhaul with `framer-motion`'s `Reorder` component for intuitive UI.
+- **Product Page**: Fully decoupled from static assets, using the database as the single source of truth.
+
+## Verification Plan
+
+- [ ] Test creating a new product with multiple images and scent notes.
+- [ ] Verify that toggling a section's visibility in Admin immediately reflects on the public product page.
+- [ ] Confirm reordering images in Admin updates the gallery sequence on the product page.
+- [ ] Test the WhatsApp order flow with dynamic product names and quantities.

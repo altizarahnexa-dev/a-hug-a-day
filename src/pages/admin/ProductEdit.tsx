@@ -9,10 +9,15 @@ import {
   Image as ImageIcon,
   Loader2,
   Check,
-  AlertCircle
+  AlertCircle,
+  GripVertical,
+  Star,
+  Eye,
+  EyeOff
 } from "lucide-react";
-import { motion } from "framer-motion";
+import { motion, Reorder } from "framer-motion";
 import { Field, Input, Textarea } from "@/components/ui/Field";
+import { toast } from "sonner";
 
 export default function AdminProductEdit() {
   const { id } = useParams();
@@ -28,11 +33,34 @@ export default function AdminProductEdit() {
     fragrance: "",
     tagline: "",
     description: "",
-    is_available: true,
+    status: 'draft',
     is_featured: false,
+    is_new_arrival: false,
+    is_best_seller: false,
+    show_description: true,
+    show_scent_journey: true,
+    show_ritual_guide: true,
+    show_premium_details: true,
+    show_editorial_story: true,
+    show_flavor_list: true,
+    show_why_love_it: true,
+    show_specs: true,
+    show_perfect_for: true,
+    show_reviews: true,
+    show_related: true,
+    ritual_title: 'Ritual Guide',
+    ritual_subtitle: 'How to experience the essence',
+    cta_text: 'Order via WhatsApp'
   });
   
   const [images, setImages] = useState<any[]>([]);
+  const [features, setFeatures] = useState<any[]>([]);
+  const [scentJourney, setScentJourney] = useState<any[]>([]);
+  const [rituals, setRituals] = useState<any[]>([]);
+  const [flavors, setFlavors] = useState<any[]>([]);
+  const [highlights, setHighlights] = useState<any[]>([]);
+  const [specs, setSpecs] = useState<any[]>([]);
+  const [perfectFor, setPerfectFor] = useState<any[]>([]);
 
   const [categories, setCategories] = useState<any[]>([]);
   const [collections, setCollections] = useState<any[]>([]);
@@ -59,16 +87,31 @@ export default function AdminProductEdit() {
         .from("products")
         .select(`
           *,
-          product_images(*)
+          product_images(*),
+          product_features(*),
+          product_scent_journey(*),
+          product_rituals(*),
+          product_flavors(*),
+          product_highlights(*),
+          product_specs(*),
+          product_perfect_for(*)
         `)
         .eq("id", id!)
         .single();
 
       if (error) throw error;
       setProduct(data);
-      setImages(data.product_images || []);
+      setImages(data.product_images?.sort((a: any, b: any) => a.sort_order - b.sort_order) || []);
+      setFeatures(data.product_features?.sort((a: any, b: any) => a.sort_order - b.sort_order) || []);
+      setScentJourney(data.product_scent_journey?.sort((a: any, b: any) => a.sort_order - b.sort_order) || []);
+      setRituals(data.product_rituals?.sort((a: any, b: any) => a.sort_order - b.sort_order) || []);
+      setFlavors(data.product_flavors?.sort((a: any, b: any) => a.sort_order - b.sort_order) || []);
+      setHighlights(data.product_highlights?.sort((a: any, b: any) => a.sort_order - b.sort_order) || []);
+      setSpecs(data.product_specs?.sort((a: any, b: any) => a.sort_order - b.sort_order) || []);
+      setPerfectFor(data.product_perfect_for?.sort((a: any, b: any) => a.sort_order - b.sort_order) || []);
     } catch (err) {
       console.error("Error fetching product:", err);
+      toast.error("Failed to load product");
     } finally {
       setLoading(false);
     }
@@ -80,7 +123,15 @@ export default function AdminProductEdit() {
     
     try {
       const productData = { ...product };
-      delete productData.product_images; // Remove related data before save
+      // Remove related data before save
+      delete productData.product_images;
+      delete productData.product_features;
+      delete productData.product_scent_journey;
+      delete productData.product_rituals;
+      delete productData.product_flavors;
+      delete productData.product_highlights;
+      delete productData.product_specs;
+      delete productData.product_perfect_for;
       
       let productId = id;
       
@@ -100,12 +151,72 @@ export default function AdminProductEdit() {
         if (error) throw error;
       }
 
+      // Save related entities
+      // For simplicity in this edit, we'll delete and re-insert for most relations
+      // A more robust way would be differential updates.
+      
+      const syncRelation = async (table: string, items: any[]) => {
+        // @ts-ignore
+        const { error: delError } = await supabase.from(table).delete().eq("product_id", productId);
+        if (delError) {
+          console.error(`Error deleting from ${table}:`, delError);
+          throw delError;
+        }
+        
+        if (items.length > 0) {
+          const insertData = items.map((item, index) => {
+            const { id: _, created_at: __, product_id: ___, ...rest } = item;
+            return { ...rest, product_id: productId, sort_order: index };
+          });
+          
+          // @ts-ignore
+          const { error: insError } = await supabase.from(table).insert(insertData);
+          if (insError) {
+            console.error(`Error inserting into ${table}:`, insError);
+            throw insError;
+          }
+        }
+      };
+
+      await Promise.all([
+        syncRelation("product_images", images),
+        syncRelation("product_features", features),
+        syncRelation("product_scent_journey", scentJourney),
+        syncRelation("product_rituals", rituals),
+        syncRelation("product_flavors", flavors),
+        syncRelation("product_highlights", highlights),
+        syncRelation("product_specs", specs),
+        syncRelation("product_perfect_for", perfectFor)
+      ]);
+
+      toast.success("Product saved successfully");
       navigate("/admin/products");
     } catch (err) {
       console.error("Error saving product:", err);
+      toast.error("Failed to save product");
     } finally {
       setSaving(false);
     }
+  };
+
+  const addImage = () => {
+    const url = prompt("Enter image URL:");
+    if (url) {
+      setImages([...images, { 
+        image_url: url, 
+        image_type: 'Gallery', 
+        is_primary: images.length === 0,
+        sort_order: images.length 
+      }]);
+    }
+  };
+
+  const setPrimaryImage = (index: number) => {
+    setImages(images.map((img, i) => ({ ...img, is_primary: i === index })));
+  };
+
+  const removeImage = (index: number) => {
+    setImages(images.filter((_, i) => i !== index));
   };
 
   if (loading) {
@@ -117,14 +228,24 @@ export default function AdminProductEdit() {
   }
 
   return (
-    <div className="space-y-8">
-      <div className="flex items-center gap-4">
-        <button onClick={() => navigate(-1)} className="text-mist/50 hover:text-bone">
-          <ArrowLeft className="h-6 w-6" />
+    <div className="space-y-8 pb-20">
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-4">
+          <button onClick={() => navigate(-1)} className="text-mist/50 hover:text-bone">
+            <ArrowLeft className="h-6 w-6" />
+          </button>
+          <h1 className="font-serif text-4xl text-bone">
+            {isNew ? "New Ritual" : "Edit Ritual"}
+          </h1>
+        </div>
+        <button
+          onClick={handleSave}
+          disabled={saving}
+          className="flex items-center gap-3 rounded-full bg-morocco px-8 py-3 font-sans text-[12px] uppercase tracking-wider text-bone transition-all hover:bg-ignite hover:shadow-[0_0_24px_rgba(229,56,52,0.4)] disabled:opacity-50"
+        >
+          {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
+          {isNew ? "Create Ritual" : "Save Changes"}
         </button>
-        <h1 className="font-serif text-4xl text-bone">
-          {isNew ? "New Ritual" : "Edit Ritual"}
-        </h1>
       </div>
 
       <form onSubmit={handleSave} className="grid gap-8 lg:grid-cols-[1fr_350px]">
@@ -163,20 +284,22 @@ export default function AdminProductEdit() {
                 />
               </Field>
             </div>
-            <Field label="Tagline / Ritual Intent">
-              <Input 
-                value={product.tagline || ""} 
-                onChange={e => setProduct({...product, tagline: e.target.value})} 
-                placeholder="Evoke the essence of midnight bloom"
-              />
-            </Field>
-            <Field label="Product Subtitle">
-              <Input 
-                value={product.product_subtitle || ""} 
-                onChange={e => setProduct({...product, product_subtitle: e.target.value})} 
-                placeholder="Hand-poured gel wax artistry"
-              />
-            </Field>
+            <div className="grid gap-6 md:grid-cols-2">
+              <Field label="Tagline / Ritual Intent">
+                <Input 
+                  value={product.tagline || ""} 
+                  onChange={e => setProduct({...product, tagline: e.target.value})} 
+                  placeholder="Evoke the essence of midnight bloom"
+                />
+              </Field>
+              <Field label="Product Subtitle">
+                <Input 
+                  value={product.product_subtitle || ""} 
+                  onChange={e => setProduct({...product, product_subtitle: e.target.value})} 
+                  placeholder="Hand-poured gel wax artistry"
+                />
+              </Field>
+            </div>
           </section>
 
           <section className="rounded-2xl border border-bone/10 bg-cosmos/20 p-6 space-y-6">
@@ -213,66 +336,223 @@ export default function AdminProductEdit() {
               <Textarea 
                 value={product.description || ""} 
                 onChange={e => setProduct({...product, description: e.target.value})} 
-                className="min-h-[150px]"
+                className="min-h-[120px]"
               />
             </Field>
-            <Field label="Why You'll Love It">
+            <Field label="Ritual Editorial Story">
               <Textarea 
-                value={product.why_you_love_it || ""} 
-                onChange={e => setProduct({...product, why_you_love_it: e.target.value})} 
+                value={product.editorial_story || ""} 
+                onChange={e => setProduct({...product, editorial_story: e.target.value})} 
+                className="min-h-[120px]"
+                placeholder="A deeper editorial narrative for the product page..."
               />
             </Field>
             <div className="grid gap-6 md:grid-cols-2">
-              <Field label="Fragrance Journey (Notes)">
-                <Textarea 
-                  value={product.fragrance || ""} 
-                  onChange={e => setProduct({...product, fragrance: e.target.value})} 
-                  placeholder="Top, Heart, and Base notes..."
-                />
-              </Field>
               <Field label="Care Instructions">
                 <Textarea 
                   value={product.care_instructions || ""} 
                   onChange={e => setProduct({...product, care_instructions: e.target.value})} 
                 />
               </Field>
+              <Field label="Ritual Instructions">
+                <Textarea 
+                  value={product.ritual_instructions || ""} 
+                  onChange={e => setProduct({...product, ritual_instructions: e.target.value})} 
+                />
+              </Field>
             </div>
           </section>
 
-          <section className="rounded-2xl border border-bone/10 bg-cosmos/20 p-6">
-            <div className="flex items-center justify-between mb-6">
+          <section className="rounded-2xl border border-bone/10 bg-cosmos/20 p-6 space-y-6">
+            <div className="flex items-center justify-between">
               <h2 className="font-serif text-xl text-bone">Ritual Imagery</h2>
-              <div className="flex gap-4">
-                 <button type="button" className="text-xs uppercase tracking-widest text-ignite hover:text-ignite/80">
-                  Bulk Actions
-                </button>
-              </div>
-            </div>
-            <div className="grid gap-4 sm:grid-cols-3">
-              {images.map((img, i) => (
-                <div key={i} className="relative aspect-[4/5] overflow-hidden rounded-xl border border-bone/10 bg-ink">
-                  <img src={img.image_url} alt="" className="h-full w-full object-cover" />
-                  <div className="absolute top-2 left-2">
-                    <span className="rounded-full bg-black/60 px-2 py-0.5 text-[8px] uppercase tracking-widest text-bone backdrop-blur-md">
-                      {img.image_type || 'Gallery'}
-                    </span>
-                  </div>
-                  <button type="button" className="absolute right-2 top-2 rounded-full bg-black/60 p-1.5 text-white hover:bg-morocco">
-                    <Trash2 className="h-3 w-3" />
-                  </button>
-                </div>
-              ))}
-              <button type="button" className="flex aspect-[4/5] flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-bone/20 bg-bone/5 text-mist/40 hover:border-ignite/50 hover:text-ignite">
-                <Plus className="h-6 w-6" />
-                <span className="text-[10px] uppercase tracking-widest">Add Image</span>
+              <button type="button" onClick={addImage} className="flex items-center gap-2 text-xs uppercase tracking-widest text-ignite hover:text-ignite/80">
+                <Plus className="h-4 w-4" /> Add Image URL
               </button>
             </div>
+            <Reorder.Group axis="y" values={images} onReorder={setImages} className="space-y-4">
+              {images.map((img, index) => (
+                <Reorder.Item key={img.image_url} value={img} className="flex items-center gap-4 rounded-xl border border-bone/10 bg-ink/40 p-3">
+                  <div className="cursor-grab text-mist/30">
+                    <GripVertical className="h-5 w-5" />
+                  </div>
+                  <div className="h-16 w-16 overflow-hidden rounded-lg bg-ink">
+                    <img src={img.image_url} alt="" className="h-full w-full object-cover" />
+                  </div>
+                  <div className="flex-1 space-y-2">
+                    <Input 
+                      value={img.alt_text || ""} 
+                      onChange={e => {
+                        const newImages = [...images];
+                        newImages[index].alt_text = e.target.value;
+                        setImages(newImages);
+                      }}
+                      placeholder="Alt text"
+                      className="h-8 text-xs"
+                    />
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <button 
+                      type="button" 
+                      onClick={() => setPrimaryImage(index)}
+                      className={`p-2 rounded-full transition-colors ${img.is_primary ? 'text-ignite bg-ignite/10' : 'text-mist/30 hover:text-mist/50'}`}
+                    >
+                      <Star className="h-4 w-4" fill={img.is_primary ? "currentColor" : "none"} />
+                    </button>
+                    <button 
+                      type="button" 
+                      onClick={() => removeImage(index)}
+                      className="p-2 text-mist/30 hover:text-morocco transition-colors"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </button>
+                  </div>
+                </Reorder.Item>
+              ))}
+            </Reorder.Group>
+          </section>
+
+          <section className="rounded-2xl border border-bone/10 bg-cosmos/20 p-6 space-y-6">
+            <div className="flex items-center justify-between">
+              <h2 className="font-serif text-xl text-bone">Scent Journey (Notes)</h2>
+              <button type="button" onClick={() => setScentJourney([...scentJourney, { label: "", notes: "", icon_name: "Sparkles" }])} className="text-xs uppercase tracking-widest text-ignite">
+                + Add Note
+              </button>
+            </div>
+            <Reorder.Group axis="y" values={scentJourney} onReorder={setScentJourney} className="space-y-4">
+              {scentJourney.map((s, index) => (
+                <Reorder.Item key={index} value={s} className="flex gap-4 items-start rounded-xl border border-bone/5 bg-ink/20 p-4">
+                   <div className="cursor-grab text-mist/30 pt-2">
+                    <GripVertical className="h-5 w-5" />
+                  </div>
+                  <div className="flex-1 grid gap-4 md:grid-cols-2">
+                    <Input value={s.label} onChange={e => {
+                      const newJ = [...scentJourney];
+                      newJ[index].label = e.target.value;
+                      setScentJourney(newJ);
+                    }} placeholder="Label (e.g. Top Note)" />
+                    <Input value={s.notes} onChange={e => {
+                      const newJ = [...scentJourney];
+                      newJ[index].notes = e.target.value;
+                      setScentJourney(newJ);
+                    }} placeholder="Notes (e.g. Lavender, Bergamot)" />
+                  </div>
+                  <button type="button" onClick={() => setScentJourney(scentJourney.filter((_, i) => i !== index))} className="p-2 text-mist/30 hover:text-morocco mt-1">
+                    <Trash2 className="h-4 w-4" />
+                  </button>
+                </Reorder.Item>
+              ))}
+            </Reorder.Group>
+          </section>
+
+          <section className="rounded-2xl border border-bone/10 bg-cosmos/20 p-6 space-y-6">
+            <div className="flex items-center justify-between">
+              <h2 className="font-serif text-xl text-bone">Flavor List</h2>
+              <button type="button" onClick={() => setFlavors([...flavors, { name: "", notes: "", category_label: "Niche" }])} className="text-xs uppercase tracking-widest text-ignite">
+                + Add Flavor
+              </button>
+            </div>
+            <Reorder.Group axis="y" values={flavors} onReorder={setFlavors} className="space-y-4">
+              {flavors.map((f, index) => (
+                <Reorder.Item key={index} value={f} className="flex gap-4 items-start rounded-xl border border-bone/5 bg-ink/20 p-4">
+                   <div className="cursor-grab text-mist/30 pt-2">
+                    <GripVertical className="h-5 w-5" />
+                  </div>
+                  <div className="flex-1 grid gap-4 md:grid-cols-3">
+                    <Input value={f.name} onChange={e => {
+                      const newF = [...flavors];
+                      newF[index].name = e.target.value;
+                      setFlavors(newF);
+                    }} placeholder="Flavor Name" />
+                    <Input value={f.category_label} onChange={e => {
+                      const newF = [...flavors];
+                      newF[index].category_label = e.target.value;
+                      setFlavors(newF);
+                    }} placeholder="Label" />
+                     <Input value={f.notes} onChange={e => {
+                      const newF = [...flavors];
+                      newF[index].notes = e.target.value;
+                      setFlavors(newF);
+                    }} placeholder="Notes" />
+                  </div>
+                  <button type="button" onClick={() => setFlavors(flavors.filter((_, i) => i !== index))} className="p-2 text-mist/30 hover:text-morocco mt-1">
+                    <Trash2 className="h-4 w-4" />
+                  </button>
+                </Reorder.Item>
+              ))}
+            </Reorder.Group>
+          </section>
+          <section className="rounded-2xl border border-bone/10 bg-cosmos/20 p-6 space-y-6">
+            <div className="flex items-center justify-between">
+              <h2 className="font-serif text-xl text-bone">Ritual Guide (Steps)</h2>
+              <button type="button" onClick={() => setRituals([...rituals, { title: "", description: "", icon_name: "Flame" }])} className="text-xs uppercase tracking-widest text-ignite">
+                + Add Step
+              </button>
+            </div>
+            <Reorder.Group axis="y" values={rituals} onReorder={setRituals} className="space-y-4">
+              {rituals.map((r, index) => (
+                <Reorder.Item key={index} value={r} className="flex gap-4 items-start rounded-xl border border-bone/5 bg-ink/20 p-4">
+                   <div className="cursor-grab text-mist/30 pt-2">
+                    <GripVertical className="h-5 w-5" />
+                  </div>
+                  <div className="flex-1 grid gap-4 md:grid-cols-2">
+                    <Input value={r.title} onChange={e => {
+                      const newR = [...rituals];
+                      newR[index].title = e.target.value;
+                      setRituals(newR);
+                    }} placeholder="Step Title" />
+                    <Input value={r.description} onChange={e => {
+                      const newR = [...rituals];
+                      newR[index].description = e.target.value;
+                      setRituals(newR);
+                    }} placeholder="Step Description" />
+                  </div>
+                  <button type="button" onClick={() => setRituals(rituals.filter((_, i) => i !== index))} className="p-2 text-mist/30 hover:text-morocco mt-1">
+                    <Trash2 className="h-4 w-4" />
+                  </button>
+                </Reorder.Item>
+              ))}
+            </Reorder.Group>
+          </section>
+
+          <section className="rounded-2xl border border-bone/10 bg-cosmos/20 p-6 space-y-6">
+            <div className="flex items-center justify-between">
+              <h2 className="font-serif text-xl text-bone">Specifications</h2>
+              <button type="button" onClick={() => setSpecs([...specs, { label: "", value: "" }])} className="text-xs uppercase tracking-widest text-ignite">
+                + Add Spec
+              </button>
+            </div>
+            <Reorder.Group axis="y" values={specs} onReorder={setSpecs} className="space-y-4">
+              {specs.map((s, index) => (
+                <Reorder.Item key={index} value={s} className="flex gap-4 items-start rounded-xl border border-bone/5 bg-ink/20 p-4">
+                   <div className="cursor-grab text-mist/30 pt-2">
+                    <GripVertical className="h-5 w-5" />
+                  </div>
+                  <div className="flex-1 grid gap-4 md:grid-cols-2">
+                    <Input value={s.label} onChange={e => {
+                      const newS = [...specs];
+                      newS[index].label = e.target.value;
+                      setSpecs(newS);
+                    }} placeholder="Label (e.g. Volume)" />
+                    <Input value={s.value} onChange={e => {
+                      const newS = [...specs];
+                      newS[index].value = e.target.value;
+                      setSpecs(newS);
+                    }} placeholder="Value (e.g. 250ml)" />
+                  </div>
+                  <button type="button" onClick={() => setSpecs(specs.filter((_, i) => i !== index))} className="p-2 text-mist/30 hover:text-morocco mt-1">
+                    <Trash2 className="h-4 w-4" />
+                  </button>
+                </Reorder.Item>
+              ))}
+            </Reorder.Group>
           </section>
         </div>
 
         <aside className="space-y-6">
           <div className="rounded-2xl border border-bone/10 bg-cosmos/20 p-6 space-y-6">
-            <h2 className="font-serif text-lg text-bone">Status & Collections</h2>
+
+            <h2 className="font-serif text-lg text-bone">Status & Visibility</h2>
             <div className="space-y-4">
               <Field label="Product Status">
                 <select 
@@ -285,33 +565,50 @@ export default function AdminProductEdit() {
                   <option value="archived">Archived</option>
                 </select>
               </Field>
-              <label className="flex items-center justify-between cursor-pointer">
-                <span className="font-sans text-sm text-mist/70">Featured Ritual</span>
-                <input 
-                  type="checkbox" 
-                  checked={product.is_featured} 
-                  onChange={e => setProduct({...product, is_featured: e.target.checked})}
-                  className="h-5 w-5 rounded border-bone/20 bg-ink text-ignite focus:ring-ignite/50"
-                />
-              </label>
-              <label className="flex items-center justify-between cursor-pointer">
-                <span className="font-sans text-sm text-mist/70">New Arrival</span>
-                <input 
-                  type="checkbox" 
-                  checked={product.is_new_arrival} 
-                  onChange={e => setProduct({...product, is_new_arrival: e.target.checked})}
-                  className="h-5 w-5 rounded border-bone/20 bg-ink text-ignite focus:ring-ignite/50"
-                />
-              </label>
-              <label className="flex items-center justify-between cursor-pointer">
-                <span className="font-sans text-sm text-mist/70">Best Seller</span>
-                <input 
-                  type="checkbox" 
-                  checked={product.is_best_seller} 
-                  onChange={e => setProduct({...product, is_best_seller: e.target.checked})}
-                  className="h-5 w-5 rounded border-bone/20 bg-ink text-ignite focus:ring-ignite/50"
-                />
-              </label>
+              
+              <div className="space-y-3 pt-2">
+                <label className="flex items-center justify-between cursor-pointer group">
+                  <span className="font-sans text-sm text-mist/70 group-hover:text-bone transition-colors">Featured Ritual</span>
+                  <input type="checkbox" checked={product.is_featured} onChange={e => setProduct({...product, is_featured: e.target.checked})} className="h-5 w-5 rounded border-bone/20 bg-ink text-ignite focus:ring-ignite/50" />
+                </label>
+                <label className="flex items-center justify-between cursor-pointer group">
+                  <span className="font-sans text-sm text-mist/70 group-hover:text-bone transition-colors">New Arrival</span>
+                  <input type="checkbox" checked={product.is_new_arrival} onChange={e => setProduct({...product, is_new_arrival: e.target.checked})} className="h-5 w-5 rounded border-bone/20 bg-ink text-ignite focus:ring-ignite/50" />
+                </label>
+                <label className="flex items-center justify-between cursor-pointer group">
+                  <span className="font-sans text-sm text-mist/70 group-hover:text-bone transition-colors">Best Seller</span>
+                  <input type="checkbox" checked={product.is_best_seller} onChange={e => setProduct({...product, is_best_seller: e.target.checked})} className="h-5 w-5 rounded border-bone/20 bg-ink text-ignite focus:ring-ignite/50" />
+                </label>
+              </div>
+
+              <div className="h-px bg-bone/10 my-6" />
+              <p className="font-sans text-[10px] uppercase tracking-widest text-mist/40">Section Visibility</p>
+              
+              {[
+                { key: 'show_description', label: 'Description' },
+                { key: 'show_scent_journey', label: 'Scent Journey' },
+                { key: 'show_ritual_guide', label: 'Ritual Guide' },
+                { key: 'show_premium_details', label: 'Premium Details' },
+                { key: 'show_editorial_story', label: 'Editorial Story' },
+                { key: 'show_flavor_list', label: 'Flavor List' },
+                { key: 'show_why_love_it', label: 'Why Love It' },
+                { key: 'show_specs', label: 'Specifications' },
+                { key: 'show_perfect_for', label: 'Perfect For' },
+                { key: 'show_reviews', label: 'Reviews' },
+                { key: 'show_related', label: 'Related' },
+              ].map(section => (
+                <label key={section.key} className="flex items-center justify-between cursor-pointer group">
+                  <span className="font-sans text-sm text-mist/70 group-hover:text-bone transition-colors">{section.label}</span>
+                  <button 
+                    type="button" 
+                    onClick={() => setProduct({...product, [section.key]: !product[section.key]})}
+                    className={`transition-colors ${product[section.key] ? 'text-ignite' : 'text-mist/20'}`}
+                  >
+                    {product[section.key] ? <Eye className="h-5 w-5" /> : <EyeOff className="h-5 w-5" />}
+                  </button>
+                </label>
+              ))}
+
               <Field label="Category">
                 <select 
                   value={product.category_id || ""} 
