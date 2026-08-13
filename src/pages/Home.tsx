@@ -3,7 +3,7 @@ import EditorialQuote from "@/components/editorial/EditorialQuote";
 import FragranceQuiz from "@/components/quiz/FragranceQuiz";
 import WhyEnkindle from "@/components/philosophy/WhyEnkindle";
 import OurValues from "@/components/values/OurValues";
-import FeaturedCollection from "@/components/featured/FeaturedCollection";
+
 import ScentJourney from "@/components/journey/ScentJourney";
 import FounderStory from "@/components/founder/FounderStory";
 import RitualGuide from "@/components/ritual/RitualGuide";
@@ -27,8 +27,7 @@ export default function Home() {
       <WhyEnkindle />
       {/* 05 — Our Values */}
       <OurValues />
-      {/* 06 — Featured Collection */}
-      <FeaturedCollection />
+
 
       {/* Journey */}
       <section className="relative bg-ink py-6 border-t border-bone/10">
