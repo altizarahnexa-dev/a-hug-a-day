@@ -215,7 +215,6 @@ export default function Product() {
   const { add } = useCart();
   const { notify } = useBagFeedback();
   const nav = useNavigate();
-  const [addState, setAddState] = useState<"idle" | "adding" | "added">("idle");
 
   const addToBag = (goToBag = false) => {
     if (addState !== "idle") return;
