@@ -9,10 +9,15 @@ import {
   Image as ImageIcon,
   Loader2,
   Check,
-  AlertCircle
+  AlertCircle,
+  GripVertical,
+  Star,
+  Eye,
+  EyeOff
 } from "lucide-react";
-import { motion } from "framer-motion";
+import { motion, Reorder } from "framer-motion";
 import { Field, Input, Textarea } from "@/components/ui/Field";
+import { toast } from "sonner";
 
 export default function AdminProductEdit() {
   const { id } = useParams();
@@ -28,11 +33,34 @@ export default function AdminProductEdit() {
     fragrance: "",
     tagline: "",
     description: "",
-    is_available: true,
+    status: 'draft',
     is_featured: false,
+    is_new_arrival: false,
+    is_best_seller: false,
+    show_description: true,
+    show_scent_journey: true,
+    show_ritual_guide: true,
+    show_premium_details: true,
+    show_editorial_story: true,
+    show_flavor_list: true,
+    show_why_love_it: true,
+    show_specs: true,
+    show_perfect_for: true,
+    show_reviews: true,
+    show_related: true,
+    ritual_title: 'Ritual Guide',
+    ritual_subtitle: 'How to experience the essence',
+    cta_text: 'Order via WhatsApp'
   });
   
   const [images, setImages] = useState<any[]>([]);
+  const [features, setFeatures] = useState<any[]>([]);
+  const [scentJourney, setScentJourney] = useState<any[]>([]);
+  const [rituals, setRituals] = useState<any[]>([]);
+  const [flavors, setFlavors] = useState<any[]>([]);
+  const [highlights, setHighlights] = useState<any[]>([]);
+  const [specs, setSpecs] = useState<any[]>([]);
+  const [perfectFor, setPerfectFor] = useState<any[]>([]);
 
   const [categories, setCategories] = useState<any[]>([]);
   const [collections, setCollections] = useState<any[]>([]);
@@ -59,16 +87,31 @@ export default function AdminProductEdit() {
         .from("products")
         .select(`
           *,
-          product_images(*)
+          product_images(*),
+          product_features(*),
+          product_scent_journey(*),
+          product_rituals(*),
+          product_flavors(*),
+          product_highlights(*),
+          product_specs(*),
+          product_perfect_for(*)
         `)
         .eq("id", id!)
         .single();
 
       if (error) throw error;
       setProduct(data);
-      setImages(data.product_images || []);
+      setImages(data.product_images?.sort((a: any, b: any) => a.sort_order - b.sort_order) || []);
+      setFeatures(data.product_features?.sort((a: any, b: any) => a.sort_order - b.sort_order) || []);
+      setScentJourney(data.product_scent_journey?.sort((a: any, b: any) => a.sort_order - b.sort_order) || []);
+      setRituals(data.product_rituals?.sort((a: any, b: any) => a.sort_order - b.sort_order) || []);
+      setFlavors(data.product_flavors?.sort((a: any, b: any) => a.sort_order - b.sort_order) || []);
+      setHighlights(data.product_highlights?.sort((a: any, b: any) => a.sort_order - b.sort_order) || []);
+      setSpecs(data.product_specs?.sort((a: any, b: any) => a.sort_order - b.sort_order) || []);
+      setPerfectFor(data.product_perfect_for?.sort((a: any, b: any) => a.sort_order - b.sort_order) || []);
     } catch (err) {
       console.error("Error fetching product:", err);
+      toast.error("Failed to load product");
     } finally {
       setLoading(false);
     }
@@ -80,7 +123,15 @@ export default function AdminProductEdit() {
     
     try {
       const productData = { ...product };
-      delete productData.product_images; // Remove related data before save
+      // Remove related data before save
+      delete productData.product_images;
+      delete productData.product_features;
+      delete productData.product_scent_journey;
+      delete productData.product_rituals;
+      delete productData.product_flavors;
+      delete productData.product_highlights;
+      delete productData.product_specs;
+      delete productData.product_perfect_for;
       
       let productId = id;
       
@@ -100,12 +151,61 @@ export default function AdminProductEdit() {
         if (error) throw error;
       }
 
+      // Save related entities
+      // For simplicity in this edit, we'll delete and re-insert for most relations
+      // A more robust way would be differential updates.
+      
+      const syncRelation = async (table: string, items: any[]) => {
+        await supabase.from(table).delete().eq("product_id", productId);
+        if (items.length > 0) {
+          await supabase.from(table).insert(
+            items.map((item, index) => {
+              const { id: _, created_at: __, ...rest } = item;
+              return { ...rest, product_id: productId, sort_order: index };
+            })
+          );
+        }
+      };
+
+      await Promise.all([
+        syncRelation("product_images", images),
+        syncRelation("product_features", features),
+        syncRelation("product_scent_journey", scentJourney),
+        syncRelation("product_rituals", rituals),
+        syncRelation("product_flavors", flavors),
+        syncRelation("product_highlights", highlights),
+        syncRelation("product_specs", specs),
+        syncRelation("product_perfect_for", perfectFor)
+      ]);
+
+      toast.success("Product saved successfully");
       navigate("/admin/products");
     } catch (err) {
       console.error("Error saving product:", err);
+      toast.error("Failed to save product");
     } finally {
       setSaving(false);
     }
+  };
+
+  const addImage = () => {
+    const url = prompt("Enter image URL:");
+    if (url) {
+      setImages([...images, { 
+        image_url: url, 
+        image_type: 'Gallery', 
+        is_primary: images.length === 0,
+        sort_order: images.length 
+      }]);
+    }
+  };
+
+  const setPrimaryImage = (index: number) => {
+    setImages(images.map((img, i) => ({ ...img, is_primary: i === index })));
+  };
+
+  const removeImage = (index: number) => {
+    setImages(images.filter((_, i) => i !== index));
   };
 
   if (loading) {
