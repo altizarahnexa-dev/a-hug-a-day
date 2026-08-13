@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
@@ -15,6 +15,7 @@ import { PageHero } from "@/components/ui/PageHero";
 import { Field, Input, Textarea } from "@/components/ui/Field";
 import { useCart } from "@/context/CartContext";
 import { priceBDT } from "@/lib/format";
+import { supabase } from "@/integrations/supabase/client";
 
 const methods = [
   { id: "stripe", label: "Card · Stripe", note: "Visa, MasterCard, AmEx" },
@@ -37,16 +38,44 @@ export default function Checkout() {
   const [method, setMethod] = useState("stripe");
   const [ship, setShip] = useState("standard");
   const [giftWrap, setGiftWrap] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [session, setSession] = useState<any>(null);
+
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      setSession(session);
+    });
+  }, []);
 
   const shipping = delivery.find((d) => d.id === ship)?.price ?? 0;
   const wrap = giftWrap ? 200 : 0;
   const total = subtotal + shipping + wrap;
 
-  const placeOrder = (e: React.FormEvent) => {
+  const placeOrder = async (e: React.FormEvent) => {
     e.preventDefault();
-    const orderId = `EK-${Math.floor(100000 + Math.random() * 899999)}`;
-    clear();
-    nav(`/order-success?id=${orderId}`);
+    setLoading(true);
+
+    try {
+      const orderId = `EK-${Math.floor(100000 + Math.random() * 899999)}`;
+      
+      // Log inquiry/order in DB
+      for (const item of items) {
+        await supabase.from("inquiries").insert({
+          product_name: item.name,
+          price_bdt: item.priceBDT,
+          quantity: item.qty,
+          status: 'New',
+          message: `Order Method: ${method}, Shipping: ${ship}, Gift Wrap: ${giftWrap ? 'Yes' : 'No'}`
+        });
+      }
+
+      clear();
+      nav(`/order-success?id=${orderId}`);
+    } catch (err) {
+      console.error("Error placing order:", err);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
