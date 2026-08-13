@@ -539,7 +539,8 @@ export default function Product() {
                     {String(flavor.id).padStart(2, '0')}
                   </span>
                   <div className="flex flex-col gap-2">
-                    <h3 className="font-serif text-2xl text-bone group-hover:text-ignite transition-colors duration-500">
+                    <h3 className="font-serif text-2xl text-bone group-hover:text-ignite transition-colors duration-500 flex flex-col gap-1">
+                      <span className="text-[10px] uppercase tracking-[0.2em] text-mist/40 font-sans">Niche</span>
                       {flavor.name}
                     </h3>
                     <p className="font-serif text-lg text-mist/70 leading-relaxed italic">
