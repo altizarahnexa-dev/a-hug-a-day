@@ -1,0 +1,23 @@
+DROP POLICY IF EXISTS "Allow anon all on products" ON public.products;
+DROP POLICY IF EXISTS "Allow anon all on product_images" ON public.product_images;
+DROP POLICY IF EXISTS "Allow anon all on product_features" ON public.product_features;
+DROP POLICY IF EXISTS "Allow anon all on product_scent_journey" ON public.product_scent_journey;
+DROP POLICY IF EXISTS "Allow anon all on product_rituals" ON public.product_rituals;
+DROP POLICY IF EXISTS "Allow anon all on product_flavors" ON public.product_flavors;
+DROP POLICY IF EXISTS "Allow anon all on product_highlights" ON public.product_highlights;
+DROP POLICY IF EXISTS "Allow anon all on product_specs" ON public.product_specs;
+DROP POLICY IF EXISTS "Allow anon all on product_perfect_for" ON public.product_perfect_for;
+DROP POLICY IF EXISTS "Allow anon all on product_reviews" ON public.product_reviews;
+DROP POLICY IF EXISTS "Allow anon all on product_related" ON public.product_related;
+
+CREATE POLICY "Allow anon all on products" ON public.products FOR ALL TO anon USING (true) WITH CHECK (true);
+CREATE POLICY "Allow anon all on product_images" ON public.product_images FOR ALL TO anon USING (true) WITH CHECK (true);
+CREATE POLICY "Allow anon all on product_features" ON public.product_features FOR ALL TO anon USING (true) WITH CHECK (true);
+CREATE POLICY "Allow anon all on product_scent_journey" ON public.product_scent_journey FOR ALL TO anon USING (true) WITH CHECK (true);
+CREATE POLICY "Allow anon all on product_rituals" ON public.product_rituals FOR ALL TO anon USING (true) WITH CHECK (true);
+CREATE POLICY "Allow anon all on product_flavors" ON public.product_flavors FOR ALL TO anon USING (true) WITH CHECK (true);
+CREATE POLICY "Allow anon all on product_highlights" ON public.product_highlights FOR ALL TO anon USING (true) WITH CHECK (true);
+CREATE POLICY "Allow anon all on product_specs" ON public.product_specs FOR ALL TO anon USING (true) WITH CHECK (true);
+CREATE POLICY "Allow anon all on product_perfect_for" ON public.product_perfect_for FOR ALL TO anon USING (true) WITH CHECK (true);
+CREATE POLICY "Allow anon all on product_reviews" ON public.product_reviews FOR ALL TO anon USING (true) WITH CHECK (true);
+CREATE POLICY "Allow anon all on product_related" ON public.product_related FOR ALL TO anon USING (true) WITH CHECK (true);
