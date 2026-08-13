@@ -29,6 +29,60 @@ export type Database = {
         }
         Relationships: []
       }
+      categories: {
+        Row: {
+          created_at: string | null
+          description: string | null
+          id: string
+          image_url: string | null
+          name: string
+          slug: string
+        }
+        Insert: {
+          created_at?: string | null
+          description?: string | null
+          id?: string
+          image_url?: string | null
+          name: string
+          slug: string
+        }
+        Update: {
+          created_at?: string | null
+          description?: string | null
+          id?: string
+          image_url?: string | null
+          name?: string
+          slug?: string
+        }
+        Relationships: []
+      }
+      collections: {
+        Row: {
+          created_at: string | null
+          description: string | null
+          id: string
+          image_url: string | null
+          name: string
+          slug: string
+        }
+        Insert: {
+          created_at?: string | null
+          description?: string | null
+          id?: string
+          image_url?: string | null
+          name: string
+          slug: string
+        }
+        Update: {
+          created_at?: string | null
+          description?: string | null
+          id?: string
+          image_url?: string | null
+          name?: string
+          slug?: string
+        }
+        Relationships: []
+      }
       flavor_list: {
         Row: {
           id: string
@@ -97,6 +151,47 @@ export type Database = {
           },
         ]
       }
+      inventory_logs: {
+        Row: {
+          adjustment_amount: number | null
+          admin_id: string | null
+          created_at: string | null
+          id: string
+          new_quantity: number | null
+          previous_quantity: number | null
+          product_id: string | null
+          reason: string | null
+        }
+        Insert: {
+          adjustment_amount?: number | null
+          admin_id?: string | null
+          created_at?: string | null
+          id?: string
+          new_quantity?: number | null
+          previous_quantity?: number | null
+          product_id?: string | null
+          reason?: string | null
+        }
+        Update: {
+          adjustment_amount?: number | null
+          admin_id?: string | null
+          created_at?: string | null
+          id?: string
+          new_quantity?: number | null
+          previous_quantity?: number | null
+          product_id?: string | null
+          reason?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "inventory_logs_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       product_features: {
         Row: {
           icon_name: string | null
@@ -135,24 +230,30 @@ export type Database = {
       product_images: {
         Row: {
           alt_text: string | null
+          caption: string | null
           created_at: string
           id: string
+          image_type: string | null
           image_url: string
           product_id: string
           sort_order: number | null
         }
         Insert: {
           alt_text?: string | null
+          caption?: string | null
           created_at?: string
           id?: string
+          image_type?: string | null
           image_url: string
           product_id: string
           sort_order?: number | null
         }
         Update: {
           alt_text?: string | null
+          caption?: string | null
           created_at?: string
           id?: string
+          image_type?: string | null
           image_url?: string
           product_id?: string
           sort_order?: number | null
@@ -263,89 +364,221 @@ export type Database = {
           },
         ]
       }
+      product_tag_mappings: {
+        Row: {
+          product_id: string
+          tag_id: string
+        }
+        Insert: {
+          product_id: string
+          tag_id: string
+        }
+        Update: {
+          product_id?: string
+          tag_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_tag_mappings_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "product_tag_mappings_tag_id_fkey"
+            columns: ["tag_id"]
+            isOneToOne: false
+            referencedRelation: "product_tags"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      product_tags: {
+        Row: {
+          created_at: string | null
+          id: string
+          name: string
+        }
+        Insert: {
+          created_at?: string | null
+          id?: string
+          name: string
+        }
+        Update: {
+          created_at?: string | null
+          id?: string
+          name?: string
+        }
+        Relationships: []
+      }
       products: {
         Row: {
+          allow_backorders: boolean | null
           badge: string | null
+          brand: string | null
           burn_time: string | null
           capacity: string | null
+          care_instructions: string | null
           category: string | null
+          category_id: string | null
+          collection_id: string | null
           compare_at_price: number | null
+          cost_price_bdt: number | null
           created_at: string
           description: string | null
           description_extra: Json | null
           fragrance: string | null
           fragrance_mood: string | null
           id: string
+          is_best_seller: boolean | null
           is_featured: boolean | null
+          is_new_arrival: boolean | null
           is_published: boolean | null
+          low_stock_threshold: number | null
           name: string
+          perfect_for_intro: string | null
           price_bdt: number
+          price_on_request: boolean | null
+          product_subtitle: string | null
+          product_type: string | null
+          regular_price_bdt: number | null
+          sale_price_bdt: number | null
           seo_description: string | null
           seo_keywords: string | null
           seo_title: string | null
+          short_description: string | null
+          short_name: string | null
+          sku: string | null
           slug: string
           smoke_info: string | null
           sort_order: number | null
+          status: string | null
+          stock_quantity: number | null
           tagline: string | null
+          track_inventory: boolean | null
           updated_at: string
+          usage_instructions: string | null
           wax_type: string | null
+          why_you_love_it: string | null
           wick_type: string | null
         }
         Insert: {
+          allow_backorders?: boolean | null
           badge?: string | null
+          brand?: string | null
           burn_time?: string | null
           capacity?: string | null
+          care_instructions?: string | null
           category?: string | null
+          category_id?: string | null
+          collection_id?: string | null
           compare_at_price?: number | null
+          cost_price_bdt?: number | null
           created_at?: string
           description?: string | null
           description_extra?: Json | null
           fragrance?: string | null
           fragrance_mood?: string | null
           id?: string
+          is_best_seller?: boolean | null
           is_featured?: boolean | null
+          is_new_arrival?: boolean | null
           is_published?: boolean | null
+          low_stock_threshold?: number | null
           name: string
+          perfect_for_intro?: string | null
           price_bdt?: number
+          price_on_request?: boolean | null
+          product_subtitle?: string | null
+          product_type?: string | null
+          regular_price_bdt?: number | null
+          sale_price_bdt?: number | null
           seo_description?: string | null
           seo_keywords?: string | null
           seo_title?: string | null
+          short_description?: string | null
+          short_name?: string | null
+          sku?: string | null
           slug: string
           smoke_info?: string | null
           sort_order?: number | null
+          status?: string | null
+          stock_quantity?: number | null
           tagline?: string | null
+          track_inventory?: boolean | null
           updated_at?: string
+          usage_instructions?: string | null
           wax_type?: string | null
+          why_you_love_it?: string | null
           wick_type?: string | null
         }
         Update: {
+          allow_backorders?: boolean | null
           badge?: string | null
+          brand?: string | null
           burn_time?: string | null
           capacity?: string | null
+          care_instructions?: string | null
           category?: string | null
+          category_id?: string | null
+          collection_id?: string | null
           compare_at_price?: number | null
+          cost_price_bdt?: number | null
           created_at?: string
           description?: string | null
           description_extra?: Json | null
           fragrance?: string | null
           fragrance_mood?: string | null
           id?: string
+          is_best_seller?: boolean | null
           is_featured?: boolean | null
+          is_new_arrival?: boolean | null
           is_published?: boolean | null
+          low_stock_threshold?: number | null
           name?: string
+          perfect_for_intro?: string | null
           price_bdt?: number
+          price_on_request?: boolean | null
+          product_subtitle?: string | null
+          product_type?: string | null
+          regular_price_bdt?: number | null
+          sale_price_bdt?: number | null
           seo_description?: string | null
           seo_keywords?: string | null
           seo_title?: string | null
+          short_description?: string | null
+          short_name?: string | null
+          sku?: string | null
           slug?: string
           smoke_info?: string | null
           sort_order?: number | null
+          status?: string | null
+          stock_quantity?: number | null
           tagline?: string | null
+          track_inventory?: boolean | null
           updated_at?: string
+          usage_instructions?: string | null
           wax_type?: string | null
+          why_you_love_it?: string | null
           wick_type?: string | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "products_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "categories"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "products_collection_id_fkey"
+            columns: ["collection_id"]
+            isOneToOne: false
+            referencedRelation: "collections"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       profiles: {
         Row: {
