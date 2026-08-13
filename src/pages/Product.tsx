@@ -1,16 +1,16 @@
-import { useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { Helmet } from "react-helmet-async";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useCart } from "@/context/CartContext";
 import { useBagFeedback } from "@/components/feedback/BagFeedback";
-import { Check, Loader2 } from "lucide-react";
 import {
+  Check,
+  Loader2,
+  MessageSquare,
   ArrowRight,
   ChevronLeft,
   ChevronRight,
-  ChevronRight as Crumb,
-  Heart,
   Minus,
   Plus,
   RotateCcw,
@@ -28,9 +28,11 @@ import {
   Waves,
   Sunrise,
   Moon,
+  Heart,
 } from "lucide-react";
 import { Container } from "@/components/ui/Container";
-import { productDetails, flavorList } from "@/data/products";
+import { supabase } from "@/integrations/supabase/client";
+import { flavorList as staticFlavorList } from "@/data/products";
 import candleHero from "@/assets/hero-match.jpg";
 import candleJournal from "@/assets/journal-candle.jpg";
 import candleTestimonial from "@/assets/testimonial-candle.jpg";
@@ -107,23 +109,81 @@ function FlameRating({ value }: { value: number }) {
 
 export default function Product() {
   const { slug } = useParams();
-  const detail = slug ? productDetails[slug] : undefined;
+  const [product, setProduct] = useState<any>(null);
+  const [loading, setLoading] = useState(true);
+  const [flavorList, setFlavorList] = useState<any[]>(staticFlavorList);
+
+  useEffect(() => {
+    async function fetchProduct() {
+      if (!slug) return;
+      setLoading(true);
+      
+      try {
+        const { data, error } = await supabase
+          .from("products")
+          .select(`
+            *,
+            product_images(*),
+            product_features(*),
+            product_scent_journey(*),
+            product_specs(*),
+            product_perfect_for(*)
+          `)
+          .eq("slug", slug)
+          .single();
+
+        if (error) throw error;
+        setProduct(data);
+
+        // Fetch flavor list too
+        const { data: flavors } = await supabase
+          .from("flavor_list")
+          .select("*")
+          .order("sort_order", { ascending: true });
+        
+        if (flavors && flavors.length > 0) {
+          setFlavorList(flavors);
+        }
+      } catch (err) {
+        console.error("Error fetching product:", err);
+      } finally {
+        setLoading(false);
+      }
+    }
+    fetchProduct();
+  }, [slug]);
+
+  const detail = product;
 
   const productId = detail?.slug ?? "noir";
   const productName = detail?.name ?? "Noir Cuir";
   const productTagline = detail?.tagline ?? "For the Bold Return";
   const productFragrance = detail?.fragrance ?? "Leather · Smoke · Amber";
-  const productPrice = detail?.priceBDT ?? 2800;
+  const productPrice = detail?.price_bdt ?? 2800;
   const productDescription =
     detail?.description ??
     "Leather, smoke, and the memory of a library at midnight. Noir Cuir doesn't enter a room — it claims it. For evenings when you need to feel anchored.";
-  const gallery = detail?.images?.length ? detail.images : thumbs;
-  const featureList = detail?.features
-    ? detail.features.map((f, i) => ({ ...f, icon: features[i]?.icon ?? Clock }))
+  
+  const gallery = detail?.product_images?.length 
+    ? detail.product_images.sort((a: any, b: any) => a.sort_order - b.sort_order).map((img: any) => img.image_url) 
+    : thumbs;
+    
+  const featureList = detail?.product_features?.length
+    ? detail.product_features.sort((a: any, b: any) => a.sort_order - b.sort_order).map((f: any, i: number) => ({ 
+        top: f.top_label, 
+        label: f.sub_label, 
+        icon: features[i]?.icon ?? Clock 
+      }))
     : features;
-  const journey = detail?.scentJourney
-    ? detail.scentJourney.map((s, i) => ({ ...s, icon: journeyIcons[i] ?? Sparkles }))
+
+  const journey = detail?.product_scent_journey?.length
+    ? detail.product_scent_journey.sort((a: any, b: any) => a.sort_order - b.sort_order).map((s: any, i: number) => ({ 
+        label: s.label, 
+        notes: s.notes, 
+        icon: journeyIcons[i] ?? Sparkles 
+      }))
     : scentJourney;
+
   const priceLabel = `BDT ${productPrice.toLocaleString("en-US")}`;
 
   const [activeThumb, setActiveThumb] = useState(0);
@@ -153,6 +213,22 @@ export default function Product() {
       }
       window.setTimeout(() => setAddState("idle"), 2000);
     }, 550);
+  };
+
+  const logWhatsAppInquiry = async () => {
+    try {
+      await supabase.from("inquiries").insert({
+        product_name: productName,
+        price_bdt: productPrice,
+        quantity: qty,
+        status: 'New',
+        message: 'WhatsApp Inquiry from Product Detail Page'
+      });
+      const whatsappUrl = `https://wa.me/8801300444976?text=${encodeURIComponent(`Hello Enkindle, I'd like to order ${qty}x ${productName}.`)}`;
+      window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    } catch (err) {
+      console.error("Error logging inquiry:", err);
+    }
   };
 
   return (
@@ -187,7 +263,7 @@ export default function Product() {
               <div className="w-full min-w-0 max-w-full md:flex md:items-start md:gap-4">
                 {/* Vertical thumbnail rail — desktop only */}
                 <div className="hidden md:flex flex-col gap-3 shrink-0">
-                  {gallery.map((src, i) => (
+                  {gallery.map((src: string, i: number) => (
                     <button
                       key={i}
                       onClick={() => setActiveThumb(i)}
@@ -230,7 +306,7 @@ export default function Product() {
                       { icon: RotateCcw, label: "360°" },
                       { icon: Pause, label: "Pause" },
                       { icon: ZoomIn, label: "Zoom" },
-                    ].map(({ icon: Icon, label }) => (
+                    ].map(({ icon: Icon, label }: { icon: any, label: string }) => (
                       <button
                         key={label}
                         className="glass group/tool flex h-14 w-14 flex-col items-center justify-center rounded-full border border-bone/15 text-mist/80 transition-all duration-500 hover:border-ignite/60 hover:text-bone hover:shadow-[0_0_22px_rgba(229,56,52,0.45)]"
@@ -245,7 +321,7 @@ export default function Product() {
 
               {/* Mobile horizontal thumbnails */}
               <div className="mt-5 flex w-full min-w-0 max-w-full gap-3 overflow-x-auto px-6 pb-1 scrollbar-none md:hidden">
-                {gallery.map((src, i) => (
+                {gallery.map((src: string, i: number) => (
                   <button
                     key={i}
                     onClick={() => setActiveThumb(i)}
@@ -266,7 +342,7 @@ export default function Product() {
               <div className="mt-6 hidden md:block">
                 <div className="rounded-2xl border border-bone/10 bg-cosmos/30 p-6">
                   <div className="grid grid-cols-4 gap-4">
-                    {featureList.map(({ icon: Icon, top, label }) => (
+                    {featureList.map(({ icon: Icon, top, label }: { icon: any, top: string, label: string }) => (
                       <div key={label} className="flex flex-col items-center text-center">
                         <span className="flex h-12 w-12 items-center justify-center rounded-full border border-ignite/40 bg-ink/60">
                           <Icon className="h-5 w-5 text-ignite" strokeWidth={1.4} />
@@ -293,9 +369,9 @@ export default function Product() {
                   className="flex items-center gap-2 font-sans text-[11px] uppercase tracking-wider text-mist/60"
                 >
                   <Link to="/" className="hover:text-bone transition-colors">Home</Link>
-                  <Crumb className="h-3 w-3 text-mist/40" />
+                  <ChevronRight className="h-3 w-3 text-mist/40" />
                   <Link to="/collection" className="hover:text-bone transition-colors">Collection</Link>
-                  <Crumb className="h-3 w-3 text-mist/40" />
+                  <ChevronRight className="h-3 w-3 text-mist/40" />
                   <span className="text-bone">{productName}</span>
                 </nav>
                 <button
@@ -320,7 +396,7 @@ export default function Product() {
               {/* Features — mobile: horizontal snap strip. Desktop uses top bar. */}
               <div className="mt-10 w-full min-w-0 max-w-full md:hidden">
                 <div className="grid w-full min-w-0 max-w-full grid-cols-2 gap-3">
-                  {featureList.map(({ icon: Icon, top, label }) => (
+                  {featureList.map(({ icon: Icon, top, label }: { icon: any, top: string, label: string }) => (
                     <div
                       key={label}
                       className="flex h-[96px] min-w-0 max-w-full flex-col items-center justify-center gap-2 rounded-2xl border border-bone/10 bg-ink/50 px-3 text-center backdrop-blur-md"
@@ -389,6 +465,13 @@ export default function Product() {
                       )}
                     </AnimatePresence>
                   </button>
+                  <button
+                    onClick={logWhatsAppInquiry}
+                    className="group/wa relative inline-flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full border border-bone/15 bg-ink/40 text-mist/80 transition-all duration-500 hover:border-ignite hover:text-ignite hover:shadow-[0_0_24px_rgba(229,56,52,0.3)] md:h-[52px] md:w-[52px]"
+                    aria-label="Order via WhatsApp"
+                  >
+                    <MessageSquare className="h-5 w-5" />
+                  </button>
                 </div>
                 <div className="mt-6 text-center md:mt-4 md:text-left">
                   <Link
@@ -413,7 +496,7 @@ export default function Product() {
 
                   <ul className="relative mt-8 space-y-8">
                     <span className="absolute left-[22px] top-3 bottom-3 w-px bg-gradient-to-b from-ignite/60 via-ignite/25 to-transparent" />
-                    {journey.map(({ icon: Icon, label, notes }, i) => (
+                    {journey.map(({ icon: Icon, label, notes }: { icon: any, label: string, notes: string }, i: number) => (
                       <motion.li
                         key={label}
                         initial={{ opacity: 0, x: -8 }}
@@ -482,7 +565,7 @@ export default function Product() {
                   <div className="mt-10 relative">
                     <div className="absolute top-6 left-0 right-0 h-px bg-bone/10" />
                     <div className="relative flex justify-between gap-4">
-                      {featureList.map(({ icon: Icon, top, label }) => (
+                      {featureList.map(({ icon: Icon, top, label }: { icon: any, top: string, label: string }) => (
                         <div key={label} className="flex flex-col items-center text-center">
                           <span className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full border border-ignite/30 bg-ink shadow-[0_0_12px_rgba(229,56,52,0.2)]">
                             <Icon className="h-4 w-4 text-ignite" strokeWidth={1.5} />
@@ -508,7 +591,7 @@ export default function Product() {
           <p className="font-sans text-mist leading-[1.75] text-[17px] md:text-[18px] md:leading-[1.8]">
             {productDescription}
           </p>
-          {detail?.descriptionExtra?.map((para) => (
+          {detail?.description_extra?.map((para: string) => (
             <p
               key={para.slice(0, 24)}
               className="mt-5 font-sans text-mist/80 leading-[1.75] text-[16px] md:text-[17px] md:leading-[1.8]"
@@ -601,7 +684,7 @@ export default function Product() {
                     Why You'll Love It
                   </p>
                   <ul className="mt-6 space-y-4">
-                    {detail.highlights.map((h) => (
+                    {detail.highlights?.map((h: string) => (
                       <li key={h} className="flex items-start gap-3">
                         <Check className="mt-0.5 h-4 w-4 shrink-0 text-ignite" strokeWidth={2} />
                         <span className="font-sans text-[15px] text-mist/85 leading-[1.6]">{h}</span>
@@ -623,7 +706,7 @@ export default function Product() {
                     Product Specifications
                   </p>
                   <dl className="mt-6 divide-y divide-bone/10">
-                    {detail.specs.map((s) => (
+                    {detail.product_specs?.sort((a: any, b: any) => a.sort_order - b.sort_order).map((s: any) => (
                       <div key={s.label} className="flex flex-wrap items-baseline justify-between gap-3 py-3.5">
                         <dt className="font-sans text-[11px] uppercase tracking-wider text-mist/60">
                           {s.label}
@@ -648,12 +731,12 @@ export default function Product() {
                   Perfect For
                 </p>
                 <div className="mt-6 flex flex-wrap gap-2.5">
-                  {detail.perfectFor.map((p) => (
+                  {detail.product_perfect_for?.sort((a: any, b: any) => a.sort_order - b.sort_order).map((p: any) => (
                     <span
                       key={p}
                       className="rounded-full border border-bone/15 bg-ink/40 px-4 py-2 font-sans text-[12px] uppercase tracking-wider text-bone/90 backdrop-blur-md"
                     >
-                      {p}
+                      {p.item}
                     </span>
                   ))}
                 </div>

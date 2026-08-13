@@ -76,7 +76,21 @@ function NoteCard({
 
 const WHATSAPP_URL =
   "https://api.whatsapp.com/send/?phone=8801300444976&text&type=phone_number&app_absent=0";
-const openWhatsApp = () => {
+const openWhatsApp = async (product?: Product) => {
+  if (product) {
+    try {
+      const { supabase } = await import("@/integrations/supabase/client");
+      await supabase.from("inquiries").insert({
+        product_name: product.name,
+        price_bdt: 1200, // Based on modal price display
+        quantity: 1,
+        status: 'New',
+        message: 'WhatsApp Inquiry from Know Us (Brand Story)'
+      });
+    } catch (err) {
+      console.error("Error logging inquiry:", err);
+    }
+  }
   window.open(WHATSAPP_URL, "_blank", "noopener,noreferrer");
 };
 
@@ -249,7 +263,7 @@ function ProductModal({
               <div className="mt-5 flex justify-center pb-2">
                 <MagneticButton className="gap-2"
                   variant="primary"
-                  onClick={() => openWhatsApp()}
+                  onClick={() => openWhatsApp(product)}
                 ><WhatsAppIcon /><span>Experience Luxury Fragrance</span></MagneticButton>
               </div>
             </div>

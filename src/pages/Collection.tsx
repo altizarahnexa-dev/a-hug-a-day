@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import {
@@ -30,6 +30,7 @@ import fishbowlCandle from "@/assets/fishbowl-candle.png";
 import roseRoundCandle from "@/assets/rose-round-candle.jpg";
 import matchaLatteCandle from "@/assets/matcha-latte-candle.png";
 import imperialVelvetCandle from "@/assets/imperial-velvet-candle.png";
+import { supabase } from "@/integrations/supabase/client";
 
 const sortTabs = ["Newest", "Most Loved", "Morning", "Evening", "Limited Edition"] as const;
 
@@ -236,8 +237,44 @@ function RitualCard({ ritual, index }: { ritual: Ritual; index: number }) {
 export default function Collection() {
   const [sort, setSort] = useState<(typeof sortTabs)[number]>("Newest");
   const [category, setCategory] = useState("Morning");
+  const [dbRituals, setDbRituals] = useState<Ritual[]>([]);
+  const [loading, setLoading] = useState(true);
 
-  const list = useMemo(() => rituals, []);
+  useEffect(() => {
+    async function fetchProducts() {
+      try {
+        const { data, error } = await supabase
+          .from("products")
+          .select("*, product_images(*)")
+          .eq("is_published", true)
+          .order("sort_order", { ascending: true });
+
+        if (error) throw error;
+
+        const mapped: Ritual[] = data.map((p) => ({
+          id: p.slug,
+          name: p.name,
+          tagline: p.tagline || "",
+          image: p.product_images?.[0]?.image_url || imperialVelvetCandle,
+          calm: 5, 
+          focus: 4,
+          warmth: 4,
+        }));
+
+        setDbRituals(mapped);
+      } catch (err) {
+        console.error("Error fetching products:", err);
+      } finally {
+        setLoading(false);
+      }
+    }
+    fetchProducts();
+  }, []);
+
+  const list = useMemo(() => {
+    if (dbRituals.length > 0) return dbRituals;
+    return rituals;
+  }, [dbRituals]);
 
   return (
     <>

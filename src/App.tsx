@@ -1,5 +1,6 @@
 import { Routes, Route } from "react-router-dom";
 import { useLenis } from "@/hooks/useLenis";
+import { lazy, Suspense } from "react";
 import ScrollToTop from "@/components/system/ScrollToTop";
 import Layout from "@/components/layout/Layout";
 import Home from "@/pages/Home";
@@ -35,17 +36,38 @@ import Settings from "@/pages/account/Settings";
 import Addresses from "@/pages/account/Addresses";
 import PaymentMethods from "@/pages/account/PaymentMethods";
 
+// Admin Pages
+const AdminLayout = lazy(() => import("./pages/admin/AdminLayout"));
+const AdminLogin = lazy(() => import("./pages/admin/Login"));
+const AdminDashboard = lazy(() => import("./pages/admin/Dashboard"));
+const AdminProducts = lazy(() => import("./pages/admin/Products"));
+const AdminInquiries = lazy(() => import("./pages/admin/Inquiries"));
+const AdminProductEdit = lazy(() => import("./pages/admin/ProductEdit"));
+
 export default function App() {
   useLenis();
   return (
     <>
     <ScrollToTop />
+    <Suspense fallback={null}>
     <Routes>
       <Route path="/know_us" element={<KnowUs />} />
       <Route path="/gel-wax-artistry" element={<GelWaxArtistry />} />
       <Route element={<Layout />}>
         <Route path="/" element={<Home />} />
-        <Route path="/h" element={<Home />} />
+          <Route path="/h" element={<Home />} />
+          
+          {/* Admin Routes */}
+          <Route path="/admin/login" element={<AdminLogin />} />
+          <Route path="/admin" element={<AdminLayout />}>
+            <Route index element={<AdminDashboard />} />
+            <Route path="products" element={<AdminProducts />} />
+            <Route path="products/new" element={<AdminProductEdit />} />
+            <Route path="products/:id" element={<AdminProductEdit />} />
+            <Route path="orders" element={<AdminInquiries />} />
+            <Route path="media" element={<div>Media Library Coming Soon</div>} />
+            <Route path="settings" element={<div>Settings Coming Soon</div>} />
+          </Route>
         <Route path="/coming-soon" element={<ComingSoon />} />
         <Route path="/collection" element={<Collection />} />
         <Route path="/product/:slug?" element={<Product />} />
@@ -83,6 +105,7 @@ export default function App() {
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
+    </Suspense>
     </>
   );
 }
