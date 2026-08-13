@@ -12,7 +12,7 @@ type Option = {
 };
 
 const options: Option[] = [
-  { id: "sleep-bliss", label: "Sleep Bliss", icon: Moon, candle: { name: "Sleep Bliss", blurb: "A soft lavender blend created for deep, uninterrupted rest." } },
+  { id: "self-care", label: "Self Care", icon: Moon, candle: { name: "Self Care", blurb: "A soft lavender blend created for deep, uninterrupted rest." } },
   { id: "focus", label: "Deep Focus", icon: Sun, candle: { name: "Deep Focus", blurb: "Clear your thoughts and stay present with every task." } },
   { id: "romance", label: "Romantic Serenity", icon: Heart, candle: { name: "Romantic Serenity", blurb: "Create an atmosphere of warmth and intimacy." } },
   { id: "good-mood", label: "Good Mood", icon: Flower2, candle: { name: "Good Mood", blurb: "Bright citrus and florals for lighter everyday moments." } },
@@ -20,7 +20,7 @@ const options: Option[] = [
 ];
 
 export default function FragranceQuiz() {
-  const [selected, setSelected] = useState<string>("sleep-bliss");
+  const [selected, setSelected] = useState<string>("self-care");
   const active = options.find((o) => o.id === selected) ?? options[0];
 
   return (
