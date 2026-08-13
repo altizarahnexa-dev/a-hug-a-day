@@ -324,45 +324,6 @@ export default function Collection() {
       </section>
 
 
-      {/* Editor's Ritual */}
-      <section className="bg-ink pb-10">
-        <Container>
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-            className="group relative grid overflow-hidden rounded-2xl border border-bone/10 bg-gradient-to-r from-cosmos/40 via-ink to-ink md:grid-cols-2"
-          >
-            <div className="relative aspect-[4/3] md:aspect-auto md:h-full overflow-hidden">
-              <img
-                src={candleSleep}
-                alt="Sleep Bliss — Editor's Ritual"
-                className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1200ms] group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-r from-transparent to-ink/60" />
-            </div>
-
-            <div className="relative flex flex-col justify-center gap-5 p-7 sm:p-9 md:gap-6 md:p-14">
-              <span className="font-sans text-[12px] md:text-[10px] uppercase tracking-sanctuary text-ignite">
-                Editor's Ritual
-              </span>
-              <h2 className="font-serif text-bone leading-[1.05] [font-size:clamp(2.5rem,9vw,3.5rem)] md:text-6xl">
-                Sleep Bliss
-              </h2>
-              <p className="max-w-sm font-sans text-mist/75 leading-relaxed [font-size:clamp(1rem,3.8vw,1.05rem)] md:text-sm">
-                A soft blend for deep rest and quiet dreams.
-              </p>
-              <div>
-                <button className="group/cta inline-flex min-h-[48px] items-center gap-2 rounded-full bg-morocco px-8 py-3.5 font-sans text-[13px] md:text-[11px] uppercase tracking-wider text-bone hover:bg-ignite transition-all duration-500 hover:shadow-[0_0_30px_rgba(229,56,52,0.55)]">
-                  Begin Here
-                  <ArrowRight className="h-4 w-4 md:h-3.5 md:w-3.5 transition-transform duration-500 group-hover/cta:translate-x-1" />
-                </button>
-              </div>
-            </div>
-          </motion.div>
-        </Container>
-      </section>
 
       {/* Category filter */}
       <section className="bg-ink py-10">
