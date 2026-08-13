@@ -634,7 +634,9 @@ export default function AdminProductEdit() {
                 </select>
               </Field>
             </div>
-          </div>
+            
+            <div className="h-px bg-bone/10 my-6" />
+            
             <Field label="WhatsApp Message Template">
               <Textarea 
                 value={product.whatsapp_message || ""} 
@@ -645,6 +647,7 @@ export default function AdminProductEdit() {
               <p className="text-[10px] text-mist/40 mt-1">Use {"{{qty}}"} and {"{{product}}"} as placeholders.</p>
             </Field>
           </div>
+
 
           <div className="rounded-2xl border border-bone/10 bg-cosmos/20 p-6">
 
