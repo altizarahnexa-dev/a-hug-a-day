@@ -684,15 +684,15 @@ export default function AdminProductEdit() {
 
         <aside className="space-y-6">
           <div className="rounded-2xl border border-bone/10 bg-cosmos/20 p-6 space-y-6">
-
             <h2 className="font-serif text-lg text-bone">Status & Visibility</h2>
             <div className="space-y-4">
               <Field label="Product Status">
                 <select 
                   value={product.status || 'draft'} 
                   onChange={e => setProduct({...product, status: e.target.value})}
-                  className="w-full rounded-lg border border-bone/10 bg-cosmos/40 p-3 font-sans text-sm text-bone focus:border-ignite focus:outline-none"
+                  className="w-full rounded-lg border border-bone/10 bg-cosmos/40 p-3 font-sans text-sm text-bone focus:border-ignite focus:outline-none appearance-none"
                 >
+
                   <option value="draft">Draft</option>
                   <option value="active">Active</option>
                   <option value="archived">Archived</option>
