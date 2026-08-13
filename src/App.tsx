@@ -41,12 +41,12 @@ export default function App() {
     <>
     <ScrollToTop />
     <Routes>
-      {/* Homepage temporarily replaced with standalone Coming Soon (no header/footer). Restore by moving "/" back inside <Layout /> with <Home /> element. */}
-      <Route path="/" element={<ComingSoon />} />
       <Route path="/know_us" element={<KnowUs />} />
       <Route path="/gel-wax-artistry" element={<GelWaxArtistry />} />
       <Route element={<Layout />}>
+        <Route path="/" element={<Home />} />
         <Route path="/h" element={<Home />} />
+        <Route path="/coming-soon" element={<ComingSoon />} />
         <Route path="/collection" element={<Collection />} />
         <Route path="/product/:slug?" element={<Product />} />
         <Route path="/search" element={<Search />} />
