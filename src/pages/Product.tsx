@@ -504,33 +504,35 @@ export default function Product() {
 
               {/* Scent Journey & Why Enkindle Exists */}
               <div className="mt-12 grid gap-12 lg:grid-cols-2">
-                <div className="rounded-3xl border border-bone/10 bg-cosmos/40 p-8 backdrop-blur-md">
-                  <p className="font-sans text-[10px] uppercase tracking-sanctuary text-ignite">
-                    Scent Journey
-                  </p>
+                {detail.show_scent_journey && journey.length > 0 && (
+                  <div className="rounded-3xl border border-bone/10 bg-cosmos/40 p-8 backdrop-blur-md">
+                    <p className="font-sans text-[10px] uppercase tracking-sanctuary text-ignite">
+                      Scent Journey
+                    </p>
 
-                  <ul className="relative mt-8 space-y-8">
-                    <span className="absolute left-[22px] top-3 bottom-3 w-px bg-gradient-to-b from-ignite/60 via-ignite/25 to-transparent" />
-                    {journey.map(({ icon: Icon, label, notes }: { icon: any, label: string, notes: string }, i: number) => (
-                      <motion.li
-                        key={label}
-                        initial={{ opacity: 0, x: -8 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.6, delay: i * 0.08 }}
-                        className="relative flex items-start gap-5"
-                      >
-                        <span className="relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-ignite/50 bg-ink shadow-[0_0_18px_rgba(229,56,52,0.35)]">
-                          <Icon className="h-5 w-5 text-ignite" strokeWidth={1.6} />
-                        </span>
-                        <div className="pt-1">
-                          <p className="font-serif text-[18px] text-bone leading-none">{label}</p>
-                          <p className="mt-1.5 font-sans text-[13px] text-mist/75 leading-relaxed">{notes}</p>
-                        </div>
-                      </motion.li>
-                    ))}
-                  </ul>
-                </div>
+                    <ul className="relative mt-8 space-y-8">
+                      <span className="absolute left-[22px] top-3 bottom-3 w-px bg-gradient-to-b from-ignite/60 via-ignite/25 to-transparent" />
+                      {journey.map(({ icon: Icon, label, notes }: any, i: number) => (
+                        <motion.li
+                          key={label}
+                          initial={{ opacity: 0, x: -8 }}
+                          whileInView={{ opacity: 1, x: 0 }}
+                          viewport={{ once: true }}
+                          transition={{ duration: 0.6, delay: i * 0.08 }}
+                          className="relative flex items-start gap-5"
+                        >
+                          <span className="relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-ignite/50 bg-ink shadow-[0_0_18px_rgba(229,56,52,0.35)]">
+                            <Icon className="h-5 w-5 text-ignite" strokeWidth={1.6} />
+                          </span>
+                          <div className="pt-1">
+                            <p className="font-serif text-[18px] text-bone leading-none">{label}</p>
+                            <p className="mt-1.5 font-sans text-[13px] text-mist/75 leading-relaxed">{notes}</p>
+                          </div>
+                        </motion.li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
 
                 <div className="rounded-3xl border border-bone/10 bg-cosmos/40 p-8 backdrop-blur-md flex flex-col justify-center">
                   <div className="flex-1">
