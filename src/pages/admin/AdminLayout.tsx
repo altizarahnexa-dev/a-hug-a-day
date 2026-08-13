@@ -8,9 +8,11 @@ import {
   Settings,
   LogOut,
   ChevronRight,
+  ChevronDown,
   Menu,
   X,
-  Loader2
+  Loader2,
+  Sparkles
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { supabase } from "@/integrations/supabase/client";
@@ -18,10 +20,56 @@ import { Container } from "@/components/ui/Container";
 
 const adminLinks = [
   { to: "/admin", label: "Dashboard", icon: LayoutDashboard, end: true },
-  { to: "/admin/products", label: "Products", icon: Package },
-  { to: "/admin/orders", label: "Orders & Inquiries", icon: ShoppingBag },
-  { to: "/admin/media", label: "Media Library", icon: ImageIcon },
-  { to: "/admin/settings", label: "Settings", icon: Settings },
+  { 
+    label: "Catalog", 
+    icon: Package,
+    children: [
+      { to: "/admin/products", label: "Products" },
+      { to: "/admin/categories", label: "Categories" },
+      { to: "/admin/collections", label: "Collections" },
+      { to: "/admin/tags", label: "Product Tags" },
+      { to: "/admin/inventory", label: "Inventory" },
+    ]
+  },
+  { 
+    label: "Orders", 
+    icon: ShoppingBag,
+    children: [
+      { to: "/admin/orders", label: "Orders" },
+      { to: "/admin/inquiries", label: "WhatsApp Inquiries" },
+      { to: "/admin/customers", label: "Customers" },
+    ]
+  },
+  { 
+    label: "Content", 
+    icon: ImageIcon,
+    children: [
+      { to: "/admin/media", label: "Media Library" },
+      { to: "/admin/content/home", label: "Homepage" },
+      { to: "/admin/content/hero", label: "Banners / Hero" },
+      { to: "/admin/content/reviews", label: "Reviews" },
+    ]
+  },
+  { 
+    label: "Marketing", 
+    icon: Sparkles,
+    children: [
+      { to: "/admin/marketing/coupons", label: "Coupons" },
+      { to: "/admin/marketing/featured", label: "Featured" },
+      { to: "/admin/marketing/related", label: "Related" },
+    ]
+  },
+  { 
+    label: "Settings", 
+    icon: Settings,
+    children: [
+      { to: "/admin/settings/store", label: "Store Settings" },
+      { to: "/admin/settings/whatsapp", label: "WhatsApp" },
+      { to: "/admin/settings/shipping", label: "Shipping" },
+      { to: "/admin/settings/users", label: "Admin Users" },
+      { to: "/admin/settings/seo", label: "SEO Settings" },
+    ]
+  },
 ];
 
 export default function AdminLayout() {
@@ -110,25 +158,51 @@ export default function AdminLayout() {
                 <X className="h-6 w-6" />
               </button>
             </div>
-            <nav className="p-6 space-y-2">
+            <nav className="p-6 space-y-4 overflow-y-auto h-[calc(100vh-64px)] scrollbar-none">
               {adminLinks.map((link) => (
-                <NavLink
-                  key={link.to}
-                  to={link.to}
-                  end={link.end}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={({ isActive }) =>
-                    `flex items-center justify-between rounded-xl px-4 py-4 font-sans text-[12px] uppercase tracking-wider transition-all ${
-                      isActive ? "bg-morocco text-bone" : "text-mist/70 hover:bg-bone/5"
-                    }`
-                  }
-                >
-                  <div className="flex items-center gap-3">
-                    <link.icon className="h-4 w-4" />
-                    {link.label}
-                  </div>
-                  <ChevronRight className="h-4 w-4 opacity-50" />
-                </NavLink>
+                <div key={link.label || link.to} className="space-y-2">
+                  {link.to ? (
+                    <NavLink
+                      to={link.to}
+                      end={link.end}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className={({ isActive }) =>
+                        `flex items-center justify-between rounded-xl px-4 py-4 font-sans text-[12px] uppercase tracking-wider transition-all ${
+                          isActive ? "bg-morocco text-bone" : "text-mist/70 hover:bg-bone/5"
+                        }`
+                      }
+                    >
+                      <div className="flex items-center gap-3">
+                        <link.icon className="h-4 w-4" />
+                        {link.label}
+                      </div>
+                      <ChevronRight className="h-4 w-4 opacity-50" />
+                    </NavLink>
+                  ) : (
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-3 px-4 py-2 font-sans text-[10px] uppercase tracking-widest text-mist/40">
+                        <link.icon className="h-4 w-4" />
+                        {link.label}
+                      </div>
+                      <div className="grid grid-cols-2 gap-2">
+                        {link.children?.map((child) => (
+                          <NavLink
+                            key={child.to}
+                            to={child.to}
+                            onClick={() => setMobileMenuOpen(false)}
+                            className={({ isActive }) =>
+                              `flex items-center justify-center rounded-lg border border-bone/5 py-3 font-sans text-[10px] uppercase tracking-wider transition-all ${
+                                isActive ? "bg-ignite/20 text-bone border-ignite/30" : "bg-bone/5 text-mist/70"
+                              }`
+                            }
+                          >
+                            {child.label}
+                          </NavLink>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
               ))}
               <button
                 onClick={handleSignOut}
@@ -148,24 +222,49 @@ export default function AdminLayout() {
           <div className="flex h-24 items-center px-8 border-b border-bone/10">
             <div className="font-serif text-2xl tracking-wider text-bone">ENKINDLE</div>
           </div>
-          <nav className="flex-1 space-y-1 p-4 overflow-y-auto">
+          <nav className="flex-1 space-y-1 p-4 overflow-y-auto scrollbar-none">
             <div className="mb-4 px-4 font-sans text-[9px] uppercase tracking-[0.2em] text-mist/40">Studio Control</div>
             {adminLinks.map((link) => (
-              <NavLink
-                key={link.to}
-                to={link.to}
-                end={link.end}
-                className={({ isActive }) =>
-                  `group flex items-center gap-3 rounded-xl px-4 py-3 font-sans text-[11px] uppercase tracking-wider transition-all duration-300 ${
-                    isActive
-                      ? "bg-morocco text-bone shadow-[0_4px_20px_-4px_rgba(229,56,52,0.4)]"
-                      : "text-mist/70 hover:bg-bone/5 hover:text-bone"
-                  }`
-                }
-              >
-                <link.icon className={`h-4 w-4 transition-transform group-hover:scale-110`} strokeWidth={1.5} />
-                {link.label}
-              </NavLink>
+              <div key={link.label || link.to} className="space-y-1">
+                {link.to ? (
+                  <NavLink
+                    to={link.to}
+                    end={link.end}
+                    className={({ isActive }) =>
+                      `group flex items-center gap-3 rounded-xl px-4 py-3 font-sans text-[11px] uppercase tracking-wider transition-all duration-300 ${
+                        isActive
+                          ? "bg-morocco text-bone shadow-[0_4px_20px_-4px_rgba(229,56,52,0.4)]"
+                          : "text-mist/70 hover:bg-bone/5 hover:text-bone"
+                      }`
+                    }
+                  >
+                    <link.icon className={`h-4 w-4 transition-transform group-hover:scale-110`} strokeWidth={1.5} />
+                    {link.label}
+                  </NavLink>
+                ) : (
+                  <div className="space-y-1">
+                    <div className="flex items-center gap-3 px-4 py-3 font-sans text-[11px] uppercase tracking-wider text-mist/40">
+                      <link.icon className="h-4 w-4" strokeWidth={1.5} />
+                      {link.label}
+                    </div>
+                    <div className="ml-4 space-y-1 border-l border-bone/5 pl-4">
+                      {link.children?.map((child) => (
+                        <NavLink
+                          key={child.to}
+                          to={child.to}
+                          className={({ isActive }) =>
+                            `block rounded-lg px-4 py-2 font-sans text-[10px] uppercase tracking-wider transition-all ${
+                              isActive ? "text-ignite" : "text-mist/50 hover:text-mist/80"
+                            }`
+                          }
+                        >
+                          {child.label}
+                        </NavLink>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
             ))}
           </nav>
           <div className="p-4 border-t border-bone/10">
@@ -173,7 +272,7 @@ export default function AdminLayout() {
               onClick={handleSignOut}
               className="flex w-full items-center gap-3 rounded-xl px-4 py-3 font-sans text-[11px] uppercase tracking-wider text-mist/50 transition-colors hover:text-ignite"
             >
-              <LogOut className="h-4 w-4" />
+              <LogOut className="h-4 w-4" strokeWidth={1.5} />
               Sign Out
             </button>
           </div>

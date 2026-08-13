@@ -124,10 +124,8 @@ export default function Product() {
           .select(`
             *,
             product_images(*),
-            product_features(*),
-            product_scent_journey(*),
-            product_specs(*),
-            product_perfect_for(*)
+            categories(name),
+            collections(name)
           `)
           .eq("slug", slug)
           .single();
@@ -155,11 +153,13 @@ export default function Product() {
 
   const detail = product;
 
-  const productId = detail?.slug ?? "noir";
+  const productId = detail?.id ?? "noir";
   const productName = detail?.name ?? "Noir Cuir";
   const productTagline = detail?.tagline ?? "For the Bold Return";
   const productFragrance = detail?.fragrance ?? "Leather · Smoke · Amber";
-  const productPrice = detail?.price_bdt ?? 2800;
+  const productPrice = detail?.sale_price_bdt ?? detail?.price_bdt ?? 2800;
+  const regularPrice = detail?.price_bdt ?? 2800;
+  const hasSale = !!detail?.sale_price_bdt;
   const productDescription =
     detail?.description ??
     "Leather, smoke, and the memory of a library at midnight. Noir Cuir doesn't enter a room — it claims it. For evenings when you need to feel anchored.";
@@ -185,6 +185,7 @@ export default function Product() {
     : scentJourney;
 
   const priceLabel = `BDT ${productPrice.toLocaleString("en-US")}`;
+  const regularPriceLabel = `BDT ${regularPrice.toLocaleString("en-US")}`;
 
   const [activeThumb, setActiveThumb] = useState(0);
   const [qty, setQty] = useState(1);
@@ -391,6 +392,16 @@ export default function Product() {
                 <span className="inline-flex items-center rounded-full bg-morocco/90 px-4 py-2 font-sans text-[11px] uppercase tracking-wider text-bone">
                   {productTagline}
                 </span>
+                {detail?.is_new_arrival && (
+                  <span className="inline-flex items-center rounded-full bg-ignite/20 border border-ignite/30 px-4 py-2 font-sans text-[11px] uppercase tracking-wider text-ignite">
+                    New Arrival
+                  </span>
+                )}
+                {detail?.is_best_seller && (
+                  <span className="inline-flex items-center rounded-full bg-mist/10 border border-mist/20 px-4 py-2 font-sans text-[11px] uppercase tracking-wider text-mist">
+                    Best Seller
+                  </span>
+                )}
               </div>
 
               {/* Features — mobile: horizontal snap strip. Desktop uses top bar. */}
@@ -417,7 +428,12 @@ export default function Product() {
                 </div>
               </div>
 
-              <p className="mt-12 font-serif font-medium text-bone leading-none text-[42px] md:mt-6 md:text-[2.5rem]">{priceLabel}</p>
+              <div className="mt-12 flex items-baseline gap-4 md:mt-6">
+                <p className="font-serif font-medium text-bone leading-none text-[42px] md:text-[2.5rem]">{priceLabel}</p>
+                {hasSale && (
+                  <p className="font-serif text-[18px] text-mist/40 line-through decoration-ignite/40">{regularPriceLabel}</p>
+                )}
+              </div>
 
               {/* Add to Ritual */}
               <div className="mt-10 md:mt-8">
@@ -588,18 +604,51 @@ export default function Product() {
       {/* PRODUCT DESCRIPTION — full width */}
       <section className="bg-ink pt-12 md:pt-16">
         <Container>
-          <p className="font-sans text-mist leading-[1.75] text-[17px] md:text-[18px] md:leading-[1.8]">
-            {productDescription}
-          </p>
-          {detail?.description_extra?.map((para: string) => (
-            <p
-              key={para.slice(0, 24)}
-              className="mt-5 font-sans text-mist/80 leading-[1.75] text-[16px] md:text-[17px] md:leading-[1.8]"
-            >
-              {para}
-            </p>
-          ))}
-          {detail?.fragranceMood && (
+          <div className="grid gap-12 lg:grid-cols-[1fr_400px]">
+            <div className="space-y-8">
+              <p className="font-sans text-mist leading-[1.75] text-[17px] md:text-[18px] md:leading-[1.8]">
+                {productDescription}
+              </p>
+              {detail?.why_you_love_it && (
+                <div className="rounded-3xl border border-bone/10 bg-cosmos/30 p-8">
+                  <p className="font-sans text-[10px] uppercase tracking-sanctuary text-ignite mb-4">
+                    Why You'll Love It
+                  </p>
+                  <p className="font-sans text-mist/80 leading-[1.75] text-[16px]">
+                    {detail.why_you_love_it}
+                  </p>
+                </div>
+              )}
+            </div>
+            
+            <div className="space-y-8">
+              {detail?.care_instructions && (
+                <div className="rounded-2xl border border-bone/5 bg-ink/40 p-6">
+                  <p className="font-sans text-[10px] uppercase tracking-sanctuary text-mist/40 mb-4">
+                    Care Instructions
+                  </p>
+                  <p className="font-sans text-[13px] text-mist/60 leading-relaxed italic">
+                    {detail.care_instructions}
+                  </p>
+                </div>
+              )}
+              {detail?.usage_instructions && (
+                <div className="rounded-2xl border border-bone/5 bg-ink/40 p-6">
+                  <p className="font-sans text-[10px] uppercase tracking-sanctuary text-mist/40 mb-4">
+                    Ritual Guide
+                  </p>
+                  <p className="font-sans text-[13px] text-mist/60 leading-relaxed">
+                    {detail.usage_instructions}
+                  </p>
+                </div>
+              )}
+            </div>
+          </div>
+        </Container>
+      </section>
+      {detail?.fragranceMood && (
+        <section className="bg-ink pb-12">
+          <Container>
             <div className="mt-8">
               <p className="font-sans text-[10px] uppercase tracking-sanctuary text-ignite">
                 Fragrance Mood
@@ -608,9 +657,9 @@ export default function Product() {
                 {detail.fragranceMood}
               </p>
             </div>
-          )}
-        </Container>
-      </section>
+          </Container>
+        </section>
+      )}
 
 
 

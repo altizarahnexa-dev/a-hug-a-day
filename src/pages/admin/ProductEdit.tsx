@@ -34,11 +34,24 @@ export default function AdminProductEdit() {
   
   const [images, setImages] = useState<any[]>([]);
 
+  const [categories, setCategories] = useState<any[]>([]);
+  const [collections, setCollections] = useState<any[]>([]);
+
   useEffect(() => {
+    fetchMetadata();
     if (!isNew) {
       fetchProduct();
     }
   }, [id]);
+
+  async function fetchMetadata() {
+    const [cats, cols] = await Promise.all([
+      supabase.from("categories").select("id, name"),
+      supabase.from("collections").select("id, name")
+    ]);
+    if (cats.data) setCategories(cats.data);
+    if (cols.data) setCollections(cols.data);
+  }
 
   async function fetchProduct() {
     try {
@@ -123,17 +136,53 @@ export default function AdminProductEdit() {
                 <Input 
                   value={product.name} 
                   onChange={e => setProduct({...product, name: e.target.value})} 
+                  placeholder="e.g. Midnight Jasmine"
                   required 
+                />
+              </Field>
+              <Field label="Short Name (For Display)">
+                <Input 
+                  value={product.short_name || ""} 
+                  onChange={e => setProduct({...product, short_name: e.target.value})} 
+                  placeholder="e.g. Midnight"
                 />
               </Field>
               <Field label="Slug (URL Path)">
                 <Input 
                   value={product.slug} 
                   onChange={e => setProduct({...product, slug: e.target.value})} 
+                  placeholder="midnight-jasmine"
                   required 
                 />
               </Field>
-              <Field label="Price (BDT)">
+              <Field label="SKU">
+                <Input 
+                  value={product.sku || ""} 
+                  onChange={e => setProduct({...product, sku: e.target.value})} 
+                  placeholder="EK-MJ-01"
+                />
+              </Field>
+            </div>
+            <Field label="Tagline / Ritual Intent">
+              <Input 
+                value={product.tagline || ""} 
+                onChange={e => setProduct({...product, tagline: e.target.value})} 
+                placeholder="Evoke the essence of midnight bloom"
+              />
+            </Field>
+            <Field label="Product Subtitle">
+              <Input 
+                value={product.product_subtitle || ""} 
+                onChange={e => setProduct({...product, product_subtitle: e.target.value})} 
+                placeholder="Hand-poured gel wax artistry"
+              />
+            </Field>
+          </section>
+
+          <section className="rounded-2xl border border-bone/10 bg-cosmos/20 p-6 space-y-6">
+            <h2 className="font-serif text-xl text-bone">Pricing & Inventory</h2>
+            <div className="grid gap-6 md:grid-cols-3">
+              <Field label="Regular Price (BDT)">
                 <Input 
                   type="number" 
                   value={product.price_bdt} 
@@ -141,44 +190,79 @@ export default function AdminProductEdit() {
                   required 
                 />
               </Field>
-              <Field label="Fragrance Notes">
+              <Field label="Sale Price (BDT)">
                 <Input 
-                  value={product.fragrance} 
-                  onChange={e => setProduct({...product, fragrance: e.target.value})} 
+                  type="number" 
+                  value={product.sale_price_bdt || ""} 
+                  onChange={e => setProduct({...product, sale_price_bdt: e.target.value ? parseInt(e.target.value) : null})} 
+                />
+              </Field>
+              <Field label="Stock Quantity">
+                <Input 
+                  type="number" 
+                  value={product.stock_quantity || 0} 
+                  onChange={e => setProduct({...product, stock_quantity: parseInt(e.target.value)})} 
                 />
               </Field>
             </div>
-            <Field label="Tagline">
-              <Input 
-                value={product.tagline} 
-                onChange={e => setProduct({...product, tagline: e.target.value})} 
-              />
-            </Field>
+          </section>
+
+          <section className="rounded-2xl border border-bone/10 bg-cosmos/20 p-6 space-y-6">
+            <h2 className="font-serif text-xl text-bone">Editorial Content</h2>
             <Field label="Primary Description">
               <Textarea 
-                value={product.description} 
+                value={product.description || ""} 
                 onChange={e => setProduct({...product, description: e.target.value})} 
+                className="min-h-[150px]"
               />
             </Field>
+            <Field label="Why You'll Love It">
+              <Textarea 
+                value={product.why_you_love_it || ""} 
+                onChange={e => setProduct({...product, why_you_love_it: e.target.value})} 
+              />
+            </Field>
+            <div className="grid gap-6 md:grid-cols-2">
+              <Field label="Fragrance Journey (Notes)">
+                <Textarea 
+                  value={product.fragrance || ""} 
+                  onChange={e => setProduct({...product, fragrance: e.target.value})} 
+                  placeholder="Top, Heart, and Base notes..."
+                />
+              </Field>
+              <Field label="Care Instructions">
+                <Textarea 
+                  value={product.care_instructions || ""} 
+                  onChange={e => setProduct({...product, care_instructions: e.target.value})} 
+                />
+              </Field>
+            </div>
           </section>
 
           <section className="rounded-2xl border border-bone/10 bg-cosmos/20 p-6">
             <div className="flex items-center justify-between mb-6">
               <h2 className="font-serif text-xl text-bone">Ritual Imagery</h2>
-              <button type="button" className="text-xs uppercase tracking-widest text-ignite hover:text-ignite/80">
-                Upload New
-              </button>
+              <div className="flex gap-4">
+                 <button type="button" className="text-xs uppercase tracking-widest text-ignite hover:text-ignite/80">
+                  Bulk Actions
+                </button>
+              </div>
             </div>
             <div className="grid gap-4 sm:grid-cols-3">
               {images.map((img, i) => (
-                <div key={i} className="relative aspect-square overflow-hidden rounded-xl border border-bone/10 bg-ink">
+                <div key={i} className="relative aspect-[4/5] overflow-hidden rounded-xl border border-bone/10 bg-ink">
                   <img src={img.image_url} alt="" className="h-full w-full object-cover" />
+                  <div className="absolute top-2 left-2">
+                    <span className="rounded-full bg-black/60 px-2 py-0.5 text-[8px] uppercase tracking-widest text-bone backdrop-blur-md">
+                      {img.image_type || 'Gallery'}
+                    </span>
+                  </div>
                   <button type="button" className="absolute right-2 top-2 rounded-full bg-black/60 p-1.5 text-white hover:bg-morocco">
                     <Trash2 className="h-3 w-3" />
                   </button>
                 </div>
               ))}
-              <button type="button" className="flex aspect-square flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-bone/20 bg-bone/5 text-mist/40 hover:border-ignite/50 hover:text-ignite">
+              <button type="button" className="flex aspect-[4/5] flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-bone/20 bg-bone/5 text-mist/40 hover:border-ignite/50 hover:text-ignite">
                 <Plus className="h-6 w-6" />
                 <span className="text-[10px] uppercase tracking-widest">Add Image</span>
               </button>
@@ -188,17 +272,19 @@ export default function AdminProductEdit() {
 
         <aside className="space-y-6">
           <div className="rounded-2xl border border-bone/10 bg-cosmos/20 p-6 space-y-6">
-            <h2 className="font-serif text-lg text-bone">Visibility</h2>
+            <h2 className="font-serif text-lg text-bone">Status & Collections</h2>
             <div className="space-y-4">
-              <label className="flex items-center justify-between cursor-pointer">
-                <span className="font-sans text-sm text-mist/70">In Stock</span>
-                <input 
-                  type="checkbox" 
-                  checked={product.is_available} 
-                  onChange={e => setProduct({...product, is_available: e.target.checked})}
-                  className="h-5 w-5 rounded border-bone/20 bg-ink text-ignite focus:ring-ignite/50"
-                />
-              </label>
+              <Field label="Product Status">
+                <select 
+                  value={product.status || 'draft'} 
+                  onChange={e => setProduct({...product, status: e.target.value})}
+                  className="w-full rounded-lg border border-bone/10 bg-cosmos/40 p-3 font-sans text-sm text-bone focus:border-ignite focus:outline-none"
+                >
+                  <option value="draft">Draft</option>
+                  <option value="active">Active</option>
+                  <option value="archived">Archived</option>
+                </select>
+              </Field>
               <label className="flex items-center justify-between cursor-pointer">
                 <span className="font-sans text-sm text-mist/70">Featured Ritual</span>
                 <input 
@@ -208,6 +294,48 @@ export default function AdminProductEdit() {
                   className="h-5 w-5 rounded border-bone/20 bg-ink text-ignite focus:ring-ignite/50"
                 />
               </label>
+              <label className="flex items-center justify-between cursor-pointer">
+                <span className="font-sans text-sm text-mist/70">New Arrival</span>
+                <input 
+                  type="checkbox" 
+                  checked={product.is_new_arrival} 
+                  onChange={e => setProduct({...product, is_new_arrival: e.target.checked})}
+                  className="h-5 w-5 rounded border-bone/20 bg-ink text-ignite focus:ring-ignite/50"
+                />
+              </label>
+              <label className="flex items-center justify-between cursor-pointer">
+                <span className="font-sans text-sm text-mist/70">Best Seller</span>
+                <input 
+                  type="checkbox" 
+                  checked={product.is_best_seller} 
+                  onChange={e => setProduct({...product, is_best_seller: e.target.checked})}
+                  className="h-5 w-5 rounded border-bone/20 bg-ink text-ignite focus:ring-ignite/50"
+                />
+              </label>
+              <Field label="Category">
+                <select 
+                  value={product.category_id || ""} 
+                  onChange={e => setProduct({...product, category_id: e.target.value || null})}
+                  className="w-full rounded-lg border border-bone/10 bg-cosmos/40 p-3 font-sans text-sm text-bone focus:border-ignite focus:outline-none"
+                >
+                  <option value="">Select Category</option>
+                  {categories.map(cat => (
+                    <option key={cat.id} value={cat.id}>{cat.name}</option>
+                  ))}
+                </select>
+              </Field>
+              <Field label="Collection">
+                <select 
+                  value={product.collection_id || ""} 
+                  onChange={e => setProduct({...product, collection_id: e.target.value || null})}
+                  className="w-full rounded-lg border border-bone/10 bg-cosmos/40 p-3 font-sans text-sm text-bone focus:border-ignite focus:outline-none"
+                >
+                  <option value="">Select Collection</option>
+                  {collections.map(col => (
+                    <option key={col.id} value={col.id}>{col.name}</option>
+                  ))}
+                </select>
+              </Field>
             </div>
           </div>
 
@@ -217,7 +345,7 @@ export default function AdminProductEdit() {
               className="flex w-full items-center justify-center gap-3 rounded-full bg-morocco py-4 font-sans text-[12px] uppercase tracking-wider text-bone transition-all hover:bg-ignite hover:shadow-[0_0_24px_rgba(229,56,52,0.4)] disabled:opacity-50"
             >
               {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
-              Save Changes
+              {isNew ? "Create Ritual" : "Save Changes"}
             </button>
             {!isNew && (
               <button
