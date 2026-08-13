@@ -4,7 +4,15 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useCart } from "@/context/CartContext";
 import { useBagFeedback } from "@/components/feedback/BagFeedback";
-import { Check, Loader2, MessageSquare, ArrowRight, ChevronLeft, ChevronRight, Minus, Plus } from "lucide-react";
+import {
+  Check,
+  Loader2,
+  MessageSquare,
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+  Minus,
+  Plus,
   RotateCcw,
   Pause,
   ZoomIn,
@@ -20,6 +28,7 @@ import { Check, Loader2, MessageSquare, ArrowRight, ChevronLeft, ChevronRight, M
   Waves,
   Sunrise,
   Moon,
+  Heart,
 } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { supabase } from "@/integrations/supabase/client";
