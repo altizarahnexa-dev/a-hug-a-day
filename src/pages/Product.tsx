@@ -96,6 +96,10 @@ export default function Product() {
   const [qty, setQty] = useState(1);
   const [reviewIdx, setReviewIdx] = useState(0);
   const [addState, setAddState] = useState<"idle" | "adding" | "added">("idle");
+  const { add } = useCart();
+  const { notify } = useBagFeedback();
+  const nav = useNavigate();
+
 
 
   useEffect(() => {
