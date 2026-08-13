@@ -26,6 +26,8 @@ import {
   Cloud,
   HeartHandshake,
   Waves,
+  Sunrise,
+  Moon,
 } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { productDetails, flavorList } from "@/data/products";
