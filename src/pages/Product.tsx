@@ -36,6 +36,25 @@ import {
   Droplets,
   Wind,
   Coffee as CoffeeIcon,
+  Sun,
+  Star,
+  Map,
+  Compass,
+  Zap,
+  Gift,
+  Search,
+  Settings,
+  User,
+  ShoppingBag,
+  Package,
+  Home,
+  Menu,
+  X,
+  Plus as PlusIcon,
+  Minus as MinusIcon,
+  CheckCircle,
+  AlertTriangle,
+  Info,
 } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { supabase } from "@/integrations/supabase/client";
@@ -43,7 +62,9 @@ import candleHero from "@/assets/hero-match.jpg";
 
 const iconMap: Record<string, any> = {
   Clock, Leaf, Feather, Hand, Sparkles, BookOpen, Cloud, HeartHandshake,
-  Flame, Waves, Sunrise, Moon, Heart, Scissors, FlameIcon, Shield, Coffee, Droplets, Wind, CoffeeIcon
+  Flame, Waves, Sunrise, Moon, Heart, Scissors, FlameIcon, Shield, Coffee, Droplets, Wind, CoffeeIcon,
+  Sun, Star, Map, Compass, Zap, Gift, Search, Settings, User, ShoppingBag, Package, Home, Menu, X,
+  CheckCircle, AlertTriangle, Info
 };
 
 function FlameRating({ value }: { value: number }) {
