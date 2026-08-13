@@ -113,9 +113,9 @@ export default function AdminProducts() {
                   />
                   <div className="absolute inset-x-0 top-0 p-3 flex justify-between items-start pointer-events-none">
                     <div className="flex flex-col gap-1">
-                      {product.status === 'draft' && (
-                        <span className="rounded-full bg-mist/20 px-2 py-0.5 font-sans text-[8px] uppercase tracking-widest text-bone backdrop-blur-md">
-                          Draft
+                      {product.status !== 'active' && (
+                        <span className="rounded-full bg-morocco/40 px-2 py-0.5 font-sans text-[8px] uppercase tracking-widest text-bone backdrop-blur-md">
+                          {product.status}
                         </span>
                       )}
                       {product.is_new_arrival && (
@@ -165,8 +165,14 @@ export default function AdminProducts() {
                   <div className="mt-4 flex items-center justify-between border-t border-bone/5 pt-4">
                     <div className="flex flex-col gap-0.5">
                       <div className="flex items-center gap-1.5 font-sans text-[10px] uppercase tracking-widest text-mist/40">
-                        <span className={`h-1.5 w-1.5 rounded-full ${product.stock_quantity > 0 ? 'bg-green-500' : 'bg-red-500'}`} />
-                        {product.stock_quantity > 0 ? `${product.stock_quantity} in stock` : 'Out of Stock'}
+                        <span className={`h-1.5 w-1.5 rounded-full ${
+                          product.track_inventory 
+                            ? (product.stock_quantity > 0 ? 'bg-green-500' : 'bg-red-500')
+                            : 'bg-green-500/50'
+                        }`} />
+                        {!product.track_inventory 
+                          ? 'Available' 
+                          : (product.stock_quantity > 0 ? `${product.stock_quantity} in stock` : 'Out of Stock')}
                       </div>
                     </div>
                     <Link
