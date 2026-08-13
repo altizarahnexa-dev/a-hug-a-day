@@ -157,15 +157,24 @@ export default function AdminProductEdit() {
       
       const syncRelation = async (table: string, items: any[]) => {
         // @ts-ignore
-        await supabase.from(table).delete().eq("product_id", productId);
+        const { error: delError } = await supabase.from(table).delete().eq("product_id", productId);
+        if (delError) {
+          console.error(`Error deleting from ${table}:`, delError);
+          throw delError;
+        }
+        
         if (items.length > 0) {
+          const insertData = items.map((item, index) => {
+            const { id: _, created_at: __, product_id: ___, ...rest } = item;
+            return { ...rest, product_id: productId, sort_order: index };
+          });
+          
           // @ts-ignore
-          await supabase.from(table).insert(
-            items.map((item, index) => {
-              const { id: _, created_at: __, ...rest } = item;
-              return { ...rest, product_id: productId, sort_order: index };
-            })
-          );
+          const { error: insError } = await supabase.from(table).insert(insertData);
+          if (insError) {
+            console.error(`Error inserting into ${table}:`, insError);
+            throw insError;
+          }
         }
       };
 
