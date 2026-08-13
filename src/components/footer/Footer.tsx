@@ -81,7 +81,12 @@ export default function Footer() {
         </div>
 
         <div className="mt-16 md:mt-20 pt-8 border-t border-bone/10 flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] md:text-[10px] uppercase tracking-widest text-mist/50 md:text-mist/40">
-          <p>© {new Date().getFullYear()} ENKINDLE · Dhaka, Bangladesh</p>
+          <div className="flex flex-col gap-2">
+            <p>© {new Date().getFullYear()} ENKINDLE · Dhaka, Bangladesh</p>
+            <Link to="/admin/login" className="opacity-0 hover:opacity-100 transition-opacity duration-300 w-fit">
+              Admin
+            </Link>
+          </div>
           <p>Hand-poured · Never automated</p>
         </div>
       </Container>
