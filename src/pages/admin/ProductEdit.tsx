@@ -156,8 +156,10 @@ export default function AdminProductEdit() {
       // A more robust way would be differential updates.
       
       const syncRelation = async (table: string, items: any[]) => {
+        // @ts-ignore
         await supabase.from(table).delete().eq("product_id", productId);
         if (items.length > 0) {
+          // @ts-ignore
           await supabase.from(table).insert(
             items.map((item, index) => {
               const { id: _, created_at: __, ...rest } = item;
