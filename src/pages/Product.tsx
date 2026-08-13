@@ -533,8 +533,8 @@ export default function Product() {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
-                  className="group flex items-start gap-6 py-2"
-                >
+                  className="group flex items-start gap-6 py-4 border-b border-bone/5 last:border-0"
+                >,old_content:
                   <span className="font-sans text-xs text-ignite/60 mt-1.5 shrink-0">
                     {String(flavor.id).padStart(2, '0')}
                   </span>
