@@ -4,15 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useCart } from "@/context/CartContext";
 import { useBagFeedback } from "@/components/feedback/BagFeedback";
-import { Check, Loader2 } from "lucide-react";
-import {
-  ArrowRight,
-  ChevronLeft,
-  ChevronRight,
-  ChevronRight as Crumb,
-  Heart,
-  Minus,
-  Plus,
+import { Check, Loader2, MessageSquare, ArrowRight, ChevronLeft, ChevronRight, Minus, Plus } from "lucide-react";
   RotateCcw,
   Pause,
   ZoomIn,
