@@ -32,6 +32,15 @@ export type ProductDetail = {
  * Products with dedicated detail content. Any slug not listed here falls back
  * to the default Noir Cuir content on the product page.
  */
+export const flavorList = [
+  { id: 1, name: "Social Bride", notes: "𝑩𝒖𝒍𝒈𝒂𝒓𝒊𝒂𝒏 𝑹𝒐𝒔𝒆 • 𝑳𝒊𝒍𝒍𝒚 • 𝑺𝒂𝒏𝒅𝒂𝒍𝒘𝒐𝒐𝒅" },
+  { id: 2, name: "Pearl Bloom", notes: "𝑪𝒉𝒆𝒓𝒓𝒚 𝑩𝒍𝒐𝒔𝒔𝒐𝒎𝒔 • 𝑷𝒆𝒐𝒏𝒚 • 𝑴𝒂𝒈𝒏𝒐𝒍𝒊𝒂 • 𝑵𝒆𝒓𝒐𝒍𝒊 • 𝑽𝒂𝒏𝒊𝒍𝒍𝒂" },
+  { id: 3, name: "Purple Sky", notes: "𝑳𝒂𝒗𝒆𝒏𝒅𝒆𝒓 • 𝑱𝒂𝒔𝒎𝒊𝒏" },
+  { id: 4, name: "Sun Club", notes: "𝑷𝒊𝒏𝒆𝒂𝒑𝒑𝒍𝒆 • 𝑶𝒓𝒂𝒏𝒈𝒆 • 𝑨𝒑𝒑𝒍𝒆" },
+  { id: 5, name: "Noir Cuir", notes: "𝑹𝒐𝒂𝒔𝒕𝒆𝒅 𝑪𝒐𝒇𝒇𝒆𝒆 • 𝑳𝒆𝒂𝒕𝒉𝒆𝒓 • 𝑪𝒉𝒐𝒄𝒐𝒍𝒂𝒕𝒆" },
+  { id: 6, name: "By the Sea", notes: "𝑭𝒓𝒆𝒔𝒉 𝑶𝒄𝒆𝒂𝒏 𝑬𝒖𝒄𝒂𝒍𝒚𝒑𝒕𝒖𝒔 𝑮𝒓𝒆𝒆𝒏 𝑻𝒆𝒂 𝑪𝒉𝒂𝒎𝒐𝒎𝒊𝒍𝒆" },
+];
+
 export const productDetails: Record<string, ProductDetail> = {
   "mosquito-repellent-perfume-candle": {
     slug: "mosquito-repellent-perfume-candle",

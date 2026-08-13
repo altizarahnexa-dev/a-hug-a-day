@@ -25,9 +25,10 @@ import {
   BookOpen,
   Cloud,
   HeartHandshake,
+  Waves,
 } from "lucide-react";
 import { Container } from "@/components/ui/Container";
-import { productDetails } from "@/data/products";
+import { productDetails, flavorList } from "@/data/products";
 import candleHero from "@/assets/hero-match.jpg";
 import candleJournal from "@/assets/journal-candle.jpg";
 import candleTestimonial from "@/assets/testimonial-candle.jpg";
@@ -499,6 +500,58 @@ export default function Product() {
       </section>
 
 
+
+      {/* FLAVOR LIST SECTION */}
+      <section className="bg-ink pb-12 md:pb-20">
+        <Container>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
+            className="rounded-3xl border border-bone/10 bg-gradient-to-b from-cosmos/40 to-ink/60 p-8 md:p-12"
+          >
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 border-b border-bone/10 pb-8">
+              <div>
+                <p className="font-sans text-[11px] uppercase tracking-[0.2em] text-ignite mb-3">
+                  The Olfactory Selection
+                </p>
+                <h2 className="font-serif text-bone text-4xl md:text-5xl lg:text-6xl tracking-tight">
+                  𝑭𝒍𝒂𝒗𝒐𝒓 𝑳𝒊𝒔𝒕
+                </h2>
+              </div>
+              <div className="hidden md:block">
+                <Waves className="h-10 w-10 text-mist/20" strokeWidth={1} />
+              </div>
+            </div>
+
+            <div className="grid gap-x-12 gap-y-8 md:grid-cols-2">
+              {flavorList.map((flavor, index) => (
+                <motion.div
+                  key={flavor.id}
+                  initial={{ opacity: 0, x: -10 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                  className="group flex items-start gap-6 py-2"
+                >
+                  <span className="font-sans text-xs text-ignite/60 mt-1.5 shrink-0">
+                    {String(flavor.id).padStart(2, '0')}
+                  </span>
+                  <div className="flex flex-col gap-2">
+                    <h3 className="font-serif text-2xl text-bone group-hover:text-ignite transition-colors duration-500">
+                      {flavor.name}
+                    </h3>
+                    <p className="font-serif text-lg text-mist/70 leading-relaxed italic">
+                      {flavor.notes}
+                    </p>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
+        </Container>
+      </section>
 
       {/* WHY YOU'LL LOVE IT / SPECIFICATIONS / PERFECT FOR */}
       {(detail?.highlights || detail?.specs || detail?.perfectFor) && (
