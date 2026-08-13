@@ -538,9 +538,8 @@ export default function AdminProductEdit() {
               ))}
             </Reorder.Group>
           </section>
+        </div>
 
-
-        <aside className="space-y-6">
           <div className="rounded-2xl border border-bone/10 bg-cosmos/20 p-6 space-y-6">
             <h2 className="font-serif text-lg text-bone">Status & Visibility</h2>
             <div className="space-y-4">
