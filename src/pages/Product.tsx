@@ -212,9 +212,6 @@ export default function Product() {
   const priceLabel = `BDT ${productPrice.toLocaleString("en-US")}`;
   const regularPriceLabel = `BDT ${regularPrice.toLocaleString("en-US")}`;
 
-  const [activeThumb, setActiveThumb] = useState(0);
-  const [qty, setQty] = useState(1);
-  const [reviewIdx, setReviewIdx] = useState(0);
   const { add } = useCart();
   const { notify } = useBagFeedback();
   const nav = useNavigate();
