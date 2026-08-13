@@ -53,88 +53,7 @@ type Ritual = {
   warmth: number;
 };
 
-const rituals: Ritual[] = [
-  {
-    id: "imperial-velvet-candle",
-    name: "Imperial Velvet Candle",
-    tagline: "Luxury Perfume Candle",
-    image: imperialVelvetCandle,
-    calm: 4,
-    focus: 4,
-    warmth: 5,
-  },
-  {
-    id: "matcha-latte-candle",
-    name: "Matcha Latte Candle",
-    tagline: "Artisan Dessert Candle",
-    image: matchaLatteCandle,
-    calm: 5,
-    focus: 4,
-    warmth: 3,
-  },
-  {
-    id: "rose-round-candle",
-    name: "Rose Round Candle",
-    tagline: "Luxury Floral Artisan Candle",
-    image: roseRoundCandle,
-    calm: 5,
-    focus: 3,
-    warmth: 5,
-  },
-  {
-    id: "fishbowl-candle",
-    name: "Fishbowl Candle",
-    tagline: "Luxury Floral Artisan Candle",
-    image: fishbowlCandle,
-    calm: 5,
-    focus: 3,
-    warmth: 4,
-  },
-  {
-    id: "coffee-latte-candle",
-    name: "Coffee Latte",
-    tagline: "Handcrafted Coffee-Inspired Candle",
-    image: coffeeLatteCandle,
-    calm: 4,
-    focus: 5,
-    warmth: 5,
-  },
-  {
-    id: "lavender-latte-candle",
-    name: "Lavender Latte",
-    tagline: "Handcrafted Dessert Candle",
-    image: lavenderLatteCandle,
-    calm: 5,
-    focus: 3,
-    warmth: 5,
-  },
-  {
-    id: "sleep-bliss-perfume-candle",
-    name: "Sleep Bliss Perfume Candle",
-    tagline: "For the Quiet Return",
-    image: sleepBlissCandle,
-    calm: 5,
-    focus: 2,
-    warmth: 4,
-  },
-  {
-    id: "mosquito-repellent-perfume-candle",
-    name: "Mosquito Repellent Perfume Candle",
-    tagline: "For the Undisturbed Evening",
-    image: mosquitoCandle,
-    calm: 5,
-    focus: 3,
-    warmth: 3,
-  },
-  { id: "noir", name: "Noir Cuir", tagline: "For the Bold Return", image: candleHero, calm: 2, focus: 4, warmth: 5 },
-  { id: "oud", name: "Oud Silence", tagline: "For the Deep Return", image: candleTestimonial, calm: 3, focus: 5, warmth: 4 },
-  { id: "rose", name: "Rose Noir", tagline: "For the Romantic Return", image: candleJournal, calm: 3, focus: 3, warmth: 5 },
-  { id: "santal", name: "Santal Smoke", tagline: "For the Grounded Return", image: candleSleep, calm: 4, focus: 4, warmth: 4 },
-  { id: "lavender", name: "Lavender Fog", tagline: "For the Calm Return", image: candleSleep, calm: 5, focus: 3, warmth: 2 },
-  { id: "citrus", name: "Citrus Dawn", tagline: "For the Bright Return", image: candleHero, calm: 3, focus: 5, warmth: 3 },
-  { id: "vanilla", name: "Vanilla Ember", tagline: "For the Cozy Return", image: candleJournal, calm: 4, focus: 3, warmth: 5 },
-  { id: "moss", name: "Moss & Rain", tagline: "For the Quiet Return", image: candleTestimonial, calm: 5, focus: 4, warmth: 2 },
-];
+const rituals: Ritual[] = [];
 
 function Dots({ level, color }: { level: number; color: string }) {
   return (
@@ -251,7 +170,7 @@ export default function Collection() {
 
         if (error) throw error;
 
-        const mapped: Ritual[] = data.map((p) => ({
+        const mapped: Ritual[] = data.map((p: any) => ({
           id: p.slug,
           name: p.name,
           tagline: p.tagline || "",
