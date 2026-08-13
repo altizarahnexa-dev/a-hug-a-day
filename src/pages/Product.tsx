@@ -29,64 +29,22 @@ import {
   Sunrise,
   Moon,
   Heart,
+  Scissors,
+  Flame as FlameIcon,
+  Shield,
+  Coffee,
+  Droplets,
+  Wind,
+  Coffee as CoffeeIcon,
 } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { supabase } from "@/integrations/supabase/client";
-import { flavorList as staticFlavorList } from "@/data/products";
 import candleHero from "@/assets/hero-match.jpg";
-import candleJournal from "@/assets/journal-candle.jpg";
-import candleTestimonial from "@/assets/testimonial-candle.jpg";
-import candleSleep from "@/assets/candle-sleep.jpg";
 
-const thumbs = [candleHero, candleTestimonial, candleJournal, candleSleep, candleHero];
-
-const features = [
-  { icon: Clock, top: "50+", label: "Hrs Burn" },
-  { icon: Leaf, top: "Natural", label: "Soy Wax" },
-  { icon: Feather, top: "Cotton", label: "Wick" },
-  { icon: Hand, top: "Hand-Poured", label: "in Bangladesh" },
-];
-
-const journeyIcons = [Sparkles, HeartHandshake, Flame, Cloud, BookOpen];
-
-const scentJourney = [
-  { icon: Sparkles, label: "Top Note", notes: "Bergamot, Black Pepper, Cardamom" },
-  { icon: HeartHandshake, label: "Heart Note", notes: "Leather, Jasmine, Violet" },
-  { icon: Flame, label: "Base Note", notes: "Amber, Patchouli, Vetiver" },
-  { icon: Cloud, label: "Emotion", notes: "Confidence, Mystery, Presence" },
-  { icon: BookOpen, label: "Memory", notes: "Late nights, deep talks, old letters" },
-];
-
-const reviews = [
-  {
-    name: "Sarah M.",
-    role: "A quiet returner",
-    quote: "I light this before difficult conversations. It reminds me to breathe before I speak.",
-    rating: 4.8,
-    avatar: candleTestimonial,
-  },
-  {
-    name: "Ayaan R.",
-    role: "A quiet returner",
-    quote: "My room became a place I wanted to return to.",
-    rating: 4.9,
-    avatar: candleJournal,
-  },
-  {
-    name: "Meher N.",
-    role: "A quiet returner",
-    quote: "It's the first thing I pack when I travel. Home, in a jar.",
-    rating: 4.9,
-    avatar: candleSleep,
-  },
-];
-
-const related = [
-  { name: "Sleep Bliss", tagline: "For Deep Sleep", image: candleSleep },
-  { name: "Rose Noir", tagline: "For Romance", image: candleJournal },
-  { name: "Oud Silence", tagline: "For Focus", image: candleTestimonial },
-  { name: "Lavender Fog", tagline: "For Calm", image: candleHero },
-];
+const iconMap: Record<string, any> = {
+  Clock, Leaf, Feather, Hand, Sparkles, BookOpen, Cloud, HeartHandshake,
+  Flame, Waves, Sunrise, Moon, Heart, Scissors, FlameIcon, Shield, Coffee, Droplets, Wind, CoffeeIcon
+};
 
 function FlameRating({ value }: { value: number }) {
   const full = Math.round(value);
@@ -111,7 +69,6 @@ export default function Product() {
   const { slug } = useParams();
   const [product, setProduct] = useState<any>(null);
   const [loading, setLoading] = useState(true);
-  const [flavorList, setFlavorList] = useState<any[]>(staticFlavorList);
 
   useEffect(() => {
     async function fetchProduct() {
@@ -124,6 +81,19 @@ export default function Product() {
           .select(`
             *,
             product_images(*),
+            product_features(*),
+            product_scent_journey(*),
+            product_rituals(*),
+            product_flavors(*),
+            product_highlights(*),
+            product_specs(*),
+            product_perfect_for(*),
+            product_reviews(*),
+            product_related(
+              related:related_id(
+                id, name, slug, tagline, product_images(*)
+              )
+            ),
             categories(name),
             collections(name)
           `)
@@ -132,16 +102,6 @@ export default function Product() {
 
         if (error) throw error;
         setProduct(data);
-
-        // Fetch flavor list too
-        const { data: flavors } = await supabase
-          .from("flavor_list")
-          .select("*")
-          .order("sort_order", { ascending: true });
-        
-        if (flavors && flavors.length > 0) {
-          setFlavorList(flavors);
-        }
       } catch (err) {
         console.error("Error fetching product:", err);
       } finally {
