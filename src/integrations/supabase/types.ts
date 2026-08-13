@@ -14,6 +14,21 @@ export type Database = {
   }
   public: {
     Tables: {
+      _test_access: {
+        Row: {
+          id: number
+          val: string | null
+        }
+        Insert: {
+          id?: number
+          val?: string | null
+        }
+        Update: {
+          id?: number
+          val?: string | null
+        }
+        Relationships: []
+      }
       flavor_list: {
         Row: {
           id: string
@@ -382,6 +397,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      admin_auth_test: {
+        Args: { email: string; password: string }
+        Returns: Json
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
