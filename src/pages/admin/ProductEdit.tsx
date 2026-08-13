@@ -136,6 +136,11 @@ export default function AdminProductEdit() {
       delete productData.product_highlights;
       delete productData.product_specs;
       delete productData.product_perfect_for;
+      delete productData.product_reviews;
+      delete productData.product_related;
+      delete productData.categories;
+      delete productData.collections;
+
       
       let productId = id;
       
