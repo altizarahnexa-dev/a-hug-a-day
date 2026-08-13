@@ -48,7 +48,7 @@ export default function AdminProductEdit() {
           *,
           product_images(*)
         `)
-        .eq("id", id)
+        .eq("id", id!)
         .single();
 
       if (error) throw error;
