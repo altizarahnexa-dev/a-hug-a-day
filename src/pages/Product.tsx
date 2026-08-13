@@ -160,7 +160,7 @@ export default function Product() {
   
   const gallery = detail.product_images?.length 
     ? detail.product_images.sort((a: any, b: any) => a.sort_order - b.sort_order).map((img: any) => img.image_url) 
-    : [];
+    : [candleHero]; // Fallback to hero if no images
     
   const featureList = detail.product_features?.length
     ? detail.product_features.sort((a: any, b: any) => a.sort_order - b.sort_order).map((f: any) => ({ 
