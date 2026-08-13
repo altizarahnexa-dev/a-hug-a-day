@@ -14,16 +14,384 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      flavor_list: {
+        Row: {
+          id: string
+          name: string
+          notes: string
+          sort_order: number | null
+        }
+        Insert: {
+          id?: string
+          name: string
+          notes: string
+          sort_order?: number | null
+        }
+        Update: {
+          id?: string
+          name?: string
+          notes?: string
+          sort_order?: number | null
+        }
+        Relationships: []
+      }
+      inquiries: {
+        Row: {
+          created_at: string
+          customer_name: string | null
+          id: string
+          message: string | null
+          phone: string | null
+          price_bdt: number | null
+          product_id: string | null
+          product_name: string | null
+          quantity: number | null
+          status: string | null
+        }
+        Insert: {
+          created_at?: string
+          customer_name?: string | null
+          id?: string
+          message?: string | null
+          phone?: string | null
+          price_bdt?: number | null
+          product_id?: string | null
+          product_name?: string | null
+          quantity?: number | null
+          status?: string | null
+        }
+        Update: {
+          created_at?: string
+          customer_name?: string | null
+          id?: string
+          message?: string | null
+          phone?: string | null
+          price_bdt?: number | null
+          product_id?: string | null
+          product_name?: string | null
+          quantity?: number | null
+          status?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "inquiries_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      product_features: {
+        Row: {
+          icon_name: string | null
+          id: string
+          product_id: string
+          sort_order: number | null
+          sub_label: string | null
+          top_label: string | null
+        }
+        Insert: {
+          icon_name?: string | null
+          id?: string
+          product_id: string
+          sort_order?: number | null
+          sub_label?: string | null
+          top_label?: string | null
+        }
+        Update: {
+          icon_name?: string | null
+          id?: string
+          product_id?: string
+          sort_order?: number | null
+          sub_label?: string | null
+          top_label?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_features_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      product_images: {
+        Row: {
+          alt_text: string | null
+          created_at: string
+          id: string
+          image_url: string
+          product_id: string
+          sort_order: number | null
+        }
+        Insert: {
+          alt_text?: string | null
+          created_at?: string
+          id?: string
+          image_url: string
+          product_id: string
+          sort_order?: number | null
+        }
+        Update: {
+          alt_text?: string | null
+          created_at?: string
+          id?: string
+          image_url?: string
+          product_id?: string
+          sort_order?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_images_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      product_perfect_for: {
+        Row: {
+          id: string
+          item: string
+          product_id: string
+          sort_order: number | null
+        }
+        Insert: {
+          id?: string
+          item: string
+          product_id: string
+          sort_order?: number | null
+        }
+        Update: {
+          id?: string
+          item?: string
+          product_id?: string
+          sort_order?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_perfect_for_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      product_scent_journey: {
+        Row: {
+          icon_name: string | null
+          id: string
+          label: string
+          notes: string
+          product_id: string
+          sort_order: number | null
+        }
+        Insert: {
+          icon_name?: string | null
+          id?: string
+          label: string
+          notes: string
+          product_id: string
+          sort_order?: number | null
+        }
+        Update: {
+          icon_name?: string | null
+          id?: string
+          label?: string
+          notes?: string
+          product_id?: string
+          sort_order?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_scent_journey_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      product_specs: {
+        Row: {
+          id: string
+          label: string
+          product_id: string
+          sort_order: number | null
+          value: string
+        }
+        Insert: {
+          id?: string
+          label: string
+          product_id: string
+          sort_order?: number | null
+          value: string
+        }
+        Update: {
+          id?: string
+          label?: string
+          product_id?: string
+          sort_order?: number | null
+          value?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_specs_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      products: {
+        Row: {
+          badge: string | null
+          burn_time: string | null
+          capacity: string | null
+          category: string | null
+          compare_at_price: number | null
+          created_at: string
+          description: string | null
+          description_extra: Json | null
+          fragrance: string | null
+          fragrance_mood: string | null
+          id: string
+          is_featured: boolean | null
+          is_published: boolean | null
+          name: string
+          price_bdt: number
+          seo_description: string | null
+          seo_keywords: string | null
+          seo_title: string | null
+          slug: string
+          smoke_info: string | null
+          sort_order: number | null
+          tagline: string | null
+          updated_at: string
+          wax_type: string | null
+          wick_type: string | null
+        }
+        Insert: {
+          badge?: string | null
+          burn_time?: string | null
+          capacity?: string | null
+          category?: string | null
+          compare_at_price?: number | null
+          created_at?: string
+          description?: string | null
+          description_extra?: Json | null
+          fragrance?: string | null
+          fragrance_mood?: string | null
+          id?: string
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          name: string
+          price_bdt?: number
+          seo_description?: string | null
+          seo_keywords?: string | null
+          seo_title?: string | null
+          slug: string
+          smoke_info?: string | null
+          sort_order?: number | null
+          tagline?: string | null
+          updated_at?: string
+          wax_type?: string | null
+          wick_type?: string | null
+        }
+        Update: {
+          badge?: string | null
+          burn_time?: string | null
+          capacity?: string | null
+          category?: string | null
+          compare_at_price?: number | null
+          created_at?: string
+          description?: string | null
+          description_extra?: Json | null
+          fragrance?: string | null
+          fragrance_mood?: string | null
+          id?: string
+          is_featured?: boolean | null
+          is_published?: boolean | null
+          name?: string
+          price_bdt?: number
+          seo_description?: string | null
+          seo_keywords?: string | null
+          seo_title?: string | null
+          slug?: string
+          smoke_info?: string | null
+          sort_order?: number | null
+          tagline?: string | null
+          updated_at?: string
+          wax_type?: string | null
+          wick_type?: string | null
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          avatar_url: string | null
+          first_name: string | null
+          id: string
+          last_name: string | null
+          phone: string | null
+          updated_at: string
+        }
+        Insert: {
+          avatar_url?: string | null
+          first_name?: string | null
+          id: string
+          last_name?: string | null
+          phone?: string | null
+          updated_at?: string
+        }
+        Update: {
+          avatar_url?: string | null
+          first_name?: string | null
+          id?: string
+          last_name?: string | null
+          phone?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "user"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +518,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "user"],
+    },
   },
 } as const

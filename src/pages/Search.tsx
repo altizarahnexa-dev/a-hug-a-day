@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Search as SearchIcon, X, Clock, Flame } from "lucide-react";
 import { Container } from "@/components/ui/Container";
@@ -15,6 +15,7 @@ import fishbowlCandle from "@/assets/fishbowl-candle.png";
 import roseRoundCandle from "@/assets/rose-round-candle.jpg";
 import matchaLatteCandle from "@/assets/matcha-latte-candle.png";
 import imperialVelvetCandle from "@/assets/imperial-velvet-candle.png";
+import { supabase } from "@/integrations/supabase/client";
 
 const catalog = [
   {
@@ -77,6 +78,8 @@ const popular = ["Morning", "Evening", "Reading", "Rain", "Oud", "Bergamot"];
 
 export default function Search() {
   const [q, setQ] = useState("");
+  const [dbCatalog, setDbCatalog] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
   const [recent, setRecent] = useState<string[]>(() => {
     try {
       const raw = window.localStorage.getItem("enkindle.recent");
@@ -86,11 +89,39 @@ export default function Search() {
     }
   });
 
+  useEffect(() => {
+    async function fetchProducts() {
+      try {
+        const { data, error } = await supabase
+          .from("products")
+          .select("*, product_images(*)")
+          .eq("is_published", true);
+
+        if (error) throw error;
+
+        const mapped = data.map((p) => ({
+          id: p.slug,
+          name: p.name,
+          tag: `${p.fragrance || ""} · ${p.category || ""}`,
+          image: p.product_images?.[0]?.image_url || imperialVelvetCandle,
+        }));
+
+        setDbCatalog(mapped);
+      } catch (err) {
+        console.error("Error fetching products:", err);
+      } finally {
+        setLoading(false);
+      }
+    }
+    fetchProducts();
+  }, []);
+
   const results = useMemo(() => {
     if (!q) return [];
     const s = q.toLowerCase();
-    return catalog.filter((c) => c.name.toLowerCase().includes(s) || c.tag.toLowerCase().includes(s));
-  }, [q]);
+    const base = dbCatalog.length > 0 ? dbCatalog : catalog;
+    return base.filter((c) => c.name.toLowerCase().includes(s) || c.tag.toLowerCase().includes(s));
+  }, [q, dbCatalog]);
 
   const commit = () => {
     if (!q.trim()) return;
