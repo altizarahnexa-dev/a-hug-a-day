@@ -34,11 +34,24 @@ export default function AdminProductEdit() {
   
   const [images, setImages] = useState<any[]>([]);
 
+  const [categories, setCategories] = useState<any[]>([]);
+  const [collections, setCollections] = useState<any[]>([]);
+
   useEffect(() => {
+    fetchMetadata();
     if (!isNew) {
       fetchProduct();
     }
   }, [id]);
+
+  async function fetchMetadata() {
+    const [cats, cols] = await Promise.all([
+      supabase.from("categories").select("id, name"),
+      supabase.from("collections").select("id, name")
+    ]);
+    if (cats.data) setCategories(cats.data);
+    if (cols.data) setCollections(cols.data);
+  }
 
   async function fetchProduct() {
     try {
@@ -299,7 +312,30 @@ export default function AdminProductEdit() {
                   className="h-5 w-5 rounded border-bone/20 bg-ink text-ignite focus:ring-ignite/50"
                 />
               </label>
-            </div>
+              <Field label="Category">
+                <select 
+                  value={product.category_id || ""} 
+                  onChange={e => setProduct({...product, category_id: e.target.value || null})}
+                  className="w-full rounded-lg border border-bone/10 bg-cosmos/40 p-3 font-sans text-sm text-bone focus:border-ignite focus:outline-none"
+                >
+                  <option value="">Select Category</option>
+                  {categories.map(cat => (
+                    <option key={cat.id} value={cat.id}>{cat.name}</option>
+                  ))}
+                </select>
+              </Field>
+              <Field label="Collection">
+                <select 
+                  value={product.collection_id || ""} 
+                  onChange={e => setProduct({...product, collection_id: e.target.value || null})}
+                  className="w-full rounded-lg border border-bone/10 bg-cosmos/40 p-3 font-sans text-sm text-bone focus:border-ignite focus:outline-none"
+                >
+                  <option value="">Select Collection</option>
+                  {collections.map(col => (
+                    <option key={col.id} value={col.id}>{col.name}</option>
+                  ))}
+                </select>
+              </Field>
           </div>
 
           <div className="rounded-2xl border border-bone/10 bg-cosmos/20 p-6">
