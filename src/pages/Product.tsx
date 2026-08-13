@@ -92,6 +92,11 @@ export default function Product() {
   const { slug } = useParams();
   const [product, setProduct] = useState<any>(null);
   const [loading, setLoading] = useState(true);
+  const [activeThumb, setActiveThumb] = useState(0);
+  const [qty, setQty] = useState(1);
+  const [reviewIdx, setReviewIdx] = useState(0);
+  const [addState, setAddState] = useState<"idle" | "adding" | "added">("idle");
+
 
   useEffect(() => {
     async function fetchProduct() {
