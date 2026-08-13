@@ -434,26 +434,17 @@ export default function Product() {
                   </ul>
                 </div>
 
-                <div className="rounded-3xl border border-bone/10 bg-cosmos/40 p-8 backdrop-blur-md flex flex-col">
-                  <div className="flex justify-between items-start gap-4">
-                    <div className="flex-1">
-                      <h3 className="font-serif text-3xl text-bone leading-tight uppercase tracking-tight">
-                        Why Enkindle <br /> Exists.
-                      </h3>
-                      <p className="mt-6 font-sans text-[15px] text-mist/80 leading-relaxed">
-                        In a world that moves too fast, we create space for you to slow down. Enkindle is our love letter to quiet evenings, soft rituals, and the return to your truest self.
-                      </p>
-                      <p className="mt-8 font-serif italic text-ignite text-sm">
-                        — Founder's Note
-                      </p>
-                    </div>
-                    <div className="w-32 shrink-0 aspect-[3/4] overflow-hidden rounded-2xl grayscale border border-bone/10">
-                      <img 
-                        src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=400" 
-                        alt="Founder of Enkindle" 
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
+                <div className="rounded-3xl border border-bone/10 bg-cosmos/40 p-8 backdrop-blur-md flex flex-col justify-center">
+                  <div className="flex-1">
+                    <h3 className="font-serif text-3xl text-bone leading-tight uppercase tracking-tight">
+                      Why Enkindle <br /> Exists.
+                    </h3>
+                    <p className="mt-6 font-sans text-[15px] text-mist/80 leading-relaxed max-w-lg">
+                      In a world that moves too fast, we create space for you to slow down. Enkindle is our love letter to quiet evenings, soft rituals, and the return to your truest self.
+                    </p>
+                    <p className="mt-8 font-serif italic text-ignite text-sm">
+                      — Founder's Note
+                    </p>
                   </div>
                 </div>
               </div>
