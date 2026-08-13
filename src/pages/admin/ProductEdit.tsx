@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { 
@@ -13,11 +13,15 @@ import {
   GripVertical,
   Star,
   Eye,
-  EyeOff
+  EyeOff,
+  Upload,
+  X
 } from "lucide-react";
 import { motion, Reorder } from "framer-motion";
 import { Field, Input, Textarea } from "@/components/ui/Field";
 import { toast } from "sonner";
+import { resolveImageUrl } from "@/utils/imageUtils";
+
 
 export default function AdminProductEdit() {
   const { id } = useParams();
@@ -199,7 +203,51 @@ export default function AdminProductEdit() {
     }
   };
 
-  const addImage = () => {
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = e.target.files;
+    if (!files || files.length === 0 || !product.slug) {
+      if (!product.slug) toast.error("Please set a product slug before uploading images");
+      return;
+    }
+
+    setSaving(true);
+    const newImages = [...images];
+
+    try {
+      for (let i = 0; i < files.length; i++) {
+        const file = files[i];
+        const fileExt = file.name.split('.').pop();
+        const fileName = `${Math.random().toString(36).substring(2)}.${fileExt}`;
+        const filePath = `${product.slug}/${fileName}`;
+
+        const { error: uploadError } = await supabase.storage
+          .from('products')
+          .upload(filePath, file);
+
+        if (uploadError) throw uploadError;
+
+        newImages.push({
+          image_url: filePath,
+          image_type: 'Gallery',
+          is_primary: newImages.length === 0,
+          sort_order: newImages.length,
+          alt_text: product.name
+        });
+      }
+      setImages(newImages);
+      toast.success(`${files.length} image(s) uploaded successfully`);
+    } catch (error: any) {
+      console.error('Error uploading image:', error);
+      toast.error(`Upload failed: ${error.message}`);
+    } finally {
+      setSaving(false);
+      if (fileInputRef.current) fileInputRef.current.value = '';
+    }
+  };
+
+  const addImageManual = () => {
     const url = prompt("Enter image URL:");
     if (url) {
       setImages([...images, { 
@@ -218,6 +266,7 @@ export default function AdminProductEdit() {
   const removeImage = (index: number) => {
     setImages(images.filter((_, i) => i !== index));
   };
+
 
   if (loading) {
     return (
@@ -366,18 +415,39 @@ export default function AdminProductEdit() {
           <section className="rounded-2xl border border-bone/10 bg-cosmos/20 p-6 space-y-6">
             <div className="flex items-center justify-between">
               <h2 className="font-serif text-xl text-bone">Ritual Imagery</h2>
-              <button type="button" onClick={addImage} className="flex items-center gap-2 text-xs uppercase tracking-widest text-ignite hover:text-ignite/80">
-                <Plus className="h-4 w-4" /> Add Image URL
-              </button>
+              <div className="flex items-center gap-4">
+                <input 
+                  type="file" 
+                  ref={fileInputRef} 
+                  onChange={handleFileUpload} 
+                  multiple 
+                  accept="image/*" 
+                  className="hidden" 
+                />
+                <button 
+                  type="button" 
+                  onClick={() => fileInputRef.current?.click()} 
+                  className="flex items-center gap-2 text-xs uppercase tracking-widest text-ignite hover:text-ignite/80"
+                >
+                  <Upload className="h-4 w-4" /> Upload
+                </button>
+                <button 
+                  type="button" 
+                  onClick={addImageManual} 
+                  className="flex items-center gap-2 text-xs uppercase tracking-widest text-mist/40 hover:text-mist/60"
+                >
+                  <Plus className="h-4 w-4" /> Add URL
+                </button>
+              </div>
             </div>
             <Reorder.Group axis="y" values={images} onReorder={setImages} className="space-y-4">
               {images.map((img, index) => (
-                <Reorder.Item key={img.image_url} value={img} className="flex items-center gap-4 rounded-xl border border-bone/10 bg-ink/40 p-3">
+                <Reorder.Item key={index} value={img} className="flex items-center gap-4 rounded-xl border border-bone/10 bg-ink/40 p-3">
                   <div className="cursor-grab text-mist/30">
                     <GripVertical className="h-5 w-5" />
                   </div>
                   <div className="h-16 w-16 overflow-hidden rounded-lg bg-ink">
-                    <img src={img.image_url} alt="" className="h-full w-full object-cover" />
+                    <img src={resolveImageUrl(img.image_url)} alt="" className="h-full w-full object-cover" />
                   </div>
                   <div className="flex-1 space-y-2">
                     <Input 
@@ -411,6 +481,7 @@ export default function AdminProductEdit() {
               ))}
             </Reorder.Group>
           </section>
+
 
           <section className="rounded-2xl border border-bone/10 bg-cosmos/20 p-6 space-y-6">
             <div className="flex items-center justify-between">
@@ -547,7 +618,64 @@ export default function AdminProductEdit() {
               ))}
             </Reorder.Group>
           </section>
+          
+          <section className="rounded-2xl border border-bone/10 bg-cosmos/20 p-6 space-y-6">
+            <div className="flex items-center justify-between">
+              <h2 className="font-serif text-xl text-bone">Highlights (Why You'll Love It)</h2>
+              <button type="button" onClick={() => setHighlights([...highlights, { content: "" }])} className="text-xs uppercase tracking-widest text-ignite">
+                + Add Highlight
+              </button>
+            </div>
+            <Reorder.Group axis="y" values={highlights} onReorder={setHighlights} className="space-y-4">
+              {highlights.map((h, index) => (
+                <Reorder.Item key={index} value={h} className="flex gap-4 items-start rounded-xl border border-bone/5 bg-ink/20 p-4">
+                   <div className="cursor-grab text-mist/30 pt-2">
+                    <GripVertical className="h-5 w-5" />
+                  </div>
+                  <div className="flex-1">
+                    <Input value={h.content} onChange={e => {
+                      const newH = [...highlights];
+                      newH[index].content = e.target.value;
+                      setHighlights(newH);
+                    }} placeholder="Highlight content" />
+                  </div>
+                  <button type="button" onClick={() => setHighlights(highlights.filter((_, i) => i !== index))} className="p-2 text-mist/30 hover:text-morocco mt-1">
+                    <Trash2 className="h-4 w-4" />
+                  </button>
+                </Reorder.Item>
+              ))}
+            </Reorder.Group>
+          </section>
+
+          <section className="rounded-2xl border border-bone/10 bg-cosmos/20 p-6 space-y-6">
+            <div className="flex items-center justify-between">
+              <h2 className="font-serif text-xl text-bone">Perfect For</h2>
+              <button type="button" onClick={() => setPerfectFor([...perfectFor, { content: "" }])} className="text-xs uppercase tracking-widest text-ignite">
+                + Add Target
+              </button>
+            </div>
+            <Reorder.Group axis="y" values={perfectFor} onReorder={setPerfectFor} className="space-y-4">
+              {perfectFor.map((p, index) => (
+                <Reorder.Item key={index} value={p} className="flex gap-4 items-start rounded-xl border border-bone/5 bg-ink/20 p-4">
+                   <div className="cursor-grab text-mist/30 pt-2">
+                    <GripVertical className="h-5 w-5" />
+                  </div>
+                  <div className="flex-1">
+                    <Input value={p.content} onChange={e => {
+                      const newP = [...perfectFor];
+                      newP[index].content = e.target.value;
+                      setPerfectFor(newP);
+                    }} placeholder="e.g. Bedtime rituals" />
+                  </div>
+                  <button type="button" onClick={() => setPerfectFor(perfectFor.filter((_, i) => i !== index))} className="p-2 text-mist/30 hover:text-morocco mt-1">
+                    <Trash2 className="h-4 w-4" />
+                  </button>
+                </Reorder.Item>
+              ))}
+            </Reorder.Group>
+          </section>
         </div>
+
 
         <aside className="space-y-6">
           <div className="rounded-2xl border border-bone/10 bg-cosmos/20 p-6 space-y-6">
