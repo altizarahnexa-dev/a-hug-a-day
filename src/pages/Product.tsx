@@ -402,67 +402,104 @@ export default function Product() {
 
 
 
-              {/* Scent Journey */}
-              <div className="mt-12">
-                <p className="font-sans text-[10px] uppercase tracking-sanctuary text-ignite">
-                  Scent Journey
-                </p>
+              {/* Scent Journey & Why Enkindle Exists */}
+              <div className="mt-12 grid gap-12 lg:grid-cols-2">
+                <div className="rounded-3xl border border-bone/10 bg-cosmos/40 p-8 backdrop-blur-md">
+                  <p className="font-sans text-[10px] uppercase tracking-sanctuary text-ignite">
+                    Scent Journey
+                  </p>
 
-                {/* Mobile — vertical */}
-                <ul className="relative mt-7 space-y-7 md:hidden">
-                  <span className="absolute left-[22px] top-3 bottom-3 w-px bg-gradient-to-b from-ignite/60 via-ignite/25 to-transparent" />
-                  {journey.map(({ icon: Icon, label, notes }, i) => (
-                    <motion.li
-                      key={label}
-                      initial={{ opacity: 0, x: -8 }}
-                      whileInView={{ opacity: 1, x: 0 }}
-                      viewport={{ once: true, margin: "-80px" }}
-                      transition={{ duration: 0.6, delay: i * 0.08 }}
-                      className="relative flex items-start gap-5"
-                    >
-                      <span className="relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-ignite/50 bg-ink shadow-[0_0_18px_rgba(229,56,52,0.35)]">
-                        <Icon className="h-5 w-5 text-ignite" strokeWidth={1.6} />
-                      </span>
-                      <div className="pt-1">
-                        <p className="font-serif text-[20px] text-bone leading-none">{label}</p>
-                        <p className="mt-2 font-sans text-[14px] text-mist/75 leading-[1.6]">{notes}</p>
-                      </div>
-                    </motion.li>
-                  ))}
-                </ul>
-
-                {/* Desktop / tablet — horizontal */}
-                <div className="relative mt-10 hidden md:block">
-                  {/* Connecting line */}
-                  <div className="absolute left-0 right-0 top-6 h-px bg-bone/10">
-                    <motion.span
-                      initial={{ scaleX: 0 }}
-                      whileInView={{ scaleX: 1 }}
-                      viewport={{ once: true, margin: "-80px" }}
-                      transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
-                      style={{ transformOrigin: "left" }}
-                      className="block h-px bg-gradient-to-r from-ignite via-ignite/60 to-ignite/10 shadow-[0_0_12px_rgba(229,56,52,0.55)]"
-                    />
-                  </div>
-
-                  <ul className="relative grid grid-cols-5 gap-4">
+                  <ul className="relative mt-8 space-y-8">
+                    <span className="absolute left-[22px] top-3 bottom-3 w-px bg-gradient-to-b from-ignite/60 via-ignite/25 to-transparent" />
                     {journey.map(({ icon: Icon, label, notes }, i) => (
                       <motion.li
                         key={label}
-                        initial={{ opacity: 0, y: 10 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true, margin: "-80px" }}
-                        transition={{ duration: 0.6, delay: 0.15 + i * 0.1 }}
-                        className="group/step flex flex-col items-center text-center"
+                        initial={{ opacity: 0, x: -8 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.6, delay: i * 0.08 }}
+                        className="relative flex items-start gap-5"
                       >
-                        <span className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full border border-ignite/50 bg-ink shadow-[0_0_18px_rgba(229,56,52,0.35)] transition-all duration-500 group-hover/step:border-ignite group-hover/step:shadow-[0_0_28px_rgba(229,56,52,0.7)]">
-                          <Icon className="h-4 w-4 text-ignite" strokeWidth={1.6} />
+                        <span className="relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-ignite/50 bg-ink shadow-[0_0_18px_rgba(229,56,52,0.35)]">
+                          <Icon className="h-5 w-5 text-ignite" strokeWidth={1.6} />
                         </span>
-                        <p className="mt-4 font-serif text-lg text-bone leading-none">{label}</p>
-                        <p className="mt-2 font-sans text-[12px] text-mist/70 leading-snug">{notes}</p>
+                        <div className="pt-1">
+                          <p className="font-serif text-[18px] text-bone leading-none">{label}</p>
+                          <p className="mt-1.5 font-sans text-[13px] text-mist/75 leading-relaxed">{notes}</p>
+                        </div>
                       </motion.li>
                     ))}
                   </ul>
+                </div>
+
+                <div className="rounded-3xl border border-bone/10 bg-cosmos/40 p-8 backdrop-blur-md flex flex-col">
+                  <div className="flex justify-between items-start gap-4">
+                    <div className="flex-1">
+                      <h3 className="font-serif text-3xl text-bone leading-tight uppercase tracking-tight">
+                        Why Enkindle <br /> Exists.
+                      </h3>
+                      <p className="mt-6 font-sans text-[15px] text-mist/80 leading-relaxed">
+                        In a world that moves too fast, we create space for you to slow down. Enkindle is our love letter to quiet evenings, soft rituals, and the return to your truest self.
+                      </p>
+                      <p className="mt-8 font-serif italic text-ignite text-sm">
+                        — Founder's Note
+                      </p>
+                    </div>
+                    <div className="w-32 shrink-0 aspect-[3/4] overflow-hidden rounded-2xl grayscale border border-bone/10">
+                      <img 
+                        src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=400" 
+                        alt="Founder of Enkindle" 
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Ritual Guide & Premium Details */}
+              <div className="mt-12 grid gap-12 lg:grid-cols-2">
+                <div className="rounded-3xl border border-bone/10 bg-cosmos/40 p-8 backdrop-blur-md">
+                  <p className="font-sans text-[10px] uppercase tracking-sanctuary text-ignite">
+                    Ritual Guide
+                  </p>
+                  <div className="mt-8 grid grid-cols-3 gap-3 md:grid-cols-6 lg:grid-cols-3 xl:grid-cols-6">
+                    {[
+                      { icon: Sunrise, label: "Morning" },
+                      { icon: Moon, label: "Evening" },
+                      { icon: BookOpen, label: "Reading" },
+                      { icon: Pause, label: "Bath" },
+                      { icon: Waves, label: "Rain" },
+                      { icon: Heart, label: "Meditation" }
+                    ].map((ritual) => (
+                      <div key={ritual.label} className="flex flex-col items-center justify-center p-3 rounded-xl border border-bone/5 bg-ink/40 group hover:border-ignite/30 transition-colors">
+                        <ritual.icon className="h-5 w-5 text-mist/40 group-hover:text-ignite transition-colors" strokeWidth={1.5} />
+                        <span className="mt-2 font-sans text-[8px] uppercase tracking-widest text-mist/60">{ritual.label}</span>
+                      </div>
+                    ))}
+                  </div>
+                  <p className="mt-6 font-sans text-[11px] text-mist/40 italic">
+                    Choose a ritual to see how Enkindle moves with your moment.
+                  </p>
+                </div>
+
+                <div className="rounded-3xl border border-bone/10 bg-cosmos/40 p-8 backdrop-blur-md">
+                  <p className="font-sans text-[10px] uppercase tracking-sanctuary text-ignite">
+                    Premium Details
+                  </p>
+                  <div className="mt-10 relative">
+                    <div className="absolute top-6 left-0 right-0 h-px bg-bone/10" />
+                    <div className="relative flex justify-between gap-4">
+                      {featureList.map(({ icon: Icon, top, label }) => (
+                        <div key={label} className="flex flex-col items-center text-center">
+                          <span className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full border border-ignite/30 bg-ink shadow-[0_0_12px_rgba(229,56,52,0.2)]">
+                            <Icon className="h-4 w-4 text-ignite" strokeWidth={1.5} />
+                          </span>
+                          <span className="mt-4 font-sans text-[9px] uppercase tracking-widest text-bone leading-tight">{top}</span>
+                          <span className="mt-1 font-sans text-[8px] uppercase tracking-widest text-mist/40 leading-tight">{label}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
                 </div>
               </div>
 
