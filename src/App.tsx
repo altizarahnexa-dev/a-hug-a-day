@@ -40,6 +40,8 @@ import PaymentMethods from "@/pages/account/PaymentMethods";
 const AdminLayout = lazy(() => import("./pages/admin/AdminLayout"));
 const AdminLogin = lazy(() => import("./pages/admin/Login"));
 const AdminDashboard = lazy(() => import("./pages/admin/Dashboard"));
+const AdminProducts = lazy(() => import("./pages/admin/Products"));
+const AdminInquiries = lazy(() => import("./pages/admin/Inquiries"));
 
 export default function App() {
   useLenis();
@@ -58,8 +60,8 @@ export default function App() {
           <Route path="/admin/login" element={<AdminLogin />} />
           <Route path="/admin" element={<AdminLayout />}>
             <Route index element={<AdminDashboard />} />
-            <Route path="products" element={<div>Products Management Coming Soon</div>} />
-            <Route path="orders" element={<div>Orders Management Coming Soon</div>} />
+            <Route path="products" element={<AdminProducts />} />
+            <Route path="orders" element={<AdminInquiries />} />
             <Route path="media" element={<div>Media Library Coming Soon</div>} />
             <Route path="settings" element={<div>Settings Coming Soon</div>} />
           </Route>
