@@ -401,17 +401,12 @@ export type Database = {
         Args: { email: string; password: string }
         Returns: Json
       }
-      finalize_admin_repair: { Args: { new_uuid: string }; Returns: Json }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
           _user_id: string
         }
         Returns: boolean
-      }
-      repair_admin_account: {
-        Args: { admin_email: string; admin_password: string }
-        Returns: Json
       }
     }
     Enums: {
