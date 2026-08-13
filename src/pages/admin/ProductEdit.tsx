@@ -759,8 +759,9 @@ export default function AdminProductEdit() {
                 <select 
                   value={product.collection_id || ""} 
                   onChange={e => setProduct({...product, collection_id: e.target.value || null})}
-                  className="w-full rounded-lg border border-bone/10 bg-cosmos/40 p-3 font-sans text-sm text-bone focus:border-ignite focus:outline-none"
+                  className="w-full rounded-lg border border-bone/10 bg-cosmos/40 p-3 font-sans text-sm text-bone focus:border-ignite focus:outline-none appearance-none"
                 >
+
                   <option value="">Select Collection</option>
                   {collections.map(col => (
                     <option key={col.id} value={col.id}>{col.name}</option>
