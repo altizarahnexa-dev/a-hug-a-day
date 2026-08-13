@@ -8,25 +8,39 @@ import { supabase } from "@/integrations/supabase/client";
  * 3. Supabase Storage paths (product-slug/filename.jpg)
  */
 export const resolveImageUrl = (path: string | null | undefined): string => {
-  if (!path) return "/placeholder.svg";
+  if (!path || typeof path !== 'string') return "/placeholder.svg";
   
+  const trimmedPath = path.trim();
+  if (!trimmedPath) return "/placeholder.svg";
+
   // 1. Absolute URLs
-  if (path.startsWith("http")) {
-    return path;
+  if (trimmedPath.startsWith("http")) {
+    return trimmedPath;
   }
   
   // 2. Local assets
-  if (path.startsWith("/src/assets") || path.startsWith("@/assets")) {
-    // In production builds, relative paths starting with /src/assets might need to be resolved
-    // or handled by the bundler. For Vite dev server, /src/assets works.
-    return path.replace("@/", "/src/");
+  // If it starts with /src/assets, @/assets, or /assets
+  if (trimmedPath.startsWith("/src/assets") || trimmedPath.startsWith("@/assets") || trimmedPath.startsWith("/assets")) {
+    return trimmedPath.replace("@/", "/src/");
   }
   
-  // 3. Supabase Storage (if it doesn't look like a local path)
-  if (!path.startsWith("/")) {
-    const { data } = supabase.storage.from("products").getPublicUrl(path);
-    return data.publicUrl;
+  // 3. Special handling for old Lovable proxy URLs if they leak in
+  if (trimmedPath.includes("/__l5e/assets-v1/")) {
+    return trimmedPath;
   }
 
-  return path;
+  // 4. Supabase Storage (if it's a relative path and doesn't look like a local dev path)
+  // Logic: If it doesn't start with / and isn't a URL, it's likely a storage path 'bucket/file' or just 'file'
+  if (!trimmedPath.startsWith("/")) {
+    try {
+      const { data } = supabase.storage.from("products").getPublicUrl(trimmedPath);
+      return data.publicUrl;
+    } catch (e) {
+      console.error("Error resolving Supabase URL:", e);
+      return "/placeholder.svg";
+    }
+  }
+
+  return trimmedPath;
 };
+
