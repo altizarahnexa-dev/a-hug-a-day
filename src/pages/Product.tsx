@@ -216,9 +216,6 @@ export default function Product() {
   const priceLabel = `BDT ${productPrice.toLocaleString("en-US")}`;
   const regularPriceLabel = `BDT ${regularPrice.toLocaleString("en-US")}`;
 
-  const { add } = useCart();
-  const { notify } = useBagFeedback();
-  const nav = useNavigate();
 
   const addToBag = (goToBag = false) => {
     if (addState !== "idle") return;
