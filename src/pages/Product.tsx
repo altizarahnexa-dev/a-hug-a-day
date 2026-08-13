@@ -525,7 +525,7 @@ export default function Product() {
               </div>
             </div>
 
-            <div className="grid gap-x-12 gap-y-8 md:grid-cols-2">
+            <div className="grid gap-x-12 gap-y-12 md:grid-cols-2">
               {flavorList.map((flavor, index) => (
                 <motion.div
                   key={flavor.id}
@@ -533,13 +533,14 @@ export default function Product() {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
-                  className="group flex items-start gap-6 py-2"
-                >
+                  className="group flex items-start gap-6 py-4 border-b border-bone/5 last:border-0"
+                >,old_content:
                   <span className="font-sans text-xs text-ignite/60 mt-1.5 shrink-0">
                     {String(flavor.id).padStart(2, '0')}
                   </span>
                   <div className="flex flex-col gap-2">
-                    <h3 className="font-serif text-2xl text-bone group-hover:text-ignite transition-colors duration-500">
+                    <h3 className="font-serif text-2xl text-bone group-hover:text-ignite transition-colors duration-500 flex flex-col gap-1">
+                      <span className="text-[10px] uppercase tracking-[0.2em] text-mist/40 font-sans">Niche</span>
                       {flavor.name}
                     </h3>
                     <p className="font-serif text-lg text-mist/70 leading-relaxed italic">
