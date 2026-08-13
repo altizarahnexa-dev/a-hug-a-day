@@ -170,14 +170,14 @@ export default function Collection() {
 
         if (error) throw error;
 
-        const mapped: Ritual[] = data.map((p) => ({
+        const mapped: Ritual[] = data.map((p: any) => ({
           id: p.slug,
           name: p.name,
           tagline: p.tagline || "",
           image: p.product_images?.[0]?.image_url || imperialVelvetCandle,
-          calm: p.calm_level || 5, 
-          focus: p.focus_level || 4,
-          warmth: p.warmth_level || 4,
+          calm: 5, 
+          focus: 4,
+          warmth: 4,
         }));
 
         setDbRituals(mapped);
