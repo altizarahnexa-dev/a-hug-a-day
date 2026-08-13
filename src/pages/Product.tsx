@@ -647,7 +647,9 @@ export default function Product() {
           </div>
         </Container>
       </section>
-          {detail?.fragranceMood && (
+      {detail?.fragranceMood && (
+        <section className="bg-ink pb-12">
+          <Container>
             <div className="mt-8">
               <p className="font-sans text-[10px] uppercase tracking-sanctuary text-ignite">
                 Fragrance Mood
@@ -656,9 +658,9 @@ export default function Product() {
                 {detail.fragranceMood}
               </p>
             </div>
-          )}
-        </Container>
-      </section>
+          </Container>
+        </section>
+      )}
 
 
 
