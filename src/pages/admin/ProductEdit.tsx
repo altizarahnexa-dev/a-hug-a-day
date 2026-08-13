@@ -473,8 +473,72 @@ export default function AdminProductEdit() {
               ))}
             </Reorder.Group>
           </section>
+          <section className="rounded-2xl border border-bone/10 bg-cosmos/20 p-6 space-y-6">
+            <div className="flex items-center justify-between">
+              <h2 className="font-serif text-xl text-bone">Ritual Guide (Steps)</h2>
+              <button type="button" onClick={() => setRituals([...rituals, { title: "", description: "", icon_name: "Flame" }])} className="text-xs uppercase tracking-widest text-ignite">
+                + Add Step
+              </button>
+            </div>
+            <Reorder.Group axis="y" values={rituals} onReorder={setRituals} className="space-y-4">
+              {rituals.map((r, index) => (
+                <Reorder.Item key={index} value={r} className="flex gap-4 items-start rounded-xl border border-bone/5 bg-ink/20 p-4">
+                   <div className="cursor-grab text-mist/30 pt-2">
+                    <GripVertical className="h-5 w-5" />
+                  </div>
+                  <div className="flex-1 grid gap-4 md:grid-cols-2">
+                    <Input value={r.title} onChange={e => {
+                      const newR = [...rituals];
+                      newR[index].title = e.target.value;
+                      setRituals(newR);
+                    }} placeholder="Step Title" />
+                    <Input value={r.description} onChange={e => {
+                      const newR = [...rituals];
+                      newR[index].description = e.target.value;
+                      setRituals(newR);
+                    }} placeholder="Step Description" />
+                  </div>
+                  <button type="button" onClick={() => setRituals(rituals.filter((_, i) => i !== index))} className="p-2 text-mist/30 hover:text-morocco mt-1">
+                    <Trash2 className="h-4 w-4" />
+                  </button>
+                </Reorder.Item>
+              ))}
+            </Reorder.Group>
+          </section>
 
-        </div>
+          <section className="rounded-2xl border border-bone/10 bg-cosmos/20 p-6 space-y-6">
+            <div className="flex items-center justify-between">
+              <h2 className="font-serif text-xl text-bone">Specifications</h2>
+              <button type="button" onClick={() => setSpecs([...specs, { label: "", value: "" }])} className="text-xs uppercase tracking-widest text-ignite">
+                + Add Spec
+              </button>
+            </div>
+            <Reorder.Group axis="y" values={specs} onReorder={setSpecs} className="space-y-4">
+              {specs.map((s, index) => (
+                <Reorder.Item key={index} value={s} className="flex gap-4 items-start rounded-xl border border-bone/5 bg-ink/20 p-4">
+                   <div className="cursor-grab text-mist/30 pt-2">
+                    <GripVertical className="h-5 w-5" />
+                  </div>
+                  <div className="flex-1 grid gap-4 md:grid-cols-2">
+                    <Input value={s.label} onChange={e => {
+                      const newS = [...specs];
+                      newS[index].label = e.target.value;
+                      setSpecs(newS);
+                    }} placeholder="Label (e.g. Volume)" />
+                    <Input value={s.value} onChange={e => {
+                      const newS = [...specs];
+                      newS[index].value = e.target.value;
+                      setSpecs(newS);
+                    }} placeholder="Value (e.g. 250ml)" />
+                  </div>
+                  <button type="button" onClick={() => setSpecs(specs.filter((_, i) => i !== index))} className="p-2 text-mist/30 hover:text-morocco mt-1">
+                    <Trash2 className="h-4 w-4" />
+                  </button>
+                </Reorder.Item>
+              ))}
+            </Reorder.Group>
+          </section>
+
 
         <aside className="space-y-6">
           <div className="rounded-2xl border border-bone/10 bg-cosmos/20 p-6 space-y-6">
