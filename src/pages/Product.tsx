@@ -92,6 +92,15 @@ export default function Product() {
   const { slug } = useParams();
   const [product, setProduct] = useState<any>(null);
   const [loading, setLoading] = useState(true);
+  const [activeThumb, setActiveThumb] = useState(0);
+  const [qty, setQty] = useState(1);
+  const [reviewIdx, setReviewIdx] = useState(0);
+  const [addState, setAddState] = useState<"idle" | "adding" | "added">("idle");
+  const { add } = useCart();
+  const { notify } = useBagFeedback();
+  const nav = useNavigate();
+
+
 
   useEffect(() => {
     async function fetchProduct() {
@@ -112,11 +121,12 @@ export default function Product() {
             product_specs(*),
             product_perfect_for(*),
             product_reviews(*),
-            product_related(
+            product_related!product_related_product_id_fkey(
               related:related_id(
                 id, name, slug, tagline, product_images(*)
               )
             ),
+
             categories(name),
             collections(name)
           `)
@@ -206,13 +216,6 @@ export default function Product() {
   const priceLabel = `BDT ${productPrice.toLocaleString("en-US")}`;
   const regularPriceLabel = `BDT ${regularPrice.toLocaleString("en-US")}`;
 
-  const [activeThumb, setActiveThumb] = useState(0);
-  const [qty, setQty] = useState(1);
-  const [reviewIdx, setReviewIdx] = useState(0);
-  const { add } = useCart();
-  const { notify } = useBagFeedback();
-  const nav = useNavigate();
-  const [addState, setAddState] = useState<"idle" | "adding" | "added">("idle");
 
   const addToBag = (goToBag = false) => {
     if (addState !== "idle") return;
