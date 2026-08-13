@@ -1,0 +1,13 @@
+GRANT ALL ON public.products TO anon;
+GRANT ALL ON public.product_images TO anon;
+GRANT ALL ON public.product_features TO anon;
+GRANT ALL ON public.product_scent_journey TO anon;
+GRANT ALL ON public.product_rituals TO anon;
+GRANT ALL ON public.product_flavors TO anon;
+GRANT ALL ON public.product_highlights TO anon;
+GRANT ALL ON public.product_specs TO anon;
+GRANT ALL ON public.product_perfect_for TO anon;
+GRANT ALL ON public.product_reviews TO anon;
+GRANT ALL ON public.product_related TO anon;
+GRANT ALL ON public.categories TO anon;
+GRANT ALL ON public.collections TO anon;

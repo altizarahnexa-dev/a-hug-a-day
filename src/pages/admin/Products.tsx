@@ -13,8 +13,10 @@ import {
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
+import { resolveImageUrl } from "@/utils/imageUtils";
 
 export default function AdminProducts() {
+
   const [products, setProducts] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
@@ -107,10 +109,11 @@ export default function AdminProducts() {
               >
                 <div className="relative aspect-[4/5] overflow-hidden bg-ink">
                   <img
-                    src={product.product_images?.find((img: any) => img.image_type === 'primary')?.image_url || product.product_images?.[0]?.image_url || "/placeholder.svg"}
+                    src={resolveImageUrl(product.product_images?.find((img: any) => img.image_type === 'primary' || img.is_primary)?.image_url || product.product_images?.[0]?.image_url)}
                     alt={product.name}
                     className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
                   />
+
                   <div className="absolute inset-x-0 top-0 p-3 flex justify-between items-start pointer-events-none">
                     <div className="flex flex-col gap-1">
                       {product.status !== 'active' && (

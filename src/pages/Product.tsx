@@ -59,6 +59,8 @@ import {
 import { Container } from "@/components/ui/Container";
 import { supabase } from "@/integrations/supabase/client";
 import candleHero from "@/assets/hero-match.jpg";
+import { resolveImageUrl } from "@/utils/imageUtils";
+
 
 const iconMap: Record<string, any> = {
   Clock, Leaf, Feather, Hand, Sparkles, BookOpen, Cloud, HeartHandshake,
@@ -159,8 +161,9 @@ export default function Product() {
   const productDescription = detail.description;
   
   const gallery = detail.product_images?.length 
-    ? detail.product_images.sort((a: any, b: any) => a.sort_order - b.sort_order).map((img: any) => img.image_url) 
+    ? detail.product_images.sort((a: any, b: any) => a.sort_order - b.sort_order).map((img: any) => resolveImageUrl(img.image_url)) 
     : [candleHero]; // Fallback to hero if no images
+
     
   const featureList = detail.product_features?.length
     ? detail.product_features.sort((a: any, b: any) => a.sort_order - b.sort_order).map((f: any) => ({ 
@@ -195,9 +198,10 @@ export default function Product() {
         name: r.related.name,
         slug: r.related.slug,
         tagline: r.related.tagline,
-        image: r.related.product_images?.[0]?.image_url
+        image: resolveImageUrl(r.related.product_images?.find((img: any) => img.is_primary)?.image_url || r.related.product_images?.[0]?.image_url)
       }))
     : [];
+
 
   const priceLabel = `BDT ${productPrice.toLocaleString("en-US")}`;
   const regularPriceLabel = `BDT ${regularPrice.toLocaleString("en-US")}`;

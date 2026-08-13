@@ -1,0 +1,35 @@
+DROP POLICY IF EXISTS "Allow anon all on products" ON public.products;
+DROP POLICY IF EXISTS "Allow anon all on product_images" ON public.product_images;
+DROP POLICY IF EXISTS "Allow anon all on product_features" ON public.product_features;
+DROP POLICY IF EXISTS "Allow anon all on product_scent_journey" ON public.product_scent_journey;
+DROP POLICY IF EXISTS "Allow anon all on product_rituals" ON public.product_rituals;
+DROP POLICY IF EXISTS "Allow anon all on product_flavors" ON public.product_flavors;
+DROP POLICY IF EXISTS "Allow anon all on product_highlights" ON public.product_highlights;
+DROP POLICY IF EXISTS "Allow anon all on product_specs" ON public.product_specs;
+DROP POLICY IF EXISTS "Allow anon all on product_perfect_for" ON public.product_perfect_for;
+DROP POLICY IF EXISTS "Allow anon all on product_reviews" ON public.product_reviews;
+DROP POLICY IF EXISTS "Allow anon all on product_related" ON public.product_related;
+
+REVOKE ALL ON public.products FROM anon;
+REVOKE ALL ON public.product_images FROM anon;
+REVOKE ALL ON public.product_features FROM anon;
+REVOKE ALL ON public.product_scent_journey FROM anon;
+REVOKE ALL ON public.product_rituals FROM anon;
+REVOKE ALL ON public.product_flavors FROM anon;
+REVOKE ALL ON public.product_highlights FROM anon;
+REVOKE ALL ON public.product_specs FROM anon;
+REVOKE ALL ON public.product_perfect_for FROM anon;
+REVOKE ALL ON public.product_reviews FROM anon;
+REVOKE ALL ON public.product_related FROM anon;
+
+GRANT SELECT ON public.products TO anon;
+GRANT SELECT ON public.product_images TO anon;
+GRANT SELECT ON public.product_features TO anon;
+GRANT SELECT ON public.product_scent_journey TO anon;
+GRANT SELECT ON public.product_rituals TO anon;
+GRANT SELECT ON public.product_flavors TO anon;
+GRANT SELECT ON public.product_highlights TO anon;
+GRANT SELECT ON public.product_specs TO anon;
+GRANT SELECT ON public.product_perfect_for TO anon;
+GRANT SELECT ON public.product_reviews TO anon;
+GRANT SELECT ON public.product_related TO anon;
