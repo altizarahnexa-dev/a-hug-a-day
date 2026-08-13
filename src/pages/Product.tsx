@@ -551,49 +551,48 @@ export default function Product() {
 
               {/* Ritual Guide & Premium Details */}
               <div className="mt-12 grid gap-12 lg:grid-cols-2">
-                <div className="rounded-3xl border border-bone/10 bg-cosmos/40 p-8 backdrop-blur-md">
-                  <p className="font-sans text-[10px] uppercase tracking-sanctuary text-ignite">
-                    Ritual Guide
-                  </p>
-                  <div className="mt-8 grid grid-cols-3 gap-3 md:grid-cols-6 lg:grid-cols-3 xl:grid-cols-6">
-                    {[
-                      { icon: Sunrise, label: "Morning" },
-                      { icon: Moon, label: "Evening" },
-                      { icon: BookOpen, label: "Reading" },
-                      { icon: Pause, label: "Bath" },
-                      { icon: Waves, label: "Rain" },
-                      { icon: Heart, label: "Meditation" }
-                    ].map((ritual) => (
-                      <div key={ritual.label} className="flex flex-col items-center justify-center p-3 rounded-xl border border-bone/5 bg-ink/40 group hover:border-ignite/30 transition-colors">
-                        <ritual.icon className="h-5 w-5 text-mist/40 group-hover:text-ignite transition-colors" strokeWidth={1.5} />
-                        <span className="mt-2 font-sans text-[8px] uppercase tracking-widest text-mist/60">{ritual.label}</span>
-                      </div>
-                    ))}
-                  </div>
-                  <p className="mt-6 font-sans text-[11px] text-mist/40 italic">
-                    Choose a ritual to see how Enkindle moves with your moment.
-                  </p>
-                </div>
-
-                <div className="rounded-3xl border border-bone/10 bg-cosmos/40 p-8 backdrop-blur-md">
-                  <p className="font-sans text-[10px] uppercase tracking-sanctuary text-ignite">
-                    Premium Details
-                  </p>
-                  <div className="mt-10 relative">
-                    <div className="absolute top-6 left-0 right-0 h-px bg-bone/10" />
-                    <div className="relative flex justify-between gap-4">
-                      {featureList.map(({ icon: Icon, top, label }: { icon: any, top: string, label: string }) => (
-                        <div key={label} className="flex flex-col items-center text-center">
-                          <span className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full border border-ignite/30 bg-ink shadow-[0_0_12px_rgba(229,56,52,0.2)]">
-                            <Icon className="h-4 w-4 text-ignite" strokeWidth={1.5} />
-                          </span>
-                          <span className="mt-4 font-sans text-[9px] uppercase tracking-widest text-bone leading-tight">{top}</span>
-                          <span className="mt-1 font-sans text-[8px] uppercase tracking-widest text-mist/40 leading-tight">{label}</span>
-                        </div>
-                      ))}
+                {detail.show_ritual_guide && detail.product_rituals?.length > 0 && (
+                  <div className="rounded-3xl border border-bone/10 bg-cosmos/40 p-8 backdrop-blur-md">
+                    <p className="font-sans text-[10px] uppercase tracking-sanctuary text-ignite">
+                      {detail.ritual_title || 'Ritual Guide'}
+                    </p>
+                    <div className="mt-8 grid grid-cols-2 gap-4">
+                      {detail.product_rituals.sort((a: any, b: any) => a.sort_order - b.sort_order).map((r: any) => {
+                        const Icon = iconMap[r.icon_name || ''] || Sunrise;
+                        return (
+                          <div key={r.id} className="flex flex-col items-center justify-center p-4 rounded-xl border border-bone/5 bg-ink/40 group hover:border-ignite/30 transition-colors text-center">
+                            <Icon className="h-6 w-6 text-mist/40 group-hover:text-ignite transition-colors" strokeWidth={1.5} />
+                            <span className="mt-3 font-sans text-[10px] uppercase tracking-widest text-bone">{r.title}</span>
+                            <span className="mt-1 font-sans text-[9px] text-mist/40">{r.description}</span>
+                          </div>
+                        );
+                      })}
                     </div>
                   </div>
-                </div>
+                )}
+
+                {detail.show_premium_details && featureList.length > 0 && (
+                  <div className="rounded-3xl border border-bone/10 bg-cosmos/40 p-8 backdrop-blur-md">
+                    <p className="font-sans text-[10px] uppercase tracking-sanctuary text-ignite">
+                      Premium Details
+                    </p>
+                    <div className="mt-10 relative">
+                      <div className="absolute top-6 left-0 right-0 h-px bg-bone/10" />
+                      <div className="relative flex justify-between gap-4">
+                        {featureList.map(({ icon: Icon, top, label }: any) => (
+                          <div key={label} className="flex flex-col items-center text-center">
+                            <span className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full border border-ignite/30 bg-ink shadow-[0_0_12px_rgba(229,56,52,0.2)]">
+                              <Icon className="h-4 w-4 text-ignite" strokeWidth={1.5} />
+                            </span>
+                            <span className="mt-4 font-sans text-[9px] uppercase tracking-widest text-bone leading-tight">{top}</span>
+                            <span className="mt-1 font-sans text-[8px] uppercase tracking-widest text-mist/40 leading-tight">{label}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
               </div>
 
 
