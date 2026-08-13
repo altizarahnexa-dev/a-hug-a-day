@@ -634,9 +634,23 @@ export default function AdminProductEdit() {
                 </select>
               </Field>
             </div>
+            
+            <div className="h-px bg-bone/10 my-6" />
+            
+            <Field label="WhatsApp Message Template">
+              <Textarea 
+                value={product.whatsapp_message || ""} 
+                onChange={e => setProduct({...product, whatsapp_message: e.target.value})} 
+                placeholder="Hello Enkindle, I'd like to order {{qty}}x {{product}}."
+                className="min-h-[80px] text-xs"
+              />
+              <p className="text-[10px] text-mist/40 mt-1">Use {"{{qty}}"} and {"{{product}}"} as placeholders.</p>
+            </Field>
           </div>
 
+
           <div className="rounded-2xl border border-bone/10 bg-cosmos/20 p-6">
+
             <button
               disabled={saving}
               className="flex w-full items-center justify-center gap-3 rounded-full bg-morocco py-4 font-sans text-[12px] uppercase tracking-wider text-bone transition-all hover:bg-ignite hover:shadow-[0_0_24px_rgba(229,56,52,0.4)] disabled:opacity-50"
