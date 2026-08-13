@@ -369,9 +369,9 @@ export default function Product() {
                   className="flex items-center gap-2 font-sans text-[11px] uppercase tracking-wider text-mist/60"
                 >
                   <Link to="/" className="hover:text-bone transition-colors">Home</Link>
-                  <Crumb className="h-3 w-3 text-mist/40" />
+                  <ChevronRight className="h-3 w-3 text-mist/40" />
                   <Link to="/collection" className="hover:text-bone transition-colors">Collection</Link>
-                  <Crumb className="h-3 w-3 text-mist/40" />
+                  <ChevronRight className="h-3 w-3 text-mist/40" />
                   <span className="text-bone">{productName}</span>
                 </nav>
                 <button
