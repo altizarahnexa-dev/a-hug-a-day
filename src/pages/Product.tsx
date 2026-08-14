@@ -719,60 +719,96 @@ export default function Product() {
         </section>
       )}
 
-      {/* SPECIFICATIONS & PERFECT FOR */}
-      <section className="bg-ink pt-4 pb-4 md:pt-10">
-        <Container>
-          <div className="grid gap-5 md:grid-cols-2">
-            {detail.show_specs && detail.product_specs?.length > 0 && (
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-80px" }}
-                transition={{ duration: 0.7 }}
-                className="rounded-2xl border border-bone/10 bg-gradient-to-b from-cosmos/30 to-ink/60 p-7"
-              >
-                <p className="font-sans text-[10px] uppercase tracking-sanctuary text-ignite">
-                  Product Specifications
-                </p>
-                <dl className="mt-6 divide-y divide-bone/10">
-                  {detail.product_specs.sort((a: any, b: any) => a.sort_order - b.sort_order).map((s: any) => (
-                    <div key={s.id} className="flex flex-wrap items-baseline justify-between gap-3 py-3.5">
-                      <dt className="font-sans text-[11px] uppercase tracking-wider text-mist/60">
-                        {s.label}
-                      </dt>
-                      <dd className="min-w-0 font-serif text-[17px] text-bone md:text-right">{s.value}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </motion.div>
-            )}
+      {/* WHY YOU'LL LOVE IT + PRODUCT SPECIFICATIONS */}
+      {((detail.show_why_love_it && highlights.length > 0) ||
+        (detail.show_specs && detail.product_specs?.length > 0)) && (
+        <section className="bg-ink pt-12 md:pt-14">
+          <Container>
+            <div className="grid items-stretch gap-5 md:grid-cols-2">
+              {detail.show_why_love_it && highlights.length > 0 && (
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-80px" }}
+                  transition={{ duration: 0.7 }}
+                  className="rounded-2xl border border-bone/10 bg-gradient-to-b from-cosmos/30 to-ink/60 p-7"
+                >
+                  <p className="font-sans text-[10px] uppercase tracking-sanctuary text-ignite">
+                    Why You'll Love It
+                  </p>
+                  <ul className="mt-6 space-y-3.5">
+                    {highlights.map((h: any) => (
+                      <li key={h.id} className="flex items-start gap-3">
+                        <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ignite" strokeWidth={2.2} />
+                        <span className="font-sans text-[14px] leading-[1.6] text-mist/85">{h.content}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </motion.div>
+              )}
 
-            {detail.show_perfect_for && detail.product_perfect_for?.length > 0 && (
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-80px" }}
-                transition={{ duration: 0.7, delay: 0.15 }}
-                className="rounded-2xl border border-bone/10 bg-gradient-to-b from-cosmos/30 to-ink/60 p-7"
-              >
-                <p className="font-sans text-[10px] uppercase tracking-sanctuary text-ignite">
-                  Perfect For
-                </p>
-                <div className="mt-6 flex flex-wrap gap-2.5">
-                  {detail.product_perfect_for.sort((a: any, b: any) => a.sort_order - b.sort_order).map((p: any) => (
+              {detail.show_specs && detail.product_specs?.length > 0 && (
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-80px" }}
+                  transition={{ duration: 0.7, delay: 0.12 }}
+                  className="rounded-2xl border border-bone/10 bg-gradient-to-b from-cosmos/30 to-ink/60 p-7"
+                >
+                  <p className="font-sans text-[10px] uppercase tracking-sanctuary text-ignite">
+                    Product Specifications
+                  </p>
+                  <dl className="mt-6 divide-y divide-bone/10">
+                    {detail.product_specs
+                      .slice()
+                      .sort((a: any, b: any) => a.sort_order - b.sort_order)
+                      .map((s: any) => (
+                        <div key={s.id} className="flex flex-wrap items-baseline justify-between gap-3 py-3">
+                          <dt className="font-sans text-[10px] uppercase tracking-wider text-mist/60">
+                            {s.label}
+                          </dt>
+                          <dd className="min-w-0 font-serif text-[15px] text-bone md:text-right">{s.value}</dd>
+                        </div>
+                      ))}
+                  </dl>
+                </motion.div>
+              )}
+            </div>
+          </Container>
+        </section>
+      )}
+
+      {/* PERFECT FOR */}
+      {detail.show_perfect_for && detail.product_perfect_for?.length > 0 && (
+        <section className="bg-ink pt-5">
+          <Container>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 0.7 }}
+              className="rounded-2xl border border-bone/10 bg-gradient-to-b from-cosmos/30 to-ink/60 p-7"
+            >
+              <p className="font-sans text-[10px] uppercase tracking-sanctuary text-ignite">
+                Perfect For
+              </p>
+              <div className="mt-6 flex flex-wrap gap-2.5">
+                {detail.product_perfect_for
+                  .slice()
+                  .sort((a: any, b: any) => a.sort_order - b.sort_order)
+                  .map((p: any) => (
                     <span
                       key={p.id}
-                      className="rounded-full border border-bone/15 bg-ink/40 px-4 py-2 font-sans text-[12px] uppercase tracking-wider text-bone/90 backdrop-blur-md"
+                      className="rounded-full border border-bone/15 bg-ink/40 px-4 py-2 font-sans text-[11px] uppercase tracking-wider text-bone/90 backdrop-blur-md"
                     >
                       {p.item}
                     </span>
                   ))}
-                </div>
-              </motion.div>
-            )}
-          </div>
-        </Container>
-      </section>
+              </div>
+            </motion.div>
+          </Container>
+        </section>
+      )}
 
       {/* REVIEWS */}
       {detail.show_reviews && reviews.length > 0 && (
