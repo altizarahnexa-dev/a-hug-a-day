@@ -192,7 +192,9 @@ export default function Product() {
     : [];
 
   const flavorList = detail.product_flavors?.length
-    ? detail.product_flavors.sort((a: any, b: any) => a.sort_order - b.sort_order)
+    ? detail.product_flavors
+        .filter((f: any) => (f.name || "").trim() || (f.notes || "").trim())
+        .sort((a: any, b: any) => a.sort_order - b.sort_order)
     : [];
 
   const highlights = detail.product_highlights?.length
