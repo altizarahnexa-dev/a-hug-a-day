@@ -731,7 +731,7 @@ export default function Product() {
         (detail.show_specs && detail.product_specs?.length > 0)) && (
         <section className="bg-ink pt-12 md:pt-14">
           <Container>
-            <div className="grid items-stretch gap-5 md:grid-cols-2">
+            <div className="grid items-start gap-5 md:grid-cols-2">
               {detail.show_why_love_it && highlights.length > 0 && (
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
