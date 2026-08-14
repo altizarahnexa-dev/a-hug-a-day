@@ -593,67 +593,65 @@ export default function Product() {
         </Container>
       </section>
 
-      {/* PRODUCT DESCRIPTION — full width */}
-      <section className="bg-ink pt-12 md:pt-16">
-        <Container>
-          <div className="grid gap-12 lg:grid-cols-[1fr_400px]">
-            <div className="space-y-8">
-              <p className="font-sans text-mist leading-[1.75] text-[17px] md:text-[18px] md:leading-[1.8]">
-                {productDescription}
-              </p>
-              {detail.show_why_love_it && highlights.length > 0 && (
-                <div className="rounded-3xl border border-bone/10 bg-cosmos/30 p-8">
-                  <p className="font-sans text-[10px] uppercase tracking-sanctuary text-ignite mb-4">
-                    Why You'll Love It
-                  </p>
-                  <ul className="space-y-4">
-                    {highlights.map((h: any) => (
-                      <li key={h.id} className="flex items-start gap-3">
-                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-ignite" strokeWidth={2} />
-                        <span className="font-sans text-[15px] text-mist/85 leading-[1.6]">{h.content}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-            </div>
-            
-            <div className="space-y-8">
-              {detail.care_instructions && (
-                <div className="rounded-2xl border border-bone/5 bg-ink/40 p-6">
-                  <p className="font-sans text-[10px] uppercase tracking-sanctuary text-mist/40 mb-4">
-                    Care Instructions
-                  </p>
-                  <p className="font-sans text-[13px] text-mist/60 leading-relaxed italic">
-                    {detail.care_instructions}
-                  </p>
-                </div>
-              )}
-              {detail.ritual_instructions && (
-                <div className="rounded-2xl border border-bone/5 bg-ink/40 p-6">
-                  <p className="font-sans text-[10px] uppercase tracking-sanctuary text-mist/40 mb-4">
-                    Ritual Guide
-                  </p>
-                  <p className="font-sans text-[13px] text-mist/60 leading-relaxed">
-                    {detail.ritual_instructions}
-                  </p>
-                </div>
-              )}
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      {detail.show_editorial_story && detail.editorial_story && (
-        <section className="bg-ink py-16">
+      {/* PRODUCT DESCRIPTION — full width, paragraph structure preserved */}
+      {detail.show_description !== false && (productDescription || productFragrance) && (
+        <section className="bg-ink pt-12 md:pt-16">
           <Container>
-            <div className="max-w-3xl mx-auto text-center">
-              <p className="font-serif italic text-mist/80 text-xl leading-relaxed">
-                {detail.editorial_story}
-              </p>
-            </div>
+            {productDescription && (
+              <div className="max-w-4xl space-y-5">
+                {String(productDescription)
+                  .split(/\n\s*\n|\n/)
+                  .map((para: string) => para.trim())
+                  .filter(Boolean)
+                  .map((para: string, i: number) => (
+                    <p
+                      key={i}
+                      className="font-sans text-[15px] leading-[1.75] text-mist/85 md:text-[15.5px]"
+                    >
+                      {para}
+                    </p>
+                  ))}
+              </div>
+            )}
+
+            {productFragrance && (
+              <div className="mt-10 max-w-4xl">
+                <p className="font-sans text-[10px] uppercase tracking-sanctuary text-ignite">
+                  Fragrance Mood
+                </p>
+                <p className="mt-3 font-sans text-[15px] leading-[1.75] text-mist/85">
+                  {productFragrance}
+                </p>
+              </div>
+            )}
+
+            {(detail.care_instructions || detail.ritual_instructions) && (
+              <div className="mt-10 grid max-w-4xl gap-5 md:grid-cols-2">
+                {detail.care_instructions && (
+                  <div className="rounded-2xl border border-bone/5 bg-ink/40 p-6">
+                    <p className="mb-3 font-sans text-[10px] uppercase tracking-sanctuary text-mist/40">
+                      Care Instructions
+                    </p>
+                    <p className="font-sans text-[13px] italic leading-relaxed text-mist/60">
+                      {detail.care_instructions}
+                    </p>
+                  </div>
+                )}
+                {detail.ritual_instructions && (
+                  <div className="rounded-2xl border border-bone/5 bg-ink/40 p-6">
+                    <p className="mb-3 font-sans text-[10px] uppercase tracking-sanctuary text-mist/40">
+                      Ritual Guide
+                    </p>
+                    <p className="font-sans text-[13px] leading-relaxed text-mist/60">
+                      {detail.ritual_instructions}
+                    </p>
+                  </div>
+                )}
+              </div>
+            )}
           </Container>
         </section>
+      )}
       )}
 
       {detail.show_flavor_list && flavorList.length > 0 && (
