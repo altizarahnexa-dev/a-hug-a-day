@@ -652,6 +652,17 @@ export default function Product() {
           </Container>
         </section>
       )}
+
+      {detail.show_editorial_story && detail.editorial_story && (
+        <section className="bg-ink py-14">
+          <Container>
+            <div className="mx-auto max-w-3xl text-center">
+              <p className="font-serif text-xl italic leading-relaxed text-mist/80">
+                {detail.editorial_story}
+              </p>
+            </div>
+          </Container>
+        </section>
       )}
 
       {detail.show_flavor_list && flavorList.length > 0 && (
