@@ -439,7 +439,7 @@ export default function Product() {
               </div>
 
               {/* Features — mobile: horizontal snap strip. Desktop uses top bar. */}
-              <div className="mt-10 w-full min-w-0 max-w-full md:hidden">
+              <div className={`mt-10 w-full min-w-0 max-w-full md:hidden ${featureList.length ? "" : "hidden"}`}>
                 <div className="grid w-full min-w-0 max-w-full grid-cols-2 gap-3">
                   {featureList.map(({ icon: Icon, top, label }: { icon: any, top: string, label: string }) => (
                     <div
