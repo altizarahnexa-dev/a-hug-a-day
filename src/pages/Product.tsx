@@ -192,7 +192,9 @@ export default function Product() {
     : [];
 
   const flavorList = detail.product_flavors?.length
-    ? detail.product_flavors.sort((a: any, b: any) => a.sort_order - b.sort_order)
+    ? detail.product_flavors
+        .filter((f: any) => (f.name || "").trim() || (f.notes || "").trim())
+        .sort((a: any, b: any) => a.sort_order - b.sort_order)
     : [];
 
   const highlights = detail.product_highlights?.length
@@ -366,26 +368,31 @@ export default function Product() {
               </div>
 
 
-              {/* Premium details bar */}
-              <div className="mt-6 hidden md:block">
-                <div className="rounded-2xl border border-bone/10 bg-cosmos/30 p-6">
-                  <div className="grid grid-cols-4 gap-4">
-                    {featureList.map(({ icon: Icon, top, label }: { icon: any, top: string, label: string }) => (
-                      <div key={label} className="flex flex-col items-center text-center">
-                        <span className="flex h-12 w-12 items-center justify-center rounded-full border border-ignite/40 bg-ink/60">
-                          <Icon className="h-5 w-5 text-ignite" strokeWidth={1.4} />
-                        </span>
-                        <span className="mt-3 font-sans text-[11px] uppercase tracking-widest text-bone leading-tight">
-                          {top}
-                        </span>
-                        <span className="font-sans text-[10px] uppercase tracking-widest text-mist/60 leading-tight">
-                          {label}
-                        </span>
-                      </div>
-                    ))}
+              {/* Premium details strip */}
+              {detail.show_premium_details !== false && featureList.length > 0 && (
+                <div className="mt-6 hidden md:block">
+                  <div className="rounded-2xl border border-bone/10 bg-cosmos/30 px-6 py-5">
+                    <p className="font-sans text-[10px] uppercase tracking-sanctuary text-mist/60">
+                      Premium Details
+                    </p>
+                    <div className="mt-5 flex items-start justify-between gap-3">
+                      {featureList.map(({ icon: Icon, top, label }: { icon: any, top: string, label: string }) => (
+                        <div key={label} className="flex min-w-0 flex-col items-center text-center">
+                          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-ignite/40 bg-ink/60">
+                            <Icon className="h-[18px] w-[18px] text-ignite" strokeWidth={1.4} />
+                          </span>
+                          <span className="mt-2.5 font-sans text-[10px] uppercase tracking-widest text-bone leading-tight">
+                            {top}
+                          </span>
+                          <span className="font-sans text-[9px] uppercase tracking-widest text-mist/60 leading-tight">
+                            {label}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 </div>
-              </div>
+              )}
             </div>
 
             {/* RIGHT — Info */}
@@ -432,7 +439,7 @@ export default function Product() {
               </div>
 
               {/* Features — mobile: horizontal snap strip. Desktop uses top bar. */}
-              <div className="mt-10 w-full min-w-0 max-w-full md:hidden">
+              <div className={`mt-10 w-full min-w-0 max-w-full md:hidden ${featureList.length ? "" : "hidden"}`}>
                 <div className="grid w-full min-w-0 max-w-full grid-cols-2 gap-3">
                   {featureList.map(({ icon: Icon, top, label }: { icon: any, top: string, label: string }) => (
                     <div
@@ -530,158 +537,134 @@ export default function Product() {
 
 
 
-              {/* Scent Journey & Why Enkindle Exists */}
-              <div className="mt-12 grid gap-12 lg:grid-cols-2">
-                {detail.show_scent_journey && journey.length > 0 && (
-                  <div className="rounded-3xl border border-bone/10 bg-cosmos/40 p-8 backdrop-blur-md">
-                    <p className="font-sans text-[10px] uppercase tracking-sanctuary text-ignite">
-                      Scent Journey
-                    </p>
-
-                    <ul className="relative mt-8 space-y-8">
-                      <span className="absolute left-[22px] top-3 bottom-3 w-px bg-gradient-to-b from-ignite/60 via-ignite/25 to-transparent" />
+              {/* Scent Journey — horizontal timeline (database-driven) */}
+              {detail.show_scent_journey && journey.length > 0 && (
+                <div className="mt-10 md:mt-12">
+                  <p className="font-sans text-[10px] uppercase tracking-sanctuary text-ignite">
+                    Scent Journey
+                  </p>
+                  <div className="relative mt-7">
+                    <div className="pointer-events-none absolute left-[10%] right-[10%] top-6 hidden h-px bg-ignite/20 sm:block" />
+                    <ol className="relative grid grid-cols-2 gap-y-8 sm:grid-cols-5 sm:gap-x-2">
                       {journey.map(({ icon: Icon, label, notes }: any, i: number) => (
                         <motion.li
-                          key={label}
-                          initial={{ opacity: 0, x: -8 }}
-                          whileInView={{ opacity: 1, x: 0 }}
-                          viewport={{ once: true }}
+                          key={label + i}
+                          initial={{ opacity: 0, y: 10 }}
+                          whileInView={{ opacity: 1, y: 0 }}
+                          viewport={{ once: true, margin: "-60px" }}
                           transition={{ duration: 0.6, delay: i * 0.08 }}
-                          className="relative flex items-start gap-5"
+                          className="flex min-w-0 flex-col items-center text-center"
                         >
-                          <span className="relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-ignite/50 bg-ink shadow-[0_0_18px_rgba(229,56,52,0.35)]">
-                            <Icon className="h-5 w-5 text-ignite" strokeWidth={1.6} />
+                          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-ignite/40 bg-ink shadow-[0_0_16px_rgba(229,56,52,0.28)]">
+                            <Icon className="h-4 w-4 text-ignite" strokeWidth={1.6} />
                           </span>
-                          <div className="pt-1">
-                            <p className="font-serif text-[18px] text-bone leading-none">{label}</p>
-                            <p className="mt-1.5 font-sans text-[13px] text-mist/75 leading-relaxed">{notes}</p>
-                          </div>
+                          <span className="mt-3.5 font-serif text-[15px] leading-none text-bone">{label}</span>
+                          <span className="mt-1.5 max-w-[130px] font-sans text-[11px] leading-snug text-mist/65">
+                            {notes}
+                          </span>
                         </motion.li>
                       ))}
-                    </ul>
-                  </div>
-                )}
-
-                <div className="rounded-3xl border border-bone/10 bg-cosmos/40 p-8 backdrop-blur-md flex flex-col justify-center">
-                  <div className="flex-1">
-                    <h3 className="font-serif text-3xl text-bone leading-tight uppercase tracking-tight">
-                      Why Enkindle <br /> Exists.
-                    </h3>
-                    <p className="mt-6 font-sans text-[15px] text-mist/80 leading-relaxed max-w-lg">
-                      In a world that moves too fast, we create space for you to slow down. Enkindle is our love letter to quiet evenings, soft rituals, and the return to your truest self.
-                    </p>
-                    <p className="mt-8 font-serif italic text-ignite text-sm">
-                      — Founder's Note
-                    </p>
+                    </ol>
                   </div>
                 </div>
-              </div>
+              )}
 
-              {/* Ritual Guide & Premium Details */}
-              <div className="mt-12 grid gap-12 lg:grid-cols-2">
-                {detail.show_ritual_guide && detail.product_rituals?.length > 0 && (
-                  <div className="rounded-3xl border border-bone/10 bg-cosmos/40 p-8 backdrop-blur-md">
-                    <p className="font-sans text-[10px] uppercase tracking-sanctuary text-ignite">
-                      {detail.ritual_title || 'Ritual Guide'}
-                    </p>
-                    <div className="mt-8 grid grid-cols-2 gap-4">
-                      {detail.product_rituals.sort((a: any, b: any) => a.sort_order - b.sort_order).map((r: any) => {
-                        const Icon = iconMap[r.icon_name || ''] || Sunrise;
+              {/* Ritual Guide (database-driven) */}
+              {detail.show_ritual_guide && detail.product_rituals?.length > 0 && (
+                <div className="mt-10 rounded-2xl border border-bone/10 bg-cosmos/30 p-6">
+                  <p className="font-sans text-[10px] uppercase tracking-sanctuary text-ignite">
+                    {detail.ritual_title || "Ritual Guide"}
+                  </p>
+                  <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
+                    {detail.product_rituals
+                      .slice()
+                      .sort((a: any, b: any) => a.sort_order - b.sort_order)
+                      .map((r: any) => {
+                        const Icon = iconMap[r.icon_name || ""] || Sunrise;
                         return (
-                          <div key={r.id} className="flex flex-col items-center justify-center p-4 rounded-xl border border-bone/5 bg-ink/40 group hover:border-ignite/30 transition-colors text-center">
-                            <Icon className="h-6 w-6 text-mist/40 group-hover:text-ignite transition-colors" strokeWidth={1.5} />
+                          <div
+                            key={r.id}
+                            className="group flex flex-col items-center justify-center rounded-xl border border-bone/5 bg-ink/40 p-4 text-center transition-colors hover:border-ignite/30"
+                          >
+                            <Icon className="h-5 w-5 text-mist/40 transition-colors group-hover:text-ignite" strokeWidth={1.5} />
                             <span className="mt-3 font-sans text-[10px] uppercase tracking-widest text-bone">{r.title}</span>
                             <span className="mt-1 font-sans text-[9px] text-mist/40">{r.description}</span>
                           </div>
                         );
                       })}
-                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* PRODUCT DESCRIPTION — full width, paragraph structure preserved */}
+      {detail.show_description !== false && (productDescription || productFragrance) && (
+        <section className="bg-ink pt-12 md:pt-16">
+          <Container>
+            {productDescription && (
+              <div className="max-w-4xl space-y-5">
+                {String(productDescription)
+                  .split(/\n\s*\n|\n/)
+                  .map((para: string) => para.trim())
+                  .filter(Boolean)
+                  .map((para: string, i: number) => (
+                    <p
+                      key={i}
+                      className="font-sans text-[15px] leading-[1.75] text-mist/85 md:text-[15.5px]"
+                    >
+                      {para}
+                    </p>
+                  ))}
+              </div>
+            )}
+
+            {productFragrance && (
+              <div className="mt-10 max-w-4xl">
+                <p className="font-sans text-[10px] uppercase tracking-sanctuary text-ignite">
+                  Fragrance Mood
+                </p>
+                <p className="mt-3 font-sans text-[15px] leading-[1.75] text-mist/85">
+                  {productFragrance}
+                </p>
+              </div>
+            )}
+
+            {(detail.care_instructions || detail.ritual_instructions) && (
+              <div className="mt-10 grid max-w-4xl gap-5 md:grid-cols-2">
+                {detail.care_instructions && (
+                  <div className="rounded-2xl border border-bone/5 bg-ink/40 p-6">
+                    <p className="mb-3 font-sans text-[10px] uppercase tracking-sanctuary text-mist/40">
+                      Care Instructions
+                    </p>
+                    <p className="font-sans text-[13px] italic leading-relaxed text-mist/60">
+                      {detail.care_instructions}
+                    </p>
                   </div>
                 )}
-
-                {detail.show_premium_details && featureList.length > 0 && (
-                  <div className="rounded-3xl border border-bone/10 bg-cosmos/40 p-8 backdrop-blur-md">
-                    <p className="font-sans text-[10px] uppercase tracking-sanctuary text-ignite">
-                      Premium Details
+                {detail.ritual_instructions && (
+                  <div className="rounded-2xl border border-bone/5 bg-ink/40 p-6">
+                    <p className="mb-3 font-sans text-[10px] uppercase tracking-sanctuary text-mist/40">
+                      Ritual Guide
                     </p>
-                    <div className="mt-10 relative">
-                      <div className="absolute top-6 left-0 right-0 h-px bg-bone/10" />
-                      <div className="relative flex justify-between gap-4">
-                        {featureList.map(({ icon: Icon, top, label }: any) => (
-                          <div key={label} className="flex flex-col items-center text-center">
-                            <span className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full border border-ignite/30 bg-ink shadow-[0_0_12px_rgba(229,56,52,0.2)]">
-                              <Icon className="h-4 w-4 text-ignite" strokeWidth={1.5} />
-                            </span>
-                            <span className="mt-4 font-sans text-[9px] uppercase tracking-widest text-bone leading-tight">{top}</span>
-                            <span className="mt-1 font-sans text-[8px] uppercase tracking-widest text-mist/40 leading-tight">{label}</span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
+                    <p className="font-sans text-[13px] leading-relaxed text-mist/60">
+                      {detail.ritual_instructions}
+                    </p>
                   </div>
                 )}
               </div>
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      {/* PRODUCT DESCRIPTION — full width */}
-      <section className="bg-ink pt-12 md:pt-16">
-        <Container>
-          <div className="grid gap-12 lg:grid-cols-[1fr_400px]">
-            <div className="space-y-8">
-              <p className="font-sans text-mist leading-[1.75] text-[17px] md:text-[18px] md:leading-[1.8]">
-                {productDescription}
-              </p>
-              {detail.show_why_love_it && highlights.length > 0 && (
-                <div className="rounded-3xl border border-bone/10 bg-cosmos/30 p-8">
-                  <p className="font-sans text-[10px] uppercase tracking-sanctuary text-ignite mb-4">
-                    Why You'll Love It
-                  </p>
-                  <ul className="space-y-4">
-                    {highlights.map((h: any) => (
-                      <li key={h.id} className="flex items-start gap-3">
-                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-ignite" strokeWidth={2} />
-                        <span className="font-sans text-[15px] text-mist/85 leading-[1.6]">{h.content}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-            </div>
-            
-            <div className="space-y-8">
-              {detail.care_instructions && (
-                <div className="rounded-2xl border border-bone/5 bg-ink/40 p-6">
-                  <p className="font-sans text-[10px] uppercase tracking-sanctuary text-mist/40 mb-4">
-                    Care Instructions
-                  </p>
-                  <p className="font-sans text-[13px] text-mist/60 leading-relaxed italic">
-                    {detail.care_instructions}
-                  </p>
-                </div>
-              )}
-              {detail.ritual_instructions && (
-                <div className="rounded-2xl border border-bone/5 bg-ink/40 p-6">
-                  <p className="font-sans text-[10px] uppercase tracking-sanctuary text-mist/40 mb-4">
-                    Ritual Guide
-                  </p>
-                  <p className="font-sans text-[13px] text-mist/60 leading-relaxed">
-                    {detail.ritual_instructions}
-                  </p>
-                </div>
-              )}
-            </div>
-          </div>
-        </Container>
-      </section>
+            )}
+          </Container>
+        </section>
+      )}
 
       {detail.show_editorial_story && detail.editorial_story && (
-        <section className="bg-ink py-16">
+        <section className="bg-ink py-14">
           <Container>
-            <div className="max-w-3xl mx-auto text-center">
-              <p className="font-serif italic text-mist/80 text-xl leading-relaxed">
+            <div className="mx-auto max-w-3xl text-center">
+              <p className="font-serif text-xl italic leading-relaxed text-mist/80">
                 {detail.editorial_story}
               </p>
             </div>
@@ -743,60 +726,96 @@ export default function Product() {
         </section>
       )}
 
-      {/* SPECIFICATIONS & PERFECT FOR */}
-      <section className="bg-ink pt-4 pb-4 md:pt-10">
-        <Container>
-          <div className="grid gap-5 md:grid-cols-2">
-            {detail.show_specs && detail.product_specs?.length > 0 && (
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-80px" }}
-                transition={{ duration: 0.7 }}
-                className="rounded-2xl border border-bone/10 bg-gradient-to-b from-cosmos/30 to-ink/60 p-7"
-              >
-                <p className="font-sans text-[10px] uppercase tracking-sanctuary text-ignite">
-                  Product Specifications
-                </p>
-                <dl className="mt-6 divide-y divide-bone/10">
-                  {detail.product_specs.sort((a: any, b: any) => a.sort_order - b.sort_order).map((s: any) => (
-                    <div key={s.id} className="flex flex-wrap items-baseline justify-between gap-3 py-3.5">
-                      <dt className="font-sans text-[11px] uppercase tracking-wider text-mist/60">
-                        {s.label}
-                      </dt>
-                      <dd className="min-w-0 font-serif text-[17px] text-bone md:text-right">{s.value}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </motion.div>
-            )}
+      {/* WHY YOU'LL LOVE IT + PRODUCT SPECIFICATIONS */}
+      {((detail.show_why_love_it && highlights.length > 0) ||
+        (detail.show_specs && detail.product_specs?.length > 0)) && (
+        <section className="bg-ink pt-12 md:pt-14">
+          <Container>
+            <div className="grid items-start gap-5 md:grid-cols-2">
+              {detail.show_why_love_it && highlights.length > 0 && (
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-80px" }}
+                  transition={{ duration: 0.7 }}
+                  className="rounded-2xl border border-bone/10 bg-gradient-to-b from-cosmos/30 to-ink/60 p-7"
+                >
+                  <p className="font-sans text-[10px] uppercase tracking-sanctuary text-ignite">
+                    Why You'll Love It
+                  </p>
+                  <ul className="mt-6 space-y-3.5">
+                    {highlights.map((h: any) => (
+                      <li key={h.id} className="flex items-start gap-3">
+                        <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ignite" strokeWidth={2.2} />
+                        <span className="font-sans text-[14px] leading-[1.6] text-mist/85">{h.content}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </motion.div>
+              )}
 
-            {detail.show_perfect_for && detail.product_perfect_for?.length > 0 && (
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-80px" }}
-                transition={{ duration: 0.7, delay: 0.15 }}
-                className="rounded-2xl border border-bone/10 bg-gradient-to-b from-cosmos/30 to-ink/60 p-7"
-              >
-                <p className="font-sans text-[10px] uppercase tracking-sanctuary text-ignite">
-                  Perfect For
-                </p>
-                <div className="mt-6 flex flex-wrap gap-2.5">
-                  {detail.product_perfect_for.sort((a: any, b: any) => a.sort_order - b.sort_order).map((p: any) => (
+              {detail.show_specs && detail.product_specs?.length > 0 && (
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-80px" }}
+                  transition={{ duration: 0.7, delay: 0.12 }}
+                  className="rounded-2xl border border-bone/10 bg-gradient-to-b from-cosmos/30 to-ink/60 p-7"
+                >
+                  <p className="font-sans text-[10px] uppercase tracking-sanctuary text-ignite">
+                    Product Specifications
+                  </p>
+                  <dl className="mt-6 divide-y divide-bone/10">
+                    {detail.product_specs
+                      .slice()
+                      .sort((a: any, b: any) => a.sort_order - b.sort_order)
+                      .map((s: any) => (
+                        <div key={s.id} className="flex flex-wrap items-baseline justify-between gap-3 py-3">
+                          <dt className="font-sans text-[10px] uppercase tracking-wider text-mist/60">
+                            {s.label}
+                          </dt>
+                          <dd className="min-w-0 font-serif text-[15px] text-bone md:text-right">{s.value}</dd>
+                        </div>
+                      ))}
+                  </dl>
+                </motion.div>
+              )}
+            </div>
+          </Container>
+        </section>
+      )}
+
+      {/* PERFECT FOR */}
+      {detail.show_perfect_for && detail.product_perfect_for?.length > 0 && (
+        <section className="bg-ink pt-5">
+          <Container>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 0.7 }}
+              className="rounded-2xl border border-bone/10 bg-gradient-to-b from-cosmos/30 to-ink/60 p-7"
+            >
+              <p className="font-sans text-[10px] uppercase tracking-sanctuary text-ignite">
+                Perfect For
+              </p>
+              <div className="mt-6 flex flex-wrap gap-2.5">
+                {detail.product_perfect_for
+                  .slice()
+                  .sort((a: any, b: any) => a.sort_order - b.sort_order)
+                  .map((p: any) => (
                     <span
                       key={p.id}
-                      className="rounded-full border border-bone/15 bg-ink/40 px-4 py-2 font-sans text-[12px] uppercase tracking-wider text-bone/90 backdrop-blur-md"
+                      className="rounded-full border border-bone/15 bg-ink/40 px-4 py-2 font-sans text-[11px] uppercase tracking-wider text-bone/90 backdrop-blur-md"
                     >
                       {p.item}
                     </span>
                   ))}
-                </div>
-              </motion.div>
-            )}
-          </div>
-        </Container>
-      </section>
+              </div>
+            </motion.div>
+          </Container>
+        </section>
+      )}
 
       {/* REVIEWS */}
       {detail.show_reviews && reviews.length > 0 && (
