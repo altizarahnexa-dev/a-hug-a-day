@@ -368,26 +368,31 @@ export default function Product() {
               </div>
 
 
-              {/* Premium details bar */}
-              <div className="mt-6 hidden md:block">
-                <div className="rounded-2xl border border-bone/10 bg-cosmos/30 p-6">
-                  <div className="flex items-start justify-between gap-3">
-                    {featureList.map(({ icon: Icon, top, label }: { icon: any, top: string, label: string }) => (
-                      <div key={label} className="flex flex-col items-center text-center">
-                        <span className="flex h-12 w-12 items-center justify-center rounded-full border border-ignite/40 bg-ink/60">
-                          <Icon className="h-5 w-5 text-ignite" strokeWidth={1.4} />
-                        </span>
-                        <span className="mt-3 font-sans text-[11px] uppercase tracking-widest text-bone leading-tight">
-                          {top}
-                        </span>
-                        <span className="font-sans text-[10px] uppercase tracking-widest text-mist/60 leading-tight">
-                          {label}
-                        </span>
-                      </div>
-                    ))}
+              {/* Premium details strip */}
+              {detail.show_premium_details !== false && featureList.length > 0 && (
+                <div className="mt-6 hidden md:block">
+                  <div className="rounded-2xl border border-bone/10 bg-cosmos/30 px-6 py-5">
+                    <p className="font-sans text-[10px] uppercase tracking-sanctuary text-mist/60">
+                      Premium Details
+                    </p>
+                    <div className="mt-5 flex items-start justify-between gap-3">
+                      {featureList.map(({ icon: Icon, top, label }: { icon: any, top: string, label: string }) => (
+                        <div key={label} className="flex min-w-0 flex-col items-center text-center">
+                          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-ignite/40 bg-ink/60">
+                            <Icon className="h-[18px] w-[18px] text-ignite" strokeWidth={1.4} />
+                          </span>
+                          <span className="mt-2.5 font-sans text-[10px] uppercase tracking-widest text-bone leading-tight">
+                            {top}
+                          </span>
+                          <span className="font-sans text-[9px] uppercase tracking-widest text-mist/60 leading-tight">
+                            {label}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 </div>
-              </div>
+              )}
             </div>
 
             {/* RIGHT — Info */}
