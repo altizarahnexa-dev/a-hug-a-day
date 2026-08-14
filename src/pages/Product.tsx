@@ -369,7 +369,7 @@ export default function Product() {
               {/* Premium details bar */}
               <div className="mt-6 hidden md:block">
                 <div className="rounded-2xl border border-bone/10 bg-cosmos/30 p-6">
-                  <div className="grid grid-cols-4 gap-4">
+                  <div className="flex items-start justify-between gap-3">
                     {featureList.map(({ icon: Icon, top, label }: { icon: any, top: string, label: string }) => (
                       <div key={label} className="flex flex-col items-center text-center">
                         <span className="flex h-12 w-12 items-center justify-center rounded-full border border-ignite/40 bg-ink/60">
