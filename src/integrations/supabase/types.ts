@@ -19,6 +19,7 @@ export type Database = {
           id: number
           val: string | null
         }
+        ComputedFields: never
         Insert: {
           id?: number
           val?: string | null
@@ -38,6 +39,7 @@ export type Database = {
           name: string
           slug: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           description?: string | null
@@ -65,6 +67,7 @@ export type Database = {
           name: string
           slug: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           description?: string | null
@@ -90,6 +93,7 @@ export type Database = {
           notes: string
           sort_order: number | null
         }
+        ComputedFields: never
         Insert: {
           id?: string
           name: string
@@ -117,6 +121,7 @@ export type Database = {
           quantity: number | null
           status: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           customer_name?: string | null
@@ -162,6 +167,7 @@ export type Database = {
           product_id: string | null
           reason: string | null
         }
+        ComputedFields: never
         Insert: {
           adjustment_amount?: number | null
           admin_id?: string | null
@@ -201,6 +207,7 @@ export type Database = {
           sub_label: string | null
           top_label: string | null
         }
+        ComputedFields: never
         Insert: {
           icon_name?: string | null
           id?: string
@@ -238,6 +245,7 @@ export type Database = {
           product_id: string
           sort_order: number | null
         }
+        ComputedFields: never
         Insert: {
           category_label?: string | null
           created_at?: string | null
@@ -276,6 +284,7 @@ export type Database = {
           product_id: string
           sort_order: number | null
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string | null
@@ -312,6 +321,7 @@ export type Database = {
           product_id: string
           sort_order: number | null
         }
+        ComputedFields: never
         Insert: {
           alt_text?: string | null
           caption?: string | null
@@ -351,6 +361,7 @@ export type Database = {
           product_id: string
           sort_order: number | null
         }
+        ComputedFields: never
         Insert: {
           id?: string
           item: string
@@ -379,6 +390,7 @@ export type Database = {
           related_id: string
           sort_order: number | null
         }
+        ComputedFields: never
         Insert: {
           product_id: string
           related_id: string
@@ -420,6 +432,7 @@ export type Database = {
           review_text: string
           sort_order: number | null
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string | null
@@ -466,6 +479,7 @@ export type Database = {
           sort_order: number | null
           title: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           description?: string | null
@@ -503,6 +517,7 @@ export type Database = {
           product_id: string
           sort_order: number | null
         }
+        ComputedFields: never
         Insert: {
           icon_name?: string | null
           id?: string
@@ -537,6 +552,7 @@ export type Database = {
           sort_order: number | null
           value: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           label: string
@@ -566,6 +582,7 @@ export type Database = {
           product_id: string
           tag_id: string
         }
+        ComputedFields: never
         Insert: {
           product_id: string
           tag_id: string
@@ -597,6 +614,7 @@ export type Database = {
           id: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -679,6 +697,7 @@ export type Database = {
           why_you_love_it: string | null
           wick_type: string | null
         }
+        ComputedFields: never
         Insert: {
           allow_backorders?: boolean | null
           badge?: string | null
@@ -843,6 +862,7 @@ export type Database = {
           phone: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           first_name?: string | null
@@ -867,6 +887,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -913,12 +934,12 @@ export type Tables<
   DefaultSchemaTableNameOrOptions extends
     | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
         DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -942,11 +963,11 @@ export type TablesInsert<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -967,11 +988,11 @@ export type TablesUpdate<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -992,11 +1013,11 @@ export type Enums<
   DefaultSchemaEnumNameOrOptions extends
     | keyof DefaultSchema["Enums"]
     | { schema: keyof DatabaseWithoutInternals },
-  EnumName extends DefaultSchemaEnumNameOrOptions extends {
+  EnumName extends (DefaultSchemaEnumNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaEnumNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -1009,11 +1030,11 @@ export type CompositeTypes<
   PublicCompositeTypeNameOrOptions extends
     | keyof DefaultSchema["CompositeTypes"]
     | { schema: keyof DatabaseWithoutInternals },
-  CompositeTypeName extends PublicCompositeTypeNameOrOptions extends {
+  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
-    : never = never,
+    : never) = never,
 > = PublicCompositeTypeNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
